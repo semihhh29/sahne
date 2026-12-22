@@ -40,14 +40,14 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Sahne, repliği kendi sesinle tekrar etmen (gölgeleme) için mikrofonu kullanır. Kayıt yalnızca cihazında kalır."
+          "microphonePermission": "Sahne uses the microphone so you can repeat a line in your own voice (shadowing). The recording stays on your device."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Sahne, repliği kendi sesinle tekrar etmen (gölgeleme) için mikrofonu kullanır. Kayıt yalnızca cihazında kalır.",
-          "speechRecognitionPermission": "Sahne, kaydını yalnızca bu cihazda yazıya çevirip telefonun hangi kelimeleri anladığını gösterir. Ses hiçbir yere gönderilmez."
+          "microphonePermission": "Sahne uses the microphone so you can repeat a line in your own voice (shadowing). The recording stays on your device.",
+          "speechRecognitionPermission": "Sahne turns your recording into text on this device only, to check whether your pronunciation is understood. Your voice is not sent anywhere."
         }
       ]
     ],
@@ -55,6 +55,13 @@
     "experiments": {
       "typedRoutes": true
     },
-    "description": "Türk dizileriyle Türkçe: izlediğin bölüme eşlik eden kelime ve sahne kartları."
+    "description": "Türk dizileriyle Türkçe: izlediğin bölüme eşlik eden kelime ve sahne kartları.",
+    "locales": {
+      "en": "./locales/en.json",
+      "tr": "./locales/tr.json",
+      "ar": "./locales/ar.json",
+      "fa": "./locales/fa.json",
+      "ru": "./locales/ru.json"
+    }
   }
 }

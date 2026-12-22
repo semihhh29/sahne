@@ -13,6 +13,11 @@ export { ACIK, KOYU, YAZI };
 export type { Renkler };
 
 export const BOSLUK = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32 } as const;
+/** Sağdan sola dillerde (ar, fa, ary) satırı aynalar: simge sağa, ok sola geçer */
+export const satirYonu = (rtl?: boolean) => (rtl ? ({ flexDirection: 'row-reverse' } as const) : null);
+/** Yön bildiren simgeyi (geri, ileri) sağdan sola dillerde çevirir */
+export const aynala = (rtl?: boolean) => (rtl ? { transform: [{ scaleX: -1 }] } : null);
+
 export const KOSE = { kucuk: 10, orta: 16, buyuk: 24, tam: 999 } as const;
 
 export function useRenk(): Renkler {
@@ -282,11 +287,11 @@ export function IlerlemeHalkasi({ oran, boyut = 64, kalinlik = 7, renk, zemin, c
 }
 
 /** Oturumdaki parçalı ilerleme çubuğu */
-export function ParcaliCubuk({ toplam, gecen, renk, zemin }: { toplam: number; gecen: number; renk: string; zemin: string }) {
+export function ParcaliCubuk({ toplam, gecen, renk, zemin, rtl }: { toplam: number; gecen: number; renk: string; zemin: string; rtl?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', gap: 4, flex: 1 }} accessibilityLabel={`${Math.floor(gecen)}/${toplam}`}>
+    <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', gap: 4, flex: 1 }} accessibilityLabel={`${Math.floor(gecen)}/${toplam}`}>
       {Array.from({ length: toplam }, (_, i) => (
-        <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: zemin, overflow: 'hidden' }}>
+        <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: zemin, overflow: 'hidden', alignItems: rtl ? 'flex-end' : 'flex-start' }}>
           <View style={{ width: `${Math.max(0, Math.min(1, gecen - i)) * 100}%`, height: 4, backgroundColor: renk }} />
         </View>
       ))}
@@ -297,7 +302,7 @@ export function ParcaliCubuk({ toplam, gecen, renk, zemin }: { toplam: number; g
 export function Bolumcuk({ baslik, alt, sag, rtl }: { baslik: string; alt?: string; sag?: ReactNode; rtl?: boolean }) {
   const r = useRenk();
   return (
-    <View style={d.bolumcuk}>
+    <View style={[d.bolumcuk, satirYonu(rtl)]}>
       <View style={{ flex: 1 }}>
         <Yazi tur="altBaslik" rtl={rtl} accessibilityRole="header">{baslik}</Yazi>
         {alt ? <Yazi tur="kucuk" rtl={rtl} renk={r.ikincil}>{alt}</Yazi> : null}

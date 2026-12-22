@@ -290,7 +290,7 @@ export default function Oturum() {
       <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={a('kapat')} style={[s.kapat, { backgroundColor: r.salonYuzey }]}>
         <Simge ad="kapat" boyut={16} renk={r.salonMetin} />
       </Pressable>
-      <ParcaliCubuk toplam={parcaSayisi} gecen={gecenParca} renk={r.sari} zemin={r.salonYuzey} />
+      <ParcaliCubuk toplam={parcaSayisi} gecen={gecenParca} renk={r.sari} zemin={r.salonYuzey} rtl={rtl} />
       <Yazi tur="etiket" renk={r.salonIkincil} style={{ minWidth: 44, textAlign: 'right' }}>
         {tur === 'tekrar' ? a('tekrar') : sonSahne ? `${sonSahne.dizi}` : ''}
       </Yazi>

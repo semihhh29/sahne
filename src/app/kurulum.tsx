@@ -12,7 +12,7 @@ import { Dil, DILLER, siklar } from '@/diller';
 import { useDurum } from '@/durum';
 import { Profil, rastgeleId, simdi } from '@/kayit';
 import { karakter, SAHNELER } from '@/sahneler';
-import { BOSLUK, Dugme, KOSE, ParcaliCubuk, Simge, SimgeAdi, titret, useRenk, Yazi } from '@/tasarim';
+import { aynala, BOSLUK, Dugme, KOSE, ParcaliCubuk, satirYonu, Simge, SimgeAdi, titret, useRenk, Yazi } from '@/tasarim';
 import { diziAfisi, DIZILER, TURLER, turIcerikVar, type Tur } from '@/icerik';
 import { seviyeAyari, yerlestirmeOnerisi } from '@/seviye';
 import { useYerel } from '@/yerel';
@@ -90,12 +90,12 @@ export default function Kurulum() {
 
   return (
     <View style={{ flex: 1, backgroundColor: r.zemin }}>
-      <View style={[s.ust, { paddingTop: ic.top + BOSLUK.s }]}>
-        <Pressable onPress={() => setAdim(adim - 1)} hitSlop={12} accessibilityRole="button" accessibilityLabel={y('geri')} style={s.geri}>
+      <View style={[s.ust, satirYonu(rtl), { paddingTop: ic.top + BOSLUK.s }]}>
+        <Pressable onPress={() => setAdim(adim - 1)} hitSlop={12} accessibilityRole="button" accessibilityLabel={y('geri')} style={[s.geri, aynala(rtl)]}>
           <Simge ad="geri" renk={r.metin} boyut={20} />
         </Pressable>
         <View style={{ flex: 1 }}>
-          <ParcaliCubuk toplam={TOPLAM} gecen={adim} renk={r.visne} zemin={r.cizgi} />
+          <ParcaliCubuk toplam={TOPLAM} gecen={adim} renk={r.visne} zemin={r.cizgi} rtl={rtl} />
         </View>
         {tanitimda ? (
           <Pressable onPress={() => setAdim(IZLEDIGI)} hitSlop={12} accessibilityRole="button" style={s.gec}>
@@ -127,7 +127,7 @@ export default function Kurulum() {
           <>
             <Yazi tur="baslik" style={yon}>{a('izlediginBaslik')}</Yazi>
             <Yazi tur="kucuk" renk={r.ikincil} style={yon}>{a('izlediginAlt')}</Yazi>
-            <View style={s.afisler}>
+            <View style={[s.afisler, satirYonu(rtl)]}>
               {DIZILER.map((d) => {
                 const secili = izledigi.includes(d.id);
                 const afis = diziAfisi(d);
@@ -141,7 +141,7 @@ export default function Kurulum() {
                     style={[s.afis, { borderColor: secili ? r.visne : r.cizgi, backgroundColor: r.yuzey }]}
                   >
                     {afis ? <Image source={{ uri: afis }} style={s.afisResim} accessibilityIgnoresInvertColors /> : <View style={[s.afisResim, { backgroundColor: r.gece }]} />}
-                    <View style={s.afisAlt}>
+                    <View style={[s.afisAlt, satirYonu(rtl)]}>
                       <Yazi tur="etiket" style={{ flex: 1 }}>{d.ad}</Yazi>
                       {secili ? <Simge ad="tamamDaire" renk={r.visne} boyut={20} /> : null}
                     </View>
@@ -157,7 +157,7 @@ export default function Kurulum() {
           <>
             <Yazi tur="baslik" style={yon}>{a('turBaslik')}</Yazi>
             <Yazi tur="kucuk" renk={r.ikincil} style={yon}>{a('turAlt')}</Yazi>
-            <View style={s.cipler}>
+            <View style={[s.cipler, satirYonu(rtl)]}>
               {TURLER.map((t) => {
                 const secili = turler.includes(t);
                 const var_ = turIcerikVar(t);
@@ -385,6 +385,7 @@ function Secenek({ metin, alt, secili, onPress, rtl }: { metin: string; alt?: st
       accessibilityState={{ checked: secili }}
       style={({ pressed }) => [
         s.secenek,
+        satirYonu(rtl),
         { backgroundColor: secili ? r.gece : r.yuzey, borderColor: secili ? r.gece : r.cizgi },
         pressed && { opacity: 0.85 },
       ]}
@@ -406,7 +407,7 @@ function Onay({ secili, onPress, metin, alt, rtl }: { secili: boolean; onPress: 
       onPress={() => { titret.secim(); onPress(); }}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: secili }}
-      style={s.onay}
+      style={[s.onay, satirYonu(rtl)]}
     >
       <View style={[s.kutu, { borderColor: secili ? r.visne : r.cizgi, backgroundColor: secili ? r.visne : r.yuzey }]}>
         {secili && <Simge ad="tamam" renk={r.visneUstu} boyut={16} />}

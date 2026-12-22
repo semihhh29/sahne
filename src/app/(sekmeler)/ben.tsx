@@ -11,7 +11,7 @@ import { DILLER } from '@/diller';
 import { PILOT_TASLAK, useDurum } from '@/durum';
 import { ekSayilari, kelimeSayilari, SURUM, yetkinlik } from '@/kayit';
 import { KARAKTERLER, SAHNELER } from '@/sahneler';
-import { Bolumcuk, BOSLUK, Cip, Dugme, Kart, KOSE, Simge, SimgeAdi, titret, useRenk, Yazi } from '@/tasarim';
+import { aynala, Bolumcuk, BOSLUK, Cip, Dugme, Kart, KOSE, satirYonu, Simge, SimgeAdi, titret, useRenk, Yazi } from '@/tasarim';
 import { METIN } from '@/arayuz';
 import SaatSecici, { saatMetni } from '@/bilesenler/SaatSecici';
 import type { MetinAnahtari } from '@/arayuz';
@@ -342,14 +342,14 @@ function Satir({ simge, metin, alt, onPress, ust, tehlikeli, rtl }: {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      style={({ pressed }) => [s.satir, ust && { borderTopWidth: 1, borderColor: r.cizgi }, pressed && { opacity: 0.6 }]}
+      style={({ pressed }) => [s.satir, satirYonu(rtl), ust && { borderTopWidth: 1, borderColor: r.cizgi }, pressed && { opacity: 0.6 }]}
     >
       <Simge ad={simge} renk={renk} boyut={20} />
       <View style={{ flex: 1 }}>
         <Yazi tur="govde" renk={renk} rtl={rtl} style={{ fontWeight: '600' }}>{metin}</Yazi>
         {alt ? <Yazi tur="kucuk" renk={r.ikincil} rtl={rtl}>{alt}</Yazi> : null}
       </View>
-      <Simge ad="ileri" renk={r.ikincil} boyut={14} />
+      <View style={aynala(rtl)}><Simge ad="ileri" renk={r.ikincil} boyut={14} /></View>
     </Pressable>
   );
 }
