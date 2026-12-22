@@ -2,7 +2,7 @@
   "expo": {
     "name": "Sahne",
     "slug": "sahne",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "app.sahne",
-      "versionCode": 3
+      "versionCode": 4
     },
     "web": {
       "favicon": "./assets/favicon.png"

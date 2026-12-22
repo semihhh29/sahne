@@ -94,5 +94,12 @@ iPhone 18 Pro simülatörü (telefon dili Türkçe) ve Android 16 emülatörü, 
 Denenmeyenler: gerçek telefon, sesin duyulması (video oynadı, ses dinlenmedi), Farsça ve Rusça ekranlar, bildirimin saatinde gelmesi.
 Test yaparken telefonun dili **Türkçe** olsun: altyazı hatası yalnızca o zaman görünüyordu.
 
+### 0.5.1, 2026-12-23 (kısmi tur: yeni "Bunu Türkçe söyle" adımı)
+Android 16 emülatörü, imzalı pilot APK, Farsça arayüz, B1, Yargı sahnesi.
+- Geçti: 0.5.0'ın üstüne kurulum, ilk kurulum ekranları, kartlar, yanlış ve ikinci denemede doğru cümle kurma, asıl repliğin çalması, sınav sorusu, sonuç ekranı.
+- iPhone 18 Pro simülatörü (Arapça, A2): cümle ilk denemede doğru kuruldu, geçti. 0.5.1 iPhone sürümü derlenmedi, yeni kod 0.5.0 uygulamasına yerleştirilerek denendi.
+- Bulunan, düzeltilmedi: Android'de Türkçe ekle başlayan Farsça/Arapça ek açıklaması soldan sağa diziliyor, okuması zorlaşıyor.
+- Bu turda denenmedi: 5, 6 ve 8. adımlar, güncellemede eski verinin korunması (emülatörde veri yoktu), gerçek telefon.
+
 ## Pilotun "başarılı" sayılması
 Okuma kuralları `pilot-olcutleri.md` içinde. 5 öğrenciyle istatistik yapılmaz; ölçütler **karar verdirici sinyaldir**, kanıt değildir.
