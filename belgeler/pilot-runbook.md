@@ -37,10 +37,10 @@ Not formu: K kodu, tarih, her soruya bir satır, öğrencinin kendi cümlesi tı
 
 ## Gün 10: kapanış görüşmesi (20 dk)
 1. Son test: aynı 26 kelime.
-2. Öğrenciden **Ben → Verimi dışa aktar** JSON dosyası istenir. İçinde olay kaydı, sahne sonu anketi (`tip: "anket"`), bırakma noktaları (`tip: "oturum_birakti"`) ve **hata günlüğü** (`hatalar`) var.
+2. Öğrenciden **Ben → Verimi dışa aktar** JSON dosyası istenir. İçinde olay kaydı, sahne sonu anketi (`tip: "anket"`), bırakma noktaları (aşağıdaki oturum kuralına göre) ve **hata günlüğü** (`hatalar`) var.
 3. Görüşme soruları:
    - "Bu 10 günde uygulamayı en çok ne zaman açtın? Neden o zaman?"
-   - "Hiç yarıda bıraktığın bir sahne oldu mu? Ne oldu o an?" (Dışa aktarımdaki `oturum_birakti` kaydıyla karşılaştır.)
+   - "Hiç yarıda bıraktığın bir sahne oldu mu? Ne oldu o an?" (Dışa aktarımdaki son oturum durumuyla karşılaştır.)
    - "Ben sekmesindeki 'anladığın cümle' sayısı sana doğru geldi mi?"
    - "Bir arkadaşına önerir miydin? Ona ne derdin?"
    - "Bir şeyi değiştirebilseydin ne olurdu?"
@@ -48,7 +48,11 @@ Not formu: K kodu, tarih, her soruya bir satır, öğrencinin kendi cümlesi tı
 
 ## Dışa aktarımı okumak (v0.5)
 - **Anlaşılan cümle:** sonuç ekranı ve Ben sekmesi aynı tanımı kullanır (`src/olcum.ts`): anlam kartına doğru cevap, kart başına bir kez. Sınav tipi soru ve "Ek dinle" ayrı sayılır.
-- **Bırakma noktası:** `oturum_birakti` olayının `deger` alanı `kart:5/12` gibi: hangi sayfa türünde, kaçıncı sayfada kapatıldı. `kartId` hangi kart olduğunu söyler.
+- **Oturum** için aynı öğrencinin olaylarını `oturumId` ile grupla. Günlük sırasıyla yalnız aşağıdaki durum olaylarının sonuncusunu say. Anket ve sahne bitişi durumu değiştirmez. Kimliksiz eski kayıtları ayrı incele.
+  - `sahne_ac` veya `oturum_dondu` açık ya da sonucu bilinmeyen oturumdur. `oturum_bitti` sonuç sayfasına ulaşıldığını gösterir.
+  - `erken_cikis` bölümden düğmeyle çıkıştır (`deger` sahne sırası/toplam sahne). `oturum_birakti` diğer çıkışlardır. İkisi de birer bırakmadır.
+  - `oturum_arkada` son durumsa analiz kesiminde olası bırakma say ve ayrı raporla. Öğrenci dönebilir. Sistem uygulamayı yazma bitmeden kapatırsa kayıt eksik kalabilir.
+- **Bırakma noktası** için `oturum_arkada` ve `oturum_birakti` olaylarında `deger` sayfa türünü ve sırasını gösterir (ör. `kart:5/12`). `kartId` kartı veya sınav sorusunu belirtir.
 - **Anket:** `anket` olayında `deger` = `kolay` | `uygun` | `zor`, `sahneId` = bölüm.
 - **Tekrar dinleme:** `tekrar` ve `yavas` olayları kart başına kaç kez tekrar ve yavaş dinlendiğini verir.
 

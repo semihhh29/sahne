@@ -73,6 +73,7 @@ export type OlayTipi =
   | 'bolum_izlendi' | 'favori' | 'dizi_iste' | 'kelime_ekle' | 'takip' | 'kelime_tekrar'
   | 'tekrar' | 'yavas' | 'altyazi' | 'cevap' | 'emin_degilim' | 'kelime' | 'turkce_goster' | 'hata_bildir'
   | 'ek_cevap' | 'erken_cikis' | 'oturum_birakti' | 'anket'
+  | 'oturum_arkada' | 'oturum_dondu' | 'oturum_bitti'
   | 'bildirim_izin'
   | 'kelime_ekle'
   | 'golgeleme'
@@ -107,6 +108,7 @@ export type Olay = {
   algoSurumu?: string;
   /** Kaçıncı oturum (sahne_ac sayısı) */
   oturumNo?: number;
+  oturumId?: string;
   tekrarSayisi?: number;
   yavasSayisi?: number;
   /** Güncellemeden önceki tahminler: FSRS hatırlama olasılığı ve Elo doğru olasılığı */

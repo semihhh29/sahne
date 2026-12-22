@@ -18,12 +18,14 @@ if [ "${1:-}" = "--imzala-yalniz" ]; then GIRDI="$2"; else
   (cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon -q)
   GIRDI=android/app/build/outputs/apk/release/app-release.apk
 fi
-CIKTI="$HOME/Documents/Sahne-yedek/sahne-$SURUM-pilot.apk"
-GECICI=$(mktemp -d)
+CIKTI="${SAHNE_CIKTI:-$HOME/Documents/Sahne-yedek}/sahne-$SURUM-pilot.apk"
+# Hedefle aynı diskte geçici klasör: APK ancak parmak izi doğrulanınca yerine geçer, eski sağlam APK bozulmaz
+GECICI=$(mktemp -d "$(dirname "$CIKTI")/.apk-XXXXXX")
+trap 'rm -rf "$GECICI"' EXIT
 "$BT/zipalign" -f -p 4 "$GIRDI" "$GECICI/hizali.apk"
-"$BT/apksigner" sign --ks "$ANAHTAR/sahne-pilot.jks" --ks-key-alias sahne --ks-pass "file:$ANAHTAR/sifre.txt" --out "$CIKTI" "$GECICI/hizali.apk"
-rm -rf "$GECICI"
-GERCEK=$("$BT/apksigner" verify --print-certs "$CIKTI" | grep -m1 "SHA-256 digest" | awk '{print toupper($NF)}')
-if [ "$GERCEK" != "$(echo "$BEKLENEN" | tr -d ':' | tr a-z A-Z)" ]; then echo "PARMAK İZİ UYUŞMUYOR: $GERCEK"; exit 1; fi
+"$BT/apksigner" sign --v4-signing-enabled false --ks "$ANAHTAR/sahne-pilot.jks" --ks-key-alias sahne --ks-pass "file:$ANAHTAR/sifre.txt" --out "$GECICI/imzali.apk" "$GECICI/hizali.apk"
+GERCEK=$("$BT/apksigner" verify --print-certs "$GECICI/imzali.apk" | grep -m1 "SHA-256 digest" | awk '{print toupper($NF)}')
+if [ "$GERCEK" != "$(echo "$BEKLENEN" | tr -d ':' | tr a-z A-Z)" ]; then echo "PARMAK İZİ UYUŞMUYOR: $GERCEK (eski APK'ya dokunulmadı)"; exit 1; fi
+mv -f "$GECICI/imzali.apk" "$CIKTI"
 echo "İmzalı pilot APK: $CIKTI"
 echo "Parmak izi doğrulandı: $GERCEK"

@@ -4,7 +4,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AccessibilityInfo, Alert, FlatList, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, Share, StyleSheet, useWindowDimensions, View,
+  AccessibilityInfo, Alert, AppState, FlatList, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, Share, StyleSheet, useWindowDimensions, View,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Altyazi, { sozlukte } from '@/bilesenler/Altyazi';
@@ -12,7 +12,7 @@ import { sagdanSola, siklar, turkceSiklar, yardim } from '@/diller';
 import { kartBul, siradakiBolum, sorulabilir, tazelenecekKartlar, useDurum } from '@/durum';
 import type { Oge } from '@/durum';
 import { bolum as bolumBul, bolumSahneleri, youtubeBaglantisi } from '@/icerik';
-import { simdi } from '@/kayit';
+import { rastgeleId, simdi } from '@/kayit';
 import Oynatici from '@/oynatici/Oynatici';
 import { aralik, karakter, karakterAdi, Kart, Sahne, SAHNELER, TysSoru, videoKimligi } from '@/sahneler';
 import {
@@ -21,7 +21,7 @@ import {
 import Golgeleme from '@/bilesenler/Golgeleme';
 import { sahneKartlari } from '@/oturum-kur';
 import SaatSecici from '@/bilesenler/SaatSecici';
-import { oturumSonucu } from '@/olcum';
+import { oturumGecisi, oturumSonucu, type OturumDurumu } from '@/olcum';
 import { seviyeAyari } from '@/seviye';
 import type { MetinAnahtari } from '@/arayuz';
 import { bolumEtiketi, useYerel } from '@/yerel';
@@ -131,24 +131,60 @@ export default function Oturum() {
   const liste = useRef<FlatList<Sayfa>>(null);
   const acilis = useRef(0);
   const bitenSahneler = useRef(new Set<string>());
-  // Bırakma noktası: oturum sonuç ekranına gelmeden kapanırsa (düğme ya da geri hareketi) hangi sayfada bırakıldığı kaydedilir
-  const konum = useRef<{ no: number; toplam: number; sayfa?: Sayfa; olay?: typeof d.olay }>({ no: 0, toplam: 0 });
-  useEffect(() => {
-    konum.current = { no, toplam: sayfalar.length, sayfa: sayfalar[no], olay: d.olay };
-  });
-  useEffect(() => () => {
-    const { no: n, toplam, sayfa, olay } = konum.current;
-    if (!sayfa || sayfa.tur === 'sonuc' || !olay) return;
-    olay('oturum_birakti', {
-      sahneId: sayfa.sahne.id,
-      kartId: sayfa.tur === 'kart' ? sayfa.oge.kart.id : sayfa.tur === 'tys' ? sayfa.soru.id : undefined,
-      deger: `${sayfa.tur}:${n + 1}/${toplam}`,
-    });
-  }, []);
+  const [oturumId] = useState(rastgeleId);
+  const [secim, setSecim] = useState<string | null>(null);
+  const anketGonderildi = useRef(false);
+  const anketSec = (deger: string) => {
+    if (anketGonderildi.current) return;
+    anketGonderildi.current = true;
+    setSecim(deger);
+    d.olay('anket', { oturumId, sahneId: bolumId, deger });
+  };
 
+  const durum = useRef<OturumDurumu>('acik');
+  const konum = useRef({ no, olay: d.olay });
   useEffect(() => {
-    acilis.current = simdi();
-    d.olay('sahne_ac', { deger: `${tur}:${id ?? ''}` });
+    konum.current = { no, olay: d.olay };
+  });
+  const gec = (hedef: OturumDurumu) => {
+    const yeni = oturumGecisi(durum.current, hedef);
+    if (!yeni) return;
+    durum.current = yeni;
+    const { no: n, olay } = konum.current;
+    const p = sayfalar[n];
+    if (yeni === 'bitti') return olay('oturum_bitti', { oturumId });
+    if (yeni === 'acik') return olay('oturum_dondu', { oturumId });
+    if (p.tur === 'sonuc') return;
+    if (yeni === 'erken' && p.tur === 'izle') {
+      return olay('erken_cikis', { oturumId, sahneId: p.sahne.id, deger: `${p.sahneNo}/${p.sahneSayisi}` });
+    }
+    olay(yeni === 'arkada' ? 'oturum_arkada' : 'oturum_birakti', {
+      oturumId, sahneId: p.sahne.id,
+      kartId: p.tur === 'kart' ? p.oge.kart.id : p.tur === 'tys' ? p.soru.id : undefined,
+      deger: `${p.tur}:${n + 1}/${sayfalar.length}`,
+    });
+  };
+
+  const kurulumNo = useRef(0);
+  useEffect(() => {
+    const sira = ++kurulumNo.current;
+    if (sira === 1) {
+      acilis.current = simdi();
+      d.olay('sahne_ac', { oturumId, deger: `${tur}:${id ?? ''}` });
+      if (sayfalar[0].tur === 'sonuc') gec('bitti');
+    }
+    const abonelik = AppState.addEventListener('change', (hal) => {
+      if (hal === 'background') gec('arkada');
+      if (hal === 'active') gec('acik');
+    });
+    // Strict Mode aynı efekti hemen yeniden kurarsa çıkış sayma.
+    const kapanisiDogrula = () => {
+      if (kurulumNo.current === sira) gec('birakti');
+    };
+    return () => {
+      abonelik.remove();
+      queueMicrotask(kapanisiDogrula);
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sayfa = sayfalar[no];
@@ -187,6 +223,8 @@ export default function Oturum() {
         if (p.tur === 'izle' && !soru) sahneyiBitir(p.sahne);
       }
     }
+    konum.current.no = yeni;
+    if (sayfalar[yeni].tur === 'sonuc') gec('bitti');
     setNo(yeni);
     // Her sayfa seviye ön ayarıyla başlar (A1 altyazı açık; B1/B2 Türkçe soru)
     setAltyazi(ayar.altyazi === 'acik');
@@ -357,7 +395,7 @@ export default function Oturum() {
     if (p.tur === 'izle') {
       // "Bugünlük bu kadar": ikinci sahneden itibaren; bitmiş sahneler kayıtlı, sonraki açılışta kalan sahneden devam
       const birak = tur === 'bolum' && p.sahneNo > 1 && i === no
-        ? () => { d.olay('erken_cikis', { sahneId: p.sahne.id, deger: `${p.sahneNo}/${p.sahneSayisi}` }); router.back(); }
+        ? () => { gec('erken'); router.back(); }
         : undefined;
       return <IzleSayfasi ipucu={ayar.altyazi === 'acik' ? 'izleIpucuAcik' : ayar.altyazi === 'izleyince' ? 'onceAltyazisiz' : 'izleIpucuKapali'} sayfa={p} onGec={() => (i === no ? ileri() : undefined)} onBirak={birak} />;
     }
@@ -370,7 +408,8 @@ export default function Oturum() {
           dogru={sonuc.dogru}
           toplam={sonuc.toplam}
           tekrar={tur === 'tekrar'}
-          kacan={sonuc.kacan}
+          planlanan={sonuc.planlanan}
+          anket={<MiniAnket secim={secim} onSec={anketSec} />}
           yeniKarakterler={yeniKarakterler}
           bolumId={bolumId}
           onKapat={() => router.back()}
@@ -717,11 +756,9 @@ function YardimMetni({ kart }: { kart: Kart }) {
 }
 
 /** Pilot ölçümü: sahne sonunda tek soru ("kolay / tam bana göre / zor"). Olay olarak kaydedilir, dışa aktarımda yer alır. */
-function MiniAnket({ bolumId }: { bolumId?: string }) {
+function MiniAnket({ secim, onSec }: { secim: string | null; onSec: (deger: string) => void }) {
   const r = useRenk();
-  const d = useDurum();
   const { a, ar, rtl } = useYerel();
-  const [secim, setSecim] = useState<string | null>(null);
   const secenekler = [['kolay', 'anketKolay'], ['uygun', 'anketUygun'], ['zor', 'anketZor']] as const;
   return (
     <View style={[s.ek, { borderColor: r.cizgi, marginTop: BOSLUK.l, gap: BOSLUK.s }]}>
@@ -731,7 +768,7 @@ function MiniAnket({ bolumId }: { bolumId?: string }) {
       ) : (
         <View style={[{ flexDirection: 'row', flexWrap: 'wrap', gap: BOSLUK.s }, satirYonu(rtl)]}>
           {secenekler.map(([deger, anahtar]) => (
-            <Cip key={deger} metin={a(anahtar)} secili={false} rtl={ar} onPress={() => { setSecim(deger); d.olay('anket', { sahneId: bolumId, deger }); }} />
+            <Cip key={deger} metin={a(anahtar)} secili={false} rtl={ar} onPress={() => onSec(deger)} />
           ))}
         </View>
       )}
@@ -739,8 +776,9 @@ function MiniAnket({ bolumId }: { bolumId?: string }) {
   );
 }
 
-function SonucSayfasi({ dogru, toplam, kacan, tekrar, yeniKarakterler, bolumId, onKapat }: {
-  dogru: number; toplam: number; kacan: number; tekrar: boolean; yeniKarakterler: string[]; bolumId?: string; onKapat: () => void;
+function SonucSayfasi({ anket, dogru, toplam, planlanan, tekrar, yeniKarakterler, bolumId, onKapat }: {
+  anket: React.ReactNode;
+  dogru: number; toplam: number; planlanan: number; tekrar: boolean; yeniKarakterler: string[]; bolumId?: string; onKapat: () => void;
 }) {
   const r = useRenk();
   const { ilerleme, profil, hatirlatmaAyarla } = useDurum();
@@ -756,15 +794,17 @@ function SonucSayfasi({ dogru, toplam, kacan, tekrar, yeniKarakterler, bolumId, 
         <Yazi tur="etiket" renk={r.sari} rtl={ar}>{tekrar ? a('tekrar') : b ? bolumEtiketi(b, a) : ''}</Yazi>
         <Yazi tur="dev" renk={r.geceMetin} style={{ marginTop: BOSLUK.s }}>{tr(tekrar ? 'tazelendi' : 'bolumTamam')}</Yazi>
         <Yazi tur="kucuk" renk={r.geceIkincil} rtl={rtl} style={sol}>{y(tekrar ? 'tazelendi' : 'bolumTamam')}</Yazi>
-        <Yazi tur="altBaslik" renk={r.geceMetin} style={{ marginTop: BOSLUK.l }}>
-          {tr('anladinSayi').replace('{toplam}', String(toplam)).replace('{dogru}', String(dogru))}
-        </Yazi>
-        <Yazi tur="kucuk" renk={r.geceIkincil} rtl={rtl} style={sol}>{y('anladinSayi', { toplam, dogru })}</Yazi>
+        {toplam > 0 && (<>
+          <Yazi tur="altBaslik" renk={r.geceMetin} style={{ marginTop: BOSLUK.l }}>
+            {tr('anladinSayi').replace('{toplam}', String(toplam)).replace('{dogru}', String(dogru))}
+          </Yazi>
+          <Yazi tur="kucuk" renk={r.geceIkincil} rtl={rtl} style={sol}>{y('anladinSayi', { toplam, dogru })}</Yazi>
+        </>)}
       </View>
-      {!tekrar && <MiniAnket bolumId={bolumId} />}
-      {kacan + dogru > 0 && (
+      {!tekrar && anket}
+      {planlanan > 0 && (
         <View style={[s.ek, { borderColor: r.sari, marginTop: BOSLUK.l }]}>
-          <Yazi tur="etiket" rtl={ar}>{a('tekrarGelecek')} · {kacan + dogru}</Yazi>
+          <Yazi tur="etiket" rtl={ar}>{a('tekrarGelecek')} · {planlanan}</Yazi>
           <Yazi tur="kucuk" renk={r.ikincil} rtl={ar}>{a('tekrarGelecekAlt')}</Yazi>
         </View>
       )}
