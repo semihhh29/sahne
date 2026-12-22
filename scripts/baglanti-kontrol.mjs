@@ -12,6 +12,7 @@ if (!sahneler.length) {
 }
 
 let sorun = 0;
+let agHatasi = 0;
 for (const { id, videoId } of sahneler) {
   const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}`;
   try {
@@ -26,9 +27,14 @@ for (const { id, videoId } of sahneler) {
       console.log(`SORUN   ${id}  ${videoId}  ${neden}`);
     }
   } catch (e) {
-    sorun++;
-    console.log(`HATA    ${id}  ${videoId}  ${e.message}`);
+    agHatasi++;
+    console.log(`AĞ YOK  ${id}  ${videoId}  ${e.message}`);
   }
 }
-console.log(`\n${sahneler.length} sahne, ${sorun} sorun.`);
-process.exit(sorun ? 1 : 0);
+// İnternet yoksa kontrol düşmez (çevrimdışı geliştirme), ama uyarır; kaldırılmış ya da gömmesi kapalı video kontrolü düşürür
+if (agHatasi === sahneler.length) {
+  console.log(`\nUYARI: internete ulaşılamadı, ${sahneler.length} videonun hiçbiri denetlenemedi.`);
+  process.exit(0);
+}
+console.log(`\n${sahneler.length} sahne, ${sorun} sorun${agHatasi ? `, ${agHatasi} denetlenemedi` : ''}.`);
+process.exit(sorun || agHatasi ? 1 : 0);

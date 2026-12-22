@@ -50,9 +50,10 @@
     "lint": "expo lint",
     "cevir:arayuz": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/cevir-arayuz.mjs",
     "test": "node --no-warnings --experimental-test-module-mocks --import ./scripts/ts-cozumle.mjs --test test/*.test.ts",
-    "kontrol": "tsc --noEmit && expo lint --max-warnings 0 && npm test --silent",
+    "kontrol": "tsc --noEmit && expo lint --max-warnings 0 && npm test --silent && npm run video --silent",
     "inceleme:disa": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs disa",
-    "inceleme:ice": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs ice"
+    "inceleme:ice": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs ice",
+    "video": "node --no-warnings scripts/baglanti-kontrol.mjs"
   },
   "private": true
 }
