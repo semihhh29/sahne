@@ -72,7 +72,7 @@ export type OlayTipi =
   | 'kayit' | 'sahne_ac' | 'sahne_izle' | 'sahne_izle_bitti' | 'sahne_bitti'
   | 'bolum_izlendi' | 'favori' | 'dizi_iste' | 'kelime_ekle' | 'takip' | 'kelime_tekrar'
   | 'tekrar' | 'yavas' | 'altyazi' | 'cevap' | 'emin_degilim' | 'kelime' | 'turkce_goster' | 'hata_bildir'
-  | 'ek_cevap' | 'erken_cikis' | 'oturum_birakti'
+  | 'ek_cevap' | 'erken_cikis' | 'oturum_birakti' | 'anket'
   | 'bildirim_izin'
   | 'kelime_ekle'
   | 'golgeleme'

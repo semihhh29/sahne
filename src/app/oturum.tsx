@@ -16,7 +16,7 @@ import { simdi } from '@/kayit';
 import Oynatici from '@/oynatici/Oynatici';
 import { aralik, karakter, karakterAdi, Kart, Sahne, SAHNELER, TysSoru, videoKimligi } from '@/sahneler';
 import {
-  BOSLUK, Dugme, KOSE, ParcaliCubuk, Simge, titret, useRenk, YuvarlakDugme, Yazi,
+  BOSLUK, Cip, Dugme, KOSE, ParcaliCubuk, satirYonu, Simge, titret, useRenk, YuvarlakDugme, Yazi,
 } from '@/tasarim';
 import Golgeleme from '@/bilesenler/Golgeleme';
 import { sahneKartlari } from '@/oturum-kur';
@@ -716,6 +716,29 @@ function YardimMetni({ kart }: { kart: Kart }) {
   return <Yazi tur="kucuk" renk={r.ikincil} rtl={sag} style={sag ? { textAlign: 'left' } : undefined}>{y.aciklama}</Yazi>;
 }
 
+/** Pilot ölçümü: sahne sonunda tek soru ("kolay / tam bana göre / zor"). Olay olarak kaydedilir, dışa aktarımda yer alır. */
+function MiniAnket({ bolumId }: { bolumId?: string }) {
+  const r = useRenk();
+  const d = useDurum();
+  const { a, ar, rtl } = useYerel();
+  const [secim, setSecim] = useState<string | null>(null);
+  const secenekler = [['kolay', 'anketKolay'], ['uygun', 'anketUygun'], ['zor', 'anketZor']] as const;
+  return (
+    <View style={[s.ek, { borderColor: r.cizgi, marginTop: BOSLUK.l, gap: BOSLUK.s }]}>
+      <Yazi tur="etiket" rtl={ar}>{a('anketSoru')}</Yazi>
+      {secim ? (
+        <Yazi tur="kucuk" renk={r.ikincil} rtl={ar}>{a('anketTesekkur')}</Yazi>
+      ) : (
+        <View style={[{ flexDirection: 'row', flexWrap: 'wrap', gap: BOSLUK.s }, satirYonu(rtl)]}>
+          {secenekler.map(([deger, anahtar]) => (
+            <Cip key={deger} metin={a(anahtar)} secili={false} rtl={ar} onPress={() => { setSecim(deger); d.olay('anket', { sahneId: bolumId, deger }); }} />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
 function SonucSayfasi({ dogru, toplam, kacan, tekrar, yeniKarakterler, bolumId, onKapat }: {
   dogru: number; toplam: number; kacan: number; tekrar: boolean; yeniKarakterler: string[]; bolumId?: string; onKapat: () => void;
 }) {
@@ -738,6 +761,7 @@ function SonucSayfasi({ dogru, toplam, kacan, tekrar, yeniKarakterler, bolumId, 
         </Yazi>
         <Yazi tur="kucuk" renk={r.geceIkincil} rtl={rtl} style={sol}>{y('anladinSayi', { toplam, dogru })}</Yazi>
       </View>
+      {!tekrar && <MiniAnket bolumId={bolumId} />}
       {kacan + dogru > 0 && (
         <View style={[s.ek, { borderColor: r.sari, marginTop: BOSLUK.l }]}>
           <Yazi tur="etiket" rtl={ar}>{a('tekrarGelecek')} · {kacan + dogru}</Yazi>

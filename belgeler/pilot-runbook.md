@@ -22,16 +22,35 @@ Amaç: `belgeler/pilot-olcutleri.md` içindeki ölçütleri gerçek öğrenciler
 5. Bir sahne birlikte izlenir. Hatırlatma saatini öğrenci kendisi seçer.
 6. Öğretmen kodu (sınıf kodu) verilir: örneğin `PILOT1`.
 
-## Gün 1–13: kendi başına kullanım
+## Gün 1–9: kendi başına kullanım (pilot 10 gün; konsey kararı, v0.5)
 - Moderatör günlük mesaj atmaz; uygulamanın hatırlatması yeterli. Ölçülen şey 7 günlük geri dönüş.
 - Öğrenci sorun bildirirse not edilir: tarih, K kodu, ne oldu.
-- Gün 7'de öğrenciden **Ben → Öğretmene gönder** CSV'si istenir (ara bakış).
 
-## Gün 14: kapanış
+## Gün 2: kısa görüşme (10 dk, telefon ya da görüntülü)
+Amaç: ilk izlenimi hafıza silinmeden yakalamak. Moderatör yönlendirmez, sorar ve susar.
+1. "Dünden beri uygulamayı açtın mı? Açtıysan ne zaman, nerede?" (Açmadıysa: "Seni ne durdurdu?")
+2. "Son izlediğin sahneyi anlat. Ne oluyordu?" (Anlamayı sınar; doğru/yanlış söylenmez.)
+3. "Bir yerde takıldın mı, ya da kapatmak istedin mi? Neresiydi?"
+4. "Sahne sonunda 'kolay / tam bana göre / zor' sorusuna ne dedin, neden?"
+5. "Hatırlatma geldi mi? Saat sana uydu mu?"
+Not formu: K kodu, tarih, her soruya bir satır, öğrencinin kendi cümlesi tırnak içinde.
+
+## Gün 10: kapanış görüşmesi (20 dk)
 1. Son test: aynı 26 kelime.
-2. Öğrenciden **Ben → Verimi dışa aktar** JSON dosyası istenir. İçinde olay kaydı ve **hata günlüğü** (`hatalar`) var.
-3. Kısa anket (5 soru) ve "bir şeyi değiştirebilseydin ne olurdu?" sorusu.
+2. Öğrenciden **Ben → Verimi dışa aktar** JSON dosyası istenir. İçinde olay kaydı, sahne sonu anketi (`tip: "anket"`), bırakma noktaları (`tip: "oturum_birakti"`) ve **hata günlüğü** (`hatalar`) var.
+3. Görüşme soruları:
+   - "Bu 10 günde uygulamayı en çok ne zaman açtın? Neden o zaman?"
+   - "Hiç yarıda bıraktığın bir sahne oldu mu? Ne oldu o an?" (Dışa aktarımdaki `oturum_birakti` kaydıyla karşılaştır.)
+   - "Ben sekmesindeki 'anladığın cümle' sayısı sana doğru geldi mi?"
+   - "Bir arkadaşına önerir miydin? Ona ne derdin?"
+   - "Bir şeyi değiştirebilseydin ne olurdu?"
 4. Öğrenciye teşekkür. İsterse **Ben → Verimi sil**.
+
+## Dışa aktarımı okumak (v0.5)
+- **Anlaşılan cümle:** sonuç ekranı ve Ben sekmesi aynı tanımı kullanır (`src/olcum.ts`): anlam kartına doğru cevap, kart başına bir kez. Sınav tipi soru ve "Ek dinle" ayrı sayılır.
+- **Bırakma noktası:** `oturum_birakti` olayının `deger` alanı `kart:5/12` gibi: hangi sayfa türünde, kaçıncı sayfada kapatıldı. `kartId` hangi kart olduğunu söyler.
+- **Anket:** `anket` olayında `deger` = `kolay` | `uygun` | `zor`, `sahneId` = bölüm.
+- **Tekrar dinleme:** `tekrar` ve `yavas` olayları kart başına kaç kez tekrar ve yavaş dinlendiğini verir.
 
 ## Veri toplama ve saklama
 - Dosyalar şifreli bir klasörde, yalnızca K kodlarıyla tutulur.
