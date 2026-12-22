@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Sahne ikonu: gece mavisi zemin, ekran çerçevesi ve iki altyazı satırı -->
+  <rect width="1024" height="1024" fill="#14213D"/>
+  <rect x="192" y="250" width="640" height="360" rx="56" fill="none" stroke="#EEF0F3" stroke-width="44"/>
+  <path d="M452 360 L452 500 L572 430 Z" fill="#8E2A47"/>
+  <rect x="232" y="690" width="560" height="64" rx="32" fill="#F3C969"/>
+  <rect x="322" y="790" width="380" height="64" rx="32" fill="#F3C969"/>
+</svg>
