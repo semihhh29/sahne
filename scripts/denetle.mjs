@@ -14,7 +14,7 @@ import { aralik, KARAKTERLER, SAHNELER } from '../src/sahneler.ts';
 
 const DOSYA = new URL('../src/denetimler.json', import.meta.url);
 // Sırayla sorulur; ikisi aynı sonuca varınca ya da üçü dinleyince durur. Kotası dolan model atlanır.
-const MODELLER = ['gemini-3.6-flash', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash'];
+const MODELLER = ['gemini-3.6-flash', 'gemini-helium', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.8-flash'];
 const dolu = new Set();
 const ONBELLEK = new URL('../.denetim-onbellek/', import.meta.url);
 const arg = new Set(process.argv.slice(2));

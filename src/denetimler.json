@@ -9,7 +9,10 @@
         "sınav→sınavı",
         "vermiş→varmış"
       ],
-      "gemini-helium": []
+      "gemini-helium": [],
+      "gemini-3-flash-preview": [
+        "sınav→sınavı"
+      ]
     }
   },
   "ks-mis-2": {
@@ -47,7 +50,8 @@
       "gemini-3.6-flash": [
         "parayla→paralı"
       ],
-      "gemini-helium": []
+      "gemini-helium": [],
+      "gemini-3-flash-preview": []
     }
   },
   "ks-akbil-2": {
@@ -71,7 +75,8 @@
       "gemini-3.6-flash": [
         "isterseniz→istersen"
       ],
-      "gemini-helium": []
+      "gemini-helium": [],
+      "gemini-3-flash-preview": []
     }
   },
   "ks-nihan-1": {
@@ -91,7 +96,8 @@
       "gemini-3.6-flash": [],
       "gemini-helium": [
         "sıkıldım→üf"
-      ]
+      ],
+      "gemini-3-flash-preview": []
     }
   },
   "ks-nihan-3": {
@@ -120,7 +126,8 @@
       "gemini-3.6-flash": [],
       "gemini-helium": [
         "çalışacağım→çalışçam"
-      ]
+      ],
+      "gemini-3-flash-preview": []
     }
   },
   "ks-sofra-2": {

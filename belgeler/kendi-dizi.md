@@ -21,5 +21,8 @@
 - Herkese açmak için bir sunucu, talep ve hak (YouTube, Gemini koşulları) sorularının yanıtı gerekir.
 - Dökümler yalnızca bilgisayarda, git dışındaki `node_modules/.cache/kendi-dizi/` klasöründe durur.
 
+## İkinci deneme
+Kara Sevda 1. Bölüm, 6:47–7:19: 16 saniyede 3 soru çıktı, 17 cümlenin 8'inde iki model anlaştı. Bir soruda erkek karakter için "she" yazılmıştı; soru yazan modele cinsiyet uydurmama kuralı eklendi. Tekrarında model cümleyi yine seçti, bu kez doğru zamirle; kural tek başına yetmiyor.
+
 ## İlk deneme
 Kara Sevda 1. Bölüm, 11:36–12:42: 3 soru çıktı, tarayıcıda baştan sona çözüldü. Tek kesit; doğruluk oranı ölçülmedi. Telefonda denenmedi.

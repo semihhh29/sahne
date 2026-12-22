@@ -14,6 +14,10 @@ Otomatik altyazı "müvekkilimi" sözünü "Mehmet Kerim'i" diye yazmıştı. De
 - Yeni bölümde adı geçen ama konuşmayan kişiler `src/denetim.ts` içindeki `GECEN_ADLAR` listesine eklenir.
 - Dışarıya yalnızca dizi cümleleri ve video bağlantısı gider; öğrenci verisi gitmez.
 
+## Bugünkü durum
+
+22 Aralık 2026: 26 kartın 20'si geçti, 6'sı şüpheli ve gizli (`ks-mis-1`, `ks-akbil-2`, `yargi-1`, `tbd-1`, `tbd-3`, `tbd-4`).
+
 ## Ses oylaması
 
 Tek model aynı sahneyi iki dinleyişte farklı duyabiliyor. Bu yüzden karar en az iki farklı modelin ortak sonucuyla verilir (`SES_OYU`): ikisi kartla aynı duyarsa ses denetimi geçer, ikisi farklı duyarsa kart şüpheli olur, biri öyle biri böyleyse üçüncü modele sorulur. Karar çıkmadıysa kart "eksik" kalır.
