@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sahne 1.0 demosu</title>
+<meta name="claude:search" content="Sahne Türkçe öğrenme uygulamasının bitmiş hâlini gösteren tıklanabilir telefon demosu. iPhone ve Android görünümü, İngilizce ve Arapça arayüz, izleme ekranı, sorular, sonuç, kelimeler ve profil. Altta 12 fazlı yol haritası. Clickable app prototype, mockup, roadmap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF0F3,#0E1626);--ink:light-dark(#14213D,#EEF0F3);--soft:light-dark(#5A6478,#AEB8CC);--line:light-dark(#CDD3DE,#2E3C5C);--card:light-dark(#fff,#17223A);--vis:light-dark(#8E2A47,#E07A9B);--visU:light-dark(#fff,#14213D);--ok:light-dark(#2E7D5B,#5FB98C);--okz:light-dark(#E5F2EB,#173A2C);--sari:#F3C969;--gece:#14213D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:start;padding:0}
+button:focus-visible{outline:3px solid var(--sari);outline-offset:2px}
+.ust{background:var(--gece);color:#EEF0F3}
+.ic{max-width:1120px;margin:auto;padding:32px 16px}
+.sahne{display:grid;grid-template-columns:minmax(0,1fr) 390px minmax(0,1fr);gap:40px;align-items:center}
+.sol h1{font-size:clamp(34px,4.4vw,52px);color:var(--sari)}
+.sol p,.sag p,.sag li{color:#C5CDDD}.sol>p{margin:14px 0 22px}
+.grup{margin-top:14px}.grup b{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#AEB8CC}
+.sec{display:inline-flex;border-radius:14px;background:#0B1222;padding:4px;gap:4px;flex-wrap:wrap}
+.sec button{min-height:44px;padding:0 16px;border-radius:11px;font-weight:600}
+.sec button[aria-pressed=true]{background:var(--sari);color:var(--gece)}
+.sag h2{font-size:24px;margin-bottom:10px;color:#fff}.sag h3{font-size:16px;margin:18px 0 4px;color:var(--sari)}.sag ul{margin:0;padding-inline-start:18px}
+.tel{width:100%;max-width:390px;margin:auto;height:800px;background:#05080F;padding:10px;border-radius:54px;box-shadow:0 30px 70px #0008,0 0 0 1px #46546F}
+.tel.android{border-radius:34px;padding:8px}
+.ek{position:relative;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.android .ek{border-radius:27px}
+.sb{display:flex;justify-content:space-between;align-items:center;height:48px;padding:8px 28px 0;font-size:15px;font-weight:600;flex:none;position:relative}
+.sb i{position:absolute;left:50%;top:10px;width:104px;height:29px;margin-left:-52px;border-radius:20px;background:#000}
+.android .sb{height:36px;padding:4px 20px 0;font-size:14px;font-weight:500}.android .sb i{width:14px;height:14px;margin-left:-7px;top:12px}
+.sb svg{height:13px}
+.koyu{background:#0E1626;color:#EEF0F3}
+.go{flex:1;overflow-y:auto;padding:12px 18px 24px;scrollbar-width:none}.go::-webkit-scrollbar{display:none}
+.go h2{font-size:29px}.go h3{font-size:19px}.k{font-size:14px;color:var(--soft)}
+.tab{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 6px 24px}
+.android .tab{padding-bottom:14px}
+.tab button{min-height:50px;text-align:center;font-size:13px;color:var(--soft);font-weight:600}
+.tab svg{display:block;margin:4px auto 2px;width:24px;height:24px}
+.tab [aria-current=page]{color:var(--vis)}
+.android .tab [aria-current=page] svg{background:color-mix(in srgb,var(--vis) 18%,transparent);border-radius:14px;width:56px;padding:2px 0;height:28px;margin-top:1px}
+.btn{display:block;width:100%;min-height:54px;border-radius:16px;background:var(--vis);color:var(--visU);font-weight:700;text-align:center;margin-top:14px;padding:8px 14px}
+.btn.s{background:var(--sari);color:var(--gece)}.android .btn{border-radius:27px}
+.hero{border-radius:24px;background:#14213D;color:#EEF0F3;overflow:hidden;margin-top:16px}.hero>div{padding:16px}.hero .k{color:#AEB8CC}
+.hero svg,.af svg{display:block;width:100%;height:auto}
+.cips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cip{border:1.5px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:600}
+button.cip{min-height:44px}.cip.on{background:var(--sari);color:var(--gece);border-color:var(--sari)}
+.kut{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.sik{display:block;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px;font-weight:600;min-height:54px}
+.sik.d{background:var(--okz);border-color:var(--ok)}.sik.y{opacity:.55}
+.af{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.af button,.af>div{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.af span{display:block;padding:9px 12px 11px;font-size:14px}.af b{display:block;font-size:15px}
+.oy{position:relative;flex:none}.oy>svg{display:block;width:100%}
+.alt{position:absolute;inset-inline:12px;bottom:12px;text-align:center;font-weight:700;color:var(--sari);font-size:18px;text-shadow:0 1px 4px #000}.alt small{display:block;color:#fff;font-weight:500;font-size:14px}
+.pb{display:flex;gap:5px;flex:1}.pb i{height:5px;flex:1;border-radius:3px;background:#2B3956}.pb i.v{background:var(--sari)}
+.uz{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;flex:none}
+.yv{width:44px;height:44px;border-radius:50%;background:#1C2840;color:#EEF0F3;text-align:center;font-weight:700;font-size:14px;flex:none}.yv.on{background:var(--sari);color:var(--gece)}
+.kn{display:flex;justify-content:center;gap:12px;padding:12px;flex:none}
+.sf{background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;flex:1;overflow-y:auto;padding:18px}
+.say{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.say div{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:12px;font-size:13px;line-height:1.3}.say b{display:block;font:800 30px/1.1 "Bricolage Grotesque",sans-serif;color:var(--vis)}
+.sat{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line)}.sat:first-child{border:0}
+[dir=rtl] .sb,[dir=rtl] .tr{direction:ltr}[dir=rtl] .tr{text-align:right}b.tr{display:block}[dir=rtl] .ayna{display:inline-block;transform:scaleX(-1)}
+.yol{padding-block:48px}.yol h2{font-size:32px}.yol>p{color:var(--soft);margin:8px 0 22px;max-width:65ch}
+.faz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.faz li{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.faz b{display:block;font-size:17px;line-height:1.25;margin:4px 0}.faz small{font-size:14px;color:var(--soft);display:block}
+.faz .bit{background:var(--gece);color:#EEF0F3;border-color:var(--gece)}.faz .bit small{color:#AEB8CC}
+.faz .sim{background:var(--sari);color:var(--gece);border-color:var(--sari)}.faz .sim small{color:#4A3A10}
+@media(max-width:1000px){.sahne{grid-template-columns:1fr;gap:24px}.sol{text-align:start}.faz{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.ic{padding-inline:12px}.tel{height:760px}.faz{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.dal{animation:d 4s ease-in-out infinite alternate}@keyframes d{to{transform:translateX(14px)}}}
+</style></head><body>
+<div class="ust"><main class="ic sahne">
+<section class="sol"><h1>Sahne 1.0</h1><p>Proje bittiğinde öğrencinin telefonunda göreceği uygulama. Telefona dokun, sahneyi izle, soruları cevapla.</p>
+<div class="grup"><b>Telefon</b><div class="sec" id="dev"><button data-v="ios">iPhone</button><button data-v="android">Android</button></div></div>
+<div class="grup"><b>Öğrencinin dili</b><div class="sec" id="dil"><button data-v="en">English</button><button data-v="ar" lang="ar">العربية</button></div></div>
+<div class="grup"><b>Doğrudan git</b><div class="sec" id="git"><button data-v="bugun">Bugün</button><button data-v="izle">Sahne</button><button data-v="sonuc">Sonuç</button><button data-v="ben">Ben</button></div></div></section>
+<div class="tel" id="tel"><div class="ek" id="ek"></div></div>
+<section class="sag" id="not" aria-live="polite"></section>
+</main></div>
+<section class="ic yol"><h2>5 faz bitmek üzere, 7 faz kaldı</h2><p>Her faz bir sürüm. 1.0'a kadar öğretmen, mağaza hesabı ve lisans adımları kurucuya bağlı.</p><ol class="faz" id="faz"></ol>
+<p style="margin-top:22px">Demodaki diziler, replikler ve sayılar örnektir; hiçbiri gerçek bir yapım ya da öğrenci değildir. Gerçek uygulamada lisansı alınan diziler görünür.</p></section>
+<script>{
+const $=i=>document.getElementById(i);
+const S={dev:'ios',dil:'en',scr:'bugun',n:0,cev:{},satir:-1,hiz:1,anket:'',saat:'20:30',kayit:0,tur:null};
+const M={
+gun:['Tonight’s scene is ready','مشهد الليلة جاهز'],sen:['For you: A2, romance, English help','لك: A2، رومانسي، شرح بالعربية'],
+ozet:['Elif and Deniz are at the pier. Did they miss the last ferry?','إليف ودنيز على الرصيف. هل فاتتهما آخر عبّارة؟'],
+n1:['Your level','مستواك'],n2:['A genre you like','نوع تحبه'],izle:['Watch the scene','شاهد المشهد'],
+tek:['4 sentences are due for review','4 جمل حان وقت مراجعتها'],teka:['About 3 minutes','حوالي 3 دقائق'],
+hafta:['This week','هذا الأسبوع'],diz:['30 scenes, checked by a teacher','30 مشهدًا راجعها معلّم'],
+kel:['Words you saved from scenes','كلمات حفظتها من المشاهد'],ben:['Your progress stays on this phone','تقدّمك يبقى على هذا الهاتف'],
+once:['Watch first. Tap play.','شاهد أولًا. اضغط تشغيل.'],sor:['Go to the questions','إلى الأسئلة'],
+q1:['What did Elif say?','ماذا قالت إليف؟'],q2:['Which word did you hear?','أي كلمة سمعت؟'],q3:['What did Deniz say?','ماذا قال دنيز؟'],
+em:['I’m not sure','لست متأكدًا'],ile:['Continue','متابعة'],
+e1:['-mış: she just learned it, she didn’t know before.','<bdi dir="ltr">-mış</bdi>: عرفت ذلك للتو، ولم تكن تعلم من قبل.'],e2:['-yormuş: she heard it from someone.','<bdi dir="ltr">-yormuş</bdi>: سمعته من شخص آخر.'],e3:['-riz: a decision about what comes next.','<bdi dir="ltr">-riz</bdi>: قرار بشأن ما سيأتي.'],
+gol:['Say it in your own voice','قلها بصوتك'],bas:['Hold a take (demo)','سجّل (تجريبي)'],anla:['Understood: 3 of 4 words','مفهوم: 3 من 4 كلمات'],bir:['Try “vapurmuş” once more, slowly.','جرّب «vapurmuş» مرة أخرى ببطء.'],yer:['Checked on this phone. Nothing is sent.','يتم الفحص على هذا الهاتف. لا يُرسل شيء.'],
+bit:['Scene complete','اكتمل المشهد'],an:['How was this scene for you?','كيف كان هذا المشهد بالنسبة لك؟'],kol:['Easy','سهل'],uyg:['Just right','مناسب تمامًا'],zor:['Hard','صعب'],tes:['Thanks, noted.','شكرًا، سجّلنا ذلك.'],
+hat:['When should we remind you?','متى نذكّرك؟'],kap:['Done for today','انتهينا اليوم'],
+s1:['sentences understood','جمل مفهومة'],s2:['scenes','مشاهد'],s3:['words','كلمات'],
+sev:['Level','المستوى'],sa:['Reminder','التذكير'],og:['Send summary to teacher','أرسل الملخص إلى المعلم'],ve:['Export my data','تصدير بياناتي'],hes:['No account, no ads','بلا حساب ولا إعلانات']};
+const t=k=>M[k][S.dil=='en'?0:1];
+const cift=(tr,k)=>`<h2 class="tr" lang="tr">${tr}</h2><p class="k">${t(k)}</p>`;
+const kisi=(x,y,c,sac,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-34 120Q-34 48 0 48T34 120z" fill="${c}"/><rect x="-7" y="30" width="14" height="24" fill="#D9A583"/><ellipse cy="18" rx="17" ry="21" fill="#E6B491"/>${sac}</g>`;
+const uzun='<path d="M-19 48Q-27-8 0-8T20 48L13 44Q17 12 4 4-12 12-13 46z" fill="#3A1D22"/>',kisa='<path d="M-19 16Q-20-10 2-9T18 14Q8 2-6 6-14 8-19 16z" fill="#1B1A22"/>';
+const R={
+vapur:`<svg viewBox="0 0 360 202" role="img" aria-label="Akşam iskelede iki kişi, uzaklaşan vapur"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#263B6B"/><stop offset=".6" stop-color="#C2566A"/><stop offset="1" stop-color="#F3C969"/></linearGradient></defs><rect width="360" height="202" fill="url(#g1)"/><circle cx="250" cy="98" r="22" fill="#FFE7A6"/><path d="M0 112L30 100 58 106 70 78 76 78 76 60 79 60 79 78 92 80Q110 62 128 80L134 80 134 58 137 58 137 104 200 108 270 100 360 110V130H0z" fill="#2A2C55"/><rect y="118" width="360" height="84" fill="#2B4675"/><path d="M228 126h46M236 136h30M242 146h18" stroke="#FFE7A6" stroke-width="3" opacity=".6"/><g class="dal"><path d="M150 112h96l-10 18h-78z" fill="#F4F1EA"/><path d="M162 98h70v14h-70z" fill="#fff"/><path d="M168 103h58" stroke="#F3C969" stroke-width="5" stroke-dasharray="7 4"/><path d="M196 82h12v16h-12z" fill="#8E2A47"/><path d="M203 80q10-14 26-12" stroke="#ddd" stroke-width="5" fill="none" opacity=".5"/></g><path d="M0 172h360v30H0z" fill="#1B1F38"/><path d="M0 172h360" stroke="#4A4F78" stroke-width="3"/>${kisi(78,82,'#8E2A47',uzun)}${kisi(300,76,'#1F2E50',kisa,1.05)}<path d="M340 172V60h-14" stroke="#11162B" stroke-width="5" fill="none"/><circle cx="324" cy="64" r="7" fill="#FFE7A6"/></svg>`,
+dava:`<svg viewBox="0 0 360 202" role="img" aria-label="Adliye merdivenlerinde avukat"><rect width="360" height="202" fill="#3C5A73"/><path d="M50 60L180 14 310 60z" fill="#E4DED0"/><rect x="60" y="60" width="240" height="96" fill="#CFC7B4"/><path d="M80 64v90M120 64v90M160 64v90M200 64v90M240 64v90M280 64v90" stroke="#F5F1E6" stroke-width="16"/><path d="M40 156h280v14H40zM20 170h320v14H20zM0 184h360v18H0z" fill="#A79E8A"/>${kisi(190,72,'#14161F',uzun,1.05)}</svg>`,
+yayla:`<svg viewBox="0 0 360 202" role="img" aria-label="Sisli yaylada ahşap ev"><rect width="360" height="202" fill="#BFD9D6"/><path d="M0 120L70 50 130 110 200 34 290 116 360 70V202H0z" fill="#5F8F86"/><path d="M0 140Q90 104 190 136T360 126V202H0z" fill="#3F7A55"/><path d="M0 108q90-16 180 2t180-6v18q-90 12-180-2T0 124z" fill="#fff" opacity=".6"/><path d="M212 116l42-28 42 28z" fill="#7A2F2A"/><rect x="220" y="116" width="68" height="44" fill="#9A6B43"/><rect x="246" y="128" width="16" height="16" fill="#F3C969"/>${kisi(96,92,'#C9862B',kisa,.95)}</svg>`};
+const D=[['Son Vapur','A2 · 10 sahne','vapur'],['Karşı Taraf','B1 · 10 sahne','dava'],['Yayla Yolu','A2–B1 · 10 sahne','yayla']];
+const L=[['Acele et, vapur kalkıyormuş!','Hurry, they say the ferry is leaving!','أسرع، يقولون إن العبّارة ستغادر!'],['Merak etme, bir sonrakine yetişiriz.','Don’t worry, we’ll catch the next one.','لا تقلقي، سنلحق بالتالية.'],['Bu son vapurmuş, Deniz.','It turns out this was the last ferry, Deniz.','اتضح أن هذه آخر عبّارة يا دنيز.'],['O zaman sabaha kadar burada bekleriz.','Then we’ll wait here until morning.','إذن سننتظر هنا حتى الصباح.']];
+const Q=[{b:'Elif ne dedi?',k:'q1',l:2,e:'e1',s:[['This will be the last ferry, Deniz.','ستكون هذه آخر عبّارة يا دنيز.'],[L[2][1],L[2][2]],['This isn’t the last ferry, Deniz.','هذه ليست آخر عبّارة يا دنيز.']],d:1},{b:'Hangisini duydun?',k:'q2',l:0,e:'e2',s:[['kalkıyormuş'],['kalkıyordu'],['kalkıyor']],d:0},{b:'Deniz ne dedi?',k:'q3',l:3,e:'e3',s:[['We waited here until morning.','انتظرنا هنا حتى الصباح.'],['We can’t wait here until morning.','لا يمكننا الانتظار هنا حتى الصباح.'],[L[3][1],L[3][2]]],d:2}];
+const I={bugun:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',diz:'M3 5h18v12H3zM8 21h8',kel:'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z M9 9h6',ben:'M12 4a4 4 0 110 8 4 4 0 010-8zM4 20q0-6 8-6t8 6'};
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${p}"/></svg>`;
+const sb=k=>`<div class="sb ${k||''}"><span>20:30</span><i></i><svg viewBox="0 0 40 14" fill="currentColor" aria-label="Pil dolu"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3z"/><rect x="19" y="2" width="18" height="10" rx="3"/><path d="M38 5h2v4h-2z"/></svg></div>`;
+const tab=()=>`<nav class="tab">${[['bugun','Bugün'],['diz','Diziler'],['kel','Kelimeler'],['ben','Ben']].map(([k,a])=>`<button data-g="${k}" ${S.scr==k?'aria-current="page"':''}>${sv(I[k])}${a}</button>`).join('')}</nav>`;
+const say=()=>Object.entries(S.cev).filter(([i,c])=>i!=1&&c===Q[i].d).length;
+const V={
+bugun:()=>sb()+`<div class="go">${cift('Bu akşam','gun')}<p class="cip" style="display:inline-block;margin-top:12px">${t('sen')}</p><div class="hero">${R.vapur}<div><h3 class="tr" lang="tr">Son Vapur: İskelede</h3><p class="k" style="margin-top:6px">${t('ozet')}</p><div class="cips"><span class="cip on">${t('n1')}</span><span class="cip on">${t('n2')}</span></div><button class="btn s" data-g="izle">İzle · ${t('izle')}</button></div></div><button class="kut" data-g="kel" style="width:100%"><b>${t('tek')}</b><p class="k">${t('teka')}</p></button></div>`+tab(),
+diz:()=>sb()+`<div class="go">${cift('Diziler','diz')}<div class="af">${D.map(d=>`<button data-g="izle">${R[d[2]]}<span><b lang="tr">${d[0]}</b>${d[1]}</span></button>`).join('')}</div></div>`+tab(),
+kel:()=>sb()+`<div class="go">${cift('Kelimeler','kel')}<div class="kut">${[['iskele','pier','رصيف'],['kaçırmak','to miss','يفوّت'],['yetişmek','to catch, to make it','يلحق'],['duruşma','hearing (court)','جلسة محكمة'],['sis','fog','ضباب']].map(w=>`<div class="sat"><b lang="tr">${w[0]}</b><span class="k">${w[S.dil=='en'?1:2]}</span></div>`).join('')}</div></div>`+tab(),
+ben:()=>sb()+`<div class="go">${cift('Ben','ben')}<div class="say"><div><b>64</b>${t('s1')}</div><div><b>18</b>${t('s2')}</div><div><b>47</b>${t('s3')}</div></div><div class="kut"><div class="sat"><b>${t('sev')}</b><span>A2</span></div><div class="sat"><b>${t('sa')}</b><span>${S.saat}</span></div><div class="sat"><b>${t('og')}</b><span class="ayna">›</span></div><div class="sat"><b>${t('ve')}</b><span class="ayna">›</span></div></div><p class="k" style="margin-top:14px">${t('hes')}<br>Sahne 1.0.0</p></div>`+tab(),
+izle:()=>oyn(`<h2 class="tr" lang="tr">Önce izle</h2><p class="k">${S.satir<0?t('once'):t('ozet')}</p><button class="btn" data-a="oynat">${S.satir<0?'Oynat':'Tekrar oynat'}</button><button class="btn s" data-g="soru">${t('sor')}</button>`),
+soru:()=>{const q=Q[S.n],c=S.cev[S.n],v=c!==undefined;return oyn(`<p class="k">${S.n+1}/4</p><h2 class="tr" lang="tr">${q.b}</h2><p class="k">${t(q.k)}</p>${q.s.map((o,i)=>`<button class="sik ${v?(i==q.d?'d':'y'):''}" data-c="${i}" ${v?'disabled':''}>${o[S.dil=='ar'&&o[1]?1:0]}</button>`).join('')}${v?`<div class="kut"><b class="tr" lang="tr">${L[q.l][0]}</b><p class="k">${t(q.e)}</p></div><button class="btn" data-a="ileri">Devam · ${t('ile')}</button>`:`<button class="k" data-c="-1" style="display:block;min-height:48px;width:100%;text-align:center">Emin değilim · ${t('em')}</button>`}`)},
+golge:()=>oyn(`<p class="k">4/4</p><h2 class="tr" lang="tr">Bu son vapurmuş, Deniz.</h2><p class="k">${t('gol')}</p>${S.kayit?`<div class="kut"><b>${t('anla')}</b><div class="cips tr">${['Bu','son','vapurmuş','Deniz'].map((w,i)=>`<span class="cip ${i!=2?'on':''}">${w}</span>`).join('')}</div><p style="margin-top:10px">${t('bir')}</p></div>`:`<button class="btn" data-a="kayit">${t('bas')}</button>`}<p class="k" style="margin-top:12px">${t('yer')}</p><button class="btn s" data-g="sonuc">Devam · ${t('ile')}</button>`),
+sonuc:()=>{const n=say();return sb()+`<div class="go"><div class="hero"><div>${cift('Bölüm tamam!','bit')}<h3 style="margin-top:16px">${S.dil=='en'?`You understood ${n} of 2 sentences`:`فهمت ${n} من جملتين`}</h3></div></div><div class="kut"><b>${t('an')}</b>${S.anket?`<p class="k">${t('tes')}</p>`:`<div class="cips">${['kol','uyg','zor'].map(k=>`<button class="cip" data-an="${k}">${t(k)}</button>`).join('')}</div>`}</div><div class="kut"><b>${t('hat')}</b><div class="cips">${['08:15','13:00','20:30'].map(h=>`<button class="cip ${S.saat==h?'on':''}" data-h="${h}">${h}</button>`).join('')}</div></div><button class="btn s" data-g="bugun">${t('kap')}</button></div>`}};
+function oyn(ic){const a=S.scr=='izle'?0:S.scr=='golge'?4:S.n+1,l=S.scr=='izle'?S.satir:S.scr=='soru'&&S.cev[S.n]!==undefined?Q[S.n].l:-1;
+return `${sb('koyu')}<div class="uz koyu"><button class="yv" data-g="bugun" aria-label="Kapat">✕</button><div class="pb">${[0,1,2,3,4].map(i=>`<i class="${i<=a?'v':''}"></i>`).join('')}</div></div><div class="oy">${R.vapur}${l>=0?`<p class="alt" dir="ltr" lang="tr">${L[l][0]}<small dir="auto">${L[l][S.dil=='en'?1:2]}</small></p>`:''}</div><div class="kn koyu"><button class="yv" data-a="oynat" aria-label="Tekrar dinle">↻</button><button class="yv ${S.hiz<1?'on':''}" data-a="hiz" aria-label="Yavaş dinle">0.75</button></div><div class="sf">${ic}</div>`}
+const N={bugun:['Bugün ekranı',['Seviyeye ve zevke göre sıradaki sahne','Neden önerildiğini gösteren etiketler'],['30 onaylı sahne arasından seçim','Taslak etiketi kalkar']],diz:['Diziler',['Uyuma göre sıralı dizi listesi'],['3 örnek dizide 30 sahne','Hepsi öğretmen onaylı ve lisanslı']],kel:['Kelimeler',['Sahneden kelime kaydetme','Unutmadan önce tekrar'],['Daha çok sahneden kelime']],ben:['Ben',['Hesapsız kullanım, veriyi dışa aktarma','Öğretmene adsız özet'],['Mağaza gizlilik beyanı','Ekran okuyucuyla tam kullanım']],izle:['Sahneyi izleme',['Videolu sahne, yavaş dinleme','Seviyeye göre altyazı'],['YouTube yerine ya da yanında lisanslı görüntü']],soru:['Sorular',['Anlam ve ek dinleme kartları','Yanlışta ceza yok, açıklama var'],['Öğretmenin onayladığı bütün kartlar']],golge:['Telaffuz',['Telefonda çalışan anlaşılma kontrolü'],['Pilotta gerçek aksanlarla ayarlanmış sonuç','Bu demo mikrofon kullanmaz']],sonuc:['Sonuç',['Tek “anlaşılan cümle” sayısı','Tek soruluk anket ve hatırlatma saati'],['Pilot bulgularına göre düzeltilmiş akış']]};
+function ses(s){try{const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('tr'));if(!v)return;const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang='tr-TR';u.rate=S.hiz;speechSynthesis.speak(u)}catch{}}
+function dur(){clearInterval(S.tur);try{speechSynthesis.cancel()}catch{}}
+function ciz(ust){const e=$('ek'),k=e.querySelector('.go,.sf'),y=k?k.scrollTop:0;$('tel').className='tel '+S.dev;e.dir=S.dil=='ar'?'rtl':'ltr';e.innerHTML=V[S.scr]();const z=e.querySelector('.go,.sf');if(!ust&&z)z.scrollTop=y;
+for(const g of['dev','dil'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v==S[g]);for(const b of $('git').children)b.setAttribute('aria-pressed',b.dataset.v==S.scr);
+const n=N[S.scr],li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('not').innerHTML=`<h2>${n[0]}</h2><h3>Bugün uygulamada var</h3>${li(n[1])}<h3>1.0'a kadar gelecek</h3>${li(n[2])}`}
+function git(s){dur();if(s=='izle'){S.n=0;S.cev={};S.satir=-1;S.kayit=0;S.anket=''}if(s=='soru')S.n=0;S.scr=s;ciz(true)}
+function oynat(){dur();if(S.scr!='izle'){ses(L[S.scr=='golge'?2:Q[S.n].l][0]);return}S.satir=0;ses(L[0][0]);ciz();S.tur=setInterval(()=>{if(S.satir>=3){clearInterval(S.tur);return}S.satir++;ses(L[S.satir][0]);ciz()},3000/S.hiz)}
+$('ek').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.g)git(d.g);else if(d.c){S.cev[S.n]=+d.c;ciz()}else if(d.an){S.anket=d.an;ciz()}else if(d.h){S.saat=d.h;ciz()}
+else if(d.a=='oynat')oynat();else if(d.a=='hiz'){S.hiz=S.hiz<1?1:.75;ciz()}else if(d.a=='kayit'){S.kayit=1;ciz()}else if(d.a=='ileri'){if(S.n<2){S.n++;ciz(true)}else{S.scr='golge';ciz(true)}}});
+for(const g of['dev','dil'])$(g).addEventListener('click',e=>{if(e.target.dataset.v){S[g]=e.target.dataset.v;ciz()}});
+$('git').addEventListener('click',e=>{const v=e.target.dataset.v;if(v){git(v);if(v=='sonuc'&&!Object.keys(S.cev).length){S.cev={0:1,1:0,2:2};ciz()}}});
+$('faz').innerHTML=[['0.1','Fikir ve araştırma','bitti','bit'],['0.2','İlk içerik','bitti','bit'],['0.3','İlk uygulama','bitti','bit'],['0.4','Sağlam temel','bitti','bit'],['0.5','Ölçüm ve pilot hazırlığı','şimdi','sim'],['0.6','10 günlük pilot ve düzeltmeler','1 öğretmen, 3–5 öğrenci gerekiyor'],['0.7','10 onaylı sahne','öğretmen onay döngüsü'],['0.8','30 onaylı sahne','yayıncı lisansı gerekiyor'],['0.9','Teknik uyum','gizlilik, erişilebilirlik, çökme kaydı'],['0.10','Mağaza sayfası','görseller ve metinler'],['0.11','Kapalı test','mağaza hesapları gerekiyor'],['1.0','Herkese açık yayın','lisans ve avukat onayı gerekiyor']].map((f,i)=>`<li class="${f[3]||''}"><small>Faz ${i+1}, sürüm ${f[0]}</small><b>${f[1]}</b><small>${f[2]}</small></li>`).join('');
+ciz();}</script></body></html>
