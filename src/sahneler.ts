@@ -611,7 +611,7 @@ export function onaylariUygula(sahneler: Sahne[], onaylar: Record<string, Onay>)
     ...s,
     kartlar: s.kartlar.map((k) => {
       const o = onaylar[k.id];
-      return o && o.ozet === kartOzeti(k) ? { ...k, dogrulandi: true, onaylayan: o.onaylayan, onayTarihi: o.tarih } : k;
+      return o && o.ozet === kartOzeti(s, k) ? { ...k, dogrulandi: true, onaylayan: o.onaylayan, onayTarihi: o.tarih } : k;
     }),
     tys: s.tys?.map((q) => (onaylar[q.id] ? { ...q, dogrulandi: true } : q)),
   }));

@@ -8,7 +8,7 @@ import { icerikHatalari } from '../src/icerik-dogrula.ts';
 import { kartOzeti } from '../src/denetim.ts';
 
 const ONAY_DOSYASI = new URL('../src/onaylar.json', import.meta.url);
-const SUTUNLAR = ['kimlik', 'tur', 'dizi', 'sahne', 'seviye', 'izle', 'konusan', 'turkce_metin', 'dogru_anlam', 'yanlis_sik_1', 'yanlis_sik_2', 'ek_dinle', 'karar', 'onaylayan', 'tarih', 'not'];
+const SUTUNLAR = ['kimlik', 'tur', 'dizi', 'sahne', 'seviye', 'izle', 'konusan', 'turkce_metin', 'dogru_anlam', 'yanlis_sik_1', 'yanlis_sik_2', 'ek_dinle', 'karar', 'onaylayan', 'tarih', 'not', 'surum'];
 
 const hucre = (v) => { const m = String(v ?? ''); return /[",;\n]/.test(m) ? `"${m.replace(/"/g, '""')}"` : m; };
 
@@ -39,14 +39,14 @@ function disa() {
     const link = (sn) => (vid ? `https://www.youtube.com/watch?v=${vid}&t=${Math.floor(sn)}s` : '');
     for (const k of s.kartlar) {
       // Metni değişmiş kartın eski onayı tabloya taşınmaz
-      const o = onaylar[k.id]?.ozet === kartOzeti(k) ? onaylar[k.id] : undefined;
+      const o = onaylar[k.id]?.ozet === kartOzeti(s, k) ? onaylar[k.id] : undefined;
       satirlar.push([k.id, 'kart', s.dizi, s.baslik, s.seviye, link(s.kaynak.bas + k.basMs / 1000), ad(k.konusan), k.metin, k.secenekler[0], k.secenekler[1], k.secenekler[2],
-        k.ekDinle ? `${k.ekDinle.kelime} (şıklar: ${k.ekDinle.secenekler.join(' / ')})` : '', o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? ''].map(hucre).join(','));
+        k.ekDinle ? `${k.ekDinle.kelime} (şıklar: ${k.ekDinle.secenekler.join(' / ')})` : '', o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? '', kartOzeti(s, k)].map(hucre).join(','));
     }
     for (const q of s.tys ?? []) {
       const o = onaylar[q.id];
       satirlar.push([q.id, 'sinav_sorusu', s.dizi, s.baslik, s.seviye, link(s.kaynak.bas), '', q.soru, q.secenekler[0], q.secenekler[1], q.secenekler[2] + ' / ' + q.secenekler[3], '',
-        o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? ''].map(hucre).join(','));
+        o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? '', ''].map(hucre).join(','));
     }
   }
   mkdirSync(new URL('../belgeler/inceleme/', import.meta.url), { recursive: true });
@@ -63,15 +63,15 @@ function ice(dosya) {
   for (const g of ['kimlik', 'karar', 'onaylayan', 'tarih']) if (s[g] === undefined) { console.error(`CSV'de "${g}" sütunu yok`); process.exit(1); }
   const onaylar = JSON.parse(readFileSync(ONAY_DOSYASI, 'utf8'));
   const duzelt = []; let yeni = 0;
-  const kartlar = new Map(SAHNELER.flatMap((x) => x.kartlar).map((k) => [k.id, k]));
+  const kartlar = new Map(SAHNELER.flatMap((x) => x.kartlar.map((k) => [k.id, { k, sahne: x }])));
   for (const r of satirlar) {
     const id = r[s.kimlik]?.trim(); const karar = (r[s.karar] ?? '').trim().toUpperCase();
     if (!id) continue;
     if (karar === 'ONAY') {
-      const k = kartlar.get(id);
-      // Tablo dışa aktarıldıktan sonra metin değiştiyse eski metne verilen onay sayılmaz
-      if (k && s.turkce_metin !== undefined && r[s.turkce_metin]?.trim() !== k.metin.trim()) { duzelt.push(`${id}: metin tablodan sonra değişti, yeniden onay gerekli`); continue; }
-      onaylar[id] = { onaylayan: (r[s.onaylayan] ?? '').trim(), tarih: (r[s.tarih] ?? '').trim(), ...(r[s.not]?.trim() ? { not: r[s.not].trim() } : {}), ...(k ? { ozet: kartOzeti(k) } : {}) };
+      const { k, sahne } = kartlar.get(id) ?? {};
+      // Metin, zaman ya da video tablodan sonra değiştiyse eski içeriğe verilen onay sayılmaz
+      if (k && r[s.surum]?.trim() !== kartOzeti(sahne, k)) { duzelt.push(`${id}: içerik tablodan sonra değişti, yeniden onay gerekli`); continue; }
+      onaylar[id] = { onaylayan: (r[s.onaylayan] ?? '').trim(), tarih: (r[s.tarih] ?? '').trim(), ...(r[s.not]?.trim() ? { not: r[s.not].trim() } : {}), ...(k ? { ozet: kartOzeti(sahne, k) } : {}) };
       yeni++;
     } else if (karar === 'DUZELT' || karar === 'DÜZELT') { delete onaylar[id]; duzelt.push(`${id}: ${r[s.not] ?? ''}`); }
   }

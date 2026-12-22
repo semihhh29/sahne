@@ -1,136 +1,282 @@
 {
   "ks-mis-1": {
-    "ozet": "ffe32ca0",
+    "ozet": "eed18681",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "aslan→hasan",
+        "sınav→sınavı",
+        "vermiş→varmış"
+      ],
+      "gemini-helium": []
+    }
   },
   "ks-mis-2": {
-    "ozet": "f76497f3",
+    "ozet": "286e4f04",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-mis-3": {
-    "ozet": "bb0363be",
+    "ozet": "8d1e75a3",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-mis-4": {
-    "ozet": "3117b972",
+    "ozet": "be51016d",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-akbil-1": {
-    "ozet": "ae72f8be",
+    "ozet": "1db12b0e",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "parayla→paralı"
+      ],
+      "gemini-helium": []
+    }
   },
   "ks-akbil-2": {
-    "ozet": "fe7754fe",
+    "ozet": "2017f12e",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "∅→ama"
+      ],
+      "gemini-helium": [
+        "∅→ama"
+      ]
+    }
   },
   "ks-akbil-3": {
-    "ozet": "b5088de7",
+    "ozet": "320feb57",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "isterseniz→istersen"
+      ],
+      "gemini-helium": []
+    }
   },
   "ks-nihan-1": {
-    "ozet": "d919c57e",
+    "ozet": "49c666b8",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-nihan-2": {
-    "ozet": "1dc57428",
+    "ozet": "d9176672",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": [
+        "sıkıldım→üf"
+      ]
+    }
   },
   "ks-nihan-3": {
-    "ozet": "10288656",
+    "ozet": "66a1f3b8",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-nihan-4": {
-    "ozet": "6440a6b3",
+    "ozet": "4be4068d",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-sofra-1": {
-    "ozet": "cfa1c841",
+    "ozet": "1aaf7c3f",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": [
+        "çalışacağım→çalışçam"
+      ]
+    }
   },
   "ks-sofra-2": {
-    "ozet": "7d304da8",
+    "ozet": "1b68ff4a",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-sofra-3": {
-    "ozet": "ca7e3274",
+    "ozet": "2f64f30e",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-sofra-4": {
-    "ozet": "feec2cf8",
+    "ozet": "7ba077d2",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "ks-sofra-5": {
-    "ozet": "d52bca96",
+    "ozet": "ff20a508",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "yargi-1": {
-    "ozet": "5a87087f",
+    "ozet": "032e6324",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "karıştırdığımız→karıştırdığın"
+      ],
+      "gemini-helium": [
+        "karıştırdığımız→karıştırdığın"
+      ]
+    }
   },
   "yargi-2": {
-    "ozet": "aea382c3",
+    "ozet": "d94b1278",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "yargi-3": {
-    "ozet": "47e182c9",
+    "ozet": "fd759106",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "yargi-4": {
-    "ozet": "360fdc66",
+    "ozet": "cf1d04b5",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "yargi-5": {
-    "ozet": "fbc49782",
+    "ozet": "1cdb7337",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "yargi-6": {
-    "ozet": "d273beef",
+    "ozet": "204fbe30",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "tbd-1": {
-    "ozet": "763d2948",
+    "ozet": "b499b670",
     "metin": {
-      "guven": 92,
+      "guven": 96,
       "soz": "bir ses çalayım mı",
       "oneri": "bir şey çalayım mı"
     },
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "kemençesiyle→mızıkasıyla",
+        "ses→şey"
+      ],
+      "gemini-helium": [
+        "kemençesiyle→mızıkasıyla",
+        "ses→şey"
+      ]
+    }
   },
   "tbd-2": {
-    "ozet": "424818de",
+    "ozet": "17794be6",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
+    }
   },
   "tbd-3": {
-    "ozet": "c23666a4",
+    "ozet": "bcce6cbc",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "dua→∅",
+        "bir→doğa",
+        "de→iki"
+      ],
+      "gemini-helium": [
+        "bir→∅",
+        "de→iki"
+      ]
+    }
   },
   "tbd-4": {
-    "ozet": "71158702",
+    "ozet": "b4fd121a",
     "metin": null,
-    "tarih": "2026-12-22"
+    "tarih": "2026-12-22",
+    "ses": {
+      "gemini-3.6-flash": [
+        "bunu→mızıka",
+        "çalarmış→çalsa",
+        "ağlamayı→ağlamam",
+        "kesermişim→kesilirdi"
+      ],
+      "gemini-helium": [
+        "∅→bu",
+        "bunu→şarkıyı",
+        "biliyor→biliyo"
+      ]
+    }
   }
 }
