@@ -1,7 +1,7 @@
 // Web: YouTube IFrame Player API, telefondaki oynatıcıyla aynı davranış.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useYerel } from '@/yerel';
-import { oynaticiYuksekligi } from './oynaticiHtml';
+import { oynaticiDili, oynaticiYuksekligi } from './oynaticiHtml';
 import { OynaticiProps } from './tip';
 
 declare global {
@@ -26,7 +26,7 @@ function ytApi(): Promise<any> {
 }
 
 export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik, onBitti, onDurum, onHata }: OynaticiProps) {
-  const { a } = useYerel();
+  const { a, dil } = useYerel();
   const kutu = useRef<HTMLDivElement>(null);
   const oyuncu = useRef<any>(null);
   const hazir = useRef<Promise<void> | null>(null);
@@ -53,7 +53,7 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
             width: '100%',
             height: '100%',
             playerVars: {
-              start: Math.floor(guncel.current.bas), controls: 0,
+              start: Math.floor(guncel.current.bas), controls: 0, hl: oynaticiDili(dil),
               rel: 0, iv_load_policy: 3, playsinline: 1, disablekb: 1, fs: 0,
             },
             events: {
@@ -75,7 +75,7 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
       oyuncu.current = null;
       if (yer) yer.innerHTML = '';
     };
-  }, [videoId]);
+  }, [videoId, dil]);
 
   // Yalnızca oynatSayaci artınca parçayı baştan oynat
   useEffect(() => {

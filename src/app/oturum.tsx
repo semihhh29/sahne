@@ -582,7 +582,7 @@ function IzleSayfasi({ sayfa, onGec, onBirak, ipucu }: { sayfa: Extract<Sayfa, {
   const { a, g, ar, rtl } = useYerel();
   const { sahne } = sayfa;
   return (
-    <ScrollView contentContainerStyle={s.soru}>
+    <ScrollView contentContainerStyle={s.soru} nestedScrollEnabled>
       <Yazi tur="etiket" renk={r.visne}>{a('sahneNo', { no: sayfa.sahneNo, n: sayfa.sahneSayisi })} · {sahne.seviye} · {sahne.hedef}</Yazi>
       <Yazi tur="baslik" style={{ marginTop: 4 }}>{sahne.baslik}</Yazi>
       <Yazi tur="govde" style={{ marginTop: BOSLUK.s }}>{sahne.merak}</Yazi>
@@ -788,7 +788,7 @@ function SonucSayfasi({ anket, dogru, toplam, planlanan, tekrar, yeniKarakterler
   const sonraki = !tekrar ? siradakiBolum(ilerleme, profil) : undefined;
   const sonrakiSahne = sonraki && sonraki.id !== bolumId ? SAHNELER.find((x) => x.id === sonraki.sahneIdleri[0]) : undefined;
   return (
-    <ScrollView contentContainerStyle={[s.soru, { alignItems: 'stretch' }]}>
+    <ScrollView contentContainerStyle={[s.soru, { alignItems: 'stretch' }]} nestedScrollEnabled>
       <View style={[s.sonucKart, { backgroundColor: r.gece }]}>
         <Yazi tur="etiket" renk={r.sari} rtl={ar}>{tekrar ? a('tekrar') : b ? bolumEtiketi(b, a) : ''}</Yazi>
         <Yazi tur="dev" renk={r.geceMetin} style={{ marginTop: BOSLUK.s }}>{tr(tekrar ? 'tazelendi' : 'bolumTamam')}</Yazi>

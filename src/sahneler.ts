@@ -138,14 +138,14 @@ function ek(temel: Ek, parcalar: string[]): Ek {
 // Konuşanlar sahne bağlamından çıkarıldı; dogrulandi: false olanları bir insan dinleyip kontrol etmeli.
 export const KARAKTERLER: Karakter[] = [
   { id: 'kemal', ad: 'Kemal', cinsiyet: 'e', adlar: { ar: 'كمال', ary: 'كمال', fa: 'کمال', ru: 'Кемаль' }, dizi: 'Kara Sevda', aciklama: 'Yeni mezun bir mühendis.' },
-  { id: 'kemal-baba', ad: "Kemal'in babası", cinsiyet: 'e', adlar: { en: "Kemal's father", ar: 'والد كمال', ary: 'باه ديال كمال', fa: 'پدر کمال', ru: 'Отец Кемаля' }, dizi: 'Kara Sevda', aciklama: 'Oğluyla gurur duyan bir baba.' },
-  { id: 'kemal-anne', ad: "Kemal'in annesi", cinsiyet: 'k', adlar: { en: "Kemal's mother", ar: 'والدة كمال', ary: 'مّو ديال كمال', fa: 'مادر کمال', ru: 'Мать Кемаля' }, dizi: 'Kara Sevda', aciklama: 'Ailesini düşünen bir anne.' },
-  { id: 'baba-arkadas', ad: 'Babanın arkadaşı', cinsiyet: 'e', adlar: { en: "The father's friend", ar: 'صديق الأب', ary: 'صاحب الباه', fa: 'دوست پدر', ru: 'Друг отца' }, dizi: 'Kara Sevda', aciklama: "Kemal'in babasıyla aynı işte çalışıyor." },
+  { id: 'kemal-baba', ad: "Kemal'in babası", cinsiyet: 'e', adlar: { en: "Kemal's father", ar: 'والد كمال', ary: 'باه ديال كمال', fa: 'پدر کمال', ru: 'отец Кемаля' }, dizi: 'Kara Sevda', aciklama: 'Oğluyla gurur duyan bir baba.' },
+  { id: 'kemal-anne', ad: "Kemal'in annesi", cinsiyet: 'k', adlar: { en: "Kemal's mother", ar: 'والدة كمال', ary: 'مّو ديال كمال', fa: 'مادر کمال', ru: 'мать Кемаля' }, dizi: 'Kara Sevda', aciklama: 'Ailesini düşünen bir anne.' },
+  { id: 'baba-arkadas', ad: 'Babanın arkadaşı', cinsiyet: 'e', adlar: { en: "the father's friend", ar: 'صديق الأب', ary: 'صاحب الباه', fa: 'دوست پدر', ru: 'друг отца' }, dizi: 'Kara Sevda', aciklama: "Kemal'in babasıyla aynı işte çalışıyor." },
   { id: 'nihan', ad: 'Nihan', cinsiyet: 'k', adlar: { ar: 'نيهان', ary: 'نيهان', fa: 'نیهان', ru: 'Нихан' }, dizi: 'Kara Sevda', aciklama: 'Zengin bir ailenin kızı, ressam.' },
-  { id: 'nihan-yakin', ad: "Nihan'ın yakını", cinsiyet: 'k', adlar: { en: 'A woman close to Nihan', ar: 'امرأة مقرّبة من نيهان', ary: 'وحدة قريبة لنيهان', fa: 'یکی از نزدیکان نیهان', ru: 'Близкая Нихан' }, dizi: 'Kara Sevda', aciklama: "Evde Nihan'ı karşılıyor." },
+  { id: 'nihan-yakin', ad: "Nihan'ın yakını", cinsiyet: 'k', adlar: { en: 'a woman close to Nihan', ar: 'امرأة مقرّبة من نيهان', ary: 'وحدة قريبة لنيهان', fa: 'یکی از نزدیکان نیهان', ru: 'близкая Нихан' }, dizi: 'Kara Sevda', aciklama: "Evde Nihan'ı karşılıyor." },
   { id: 'ilgaz', ad: 'Ilgaz', cinsiyet: 'e', adlar: { ar: 'إلغاز', ary: 'إلغاز', fa: 'ایلگاز', ru: 'Ылгаз' }, dizi: 'Yargı', aciklama: 'Savcı.' },
   { id: 'ceylin', ad: 'Ceylin', cinsiyet: 'k', adlar: { ar: 'جيلين', ary: 'جيلين', fa: 'جیلین', ru: 'Джейлин' }, dizi: 'Yargı', aciklama: 'Avukat.' },
-  { id: 'tbd-kadin', ad: 'Genç kadın', cinsiyet: 'k', adlar: { en: 'The young woman', ar: 'الشابة', ary: 'البنت الشابة', fa: 'زن جوان', ru: 'Молодая женщина' }, dizi: 'Taşacak Bu Deniz', aciklama: 'Ormanda yaralı bir adama yardım ediyor.' },
+  { id: 'tbd-kadin', ad: 'Genç kadın', cinsiyet: 'k', adlar: { en: 'the young woman', ar: 'الشابة', ary: 'البنت الشابة', fa: 'زن جوان', ru: 'молодая женщина' }, dizi: 'Taşacak Bu Deniz', aciklama: 'Ormanda yaralı bir adama yardım ediyor.' },
 ];
 
 /**
@@ -160,7 +160,7 @@ export function ekDinleKarti<K extends Kart>(sahne: Pick<Sahne, 'hedef'>, kartla
 
 export const karakter = (id: string) => KARAKTERLER.find((k) => k.id === id);
 
-/** Soruda kullanılacak ad: öğrencinin dilinde varsa o, yoksa Türkçe ad */
+/** Soruda (cümle içinde) kullanılacak ad; özel ad değilse küçük harfle yazılır: öğrencinin dilinde varsa o, yoksa Türkçe ad */
 export const karakterAdi = (k: Karakter | undefined, dil: string): string =>
   (k?.adlar as Record<string, string> | undefined)?.[dil] ?? k?.ad ?? 'Karakter';
 

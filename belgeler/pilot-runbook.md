@@ -78,5 +78,21 @@ JSON'daki `hatalar` dizisinde her kayıt `{zaman, mesaj, yigin, kaynak, surum}` 
 | 7 | Arapça ya da Farsça arayüz | Sağdan sola düzen bozulmuyor |
 | 8 | (Geliştirme sürümü) Ben → Hata günlüğünü dene | "Bir şeyler ters gitti" ekranı; dışa aktarımda `kaynak: "ekran"` kaydı |
 
+### Son sonuç: 0.5.0, 2026-12-22
+iPhone 18 Pro simülatörü (telefon dili Türkçe) ve Android 16 emülatörü, release derlemeleri.
+
+| Adım | iPhone | Android |
+|---|---|---|
+| 1, 2 kurulum | geçti | geçti (başlık saatle üst üste biniyordu, düzeltildi) |
+| 3 video | geçti (altyazı cevabı gösteriyordu, düzeltildi) | geçti (aynı düzeltme) |
+| 4 kartlar, sonuç | geçti | geçti (sonuç ekranı kaymıyordu, düzeltildi) |
+| 5 hatırlatma | geçti | geçti |
+| 6 dışa aktarma | geçti, JSON'da `hatalar` var | paylaşım açıldı, JSON içeriği okunmadı |
+| 7 Arapça | geçti | geçti |
+| 8 hata günlüğü | bu turda denenmedi (geliştirme sürümü ister) | denenmedi |
+
+Denenmeyenler: gerçek telefon, sesin duyulması (video oynadı, ses dinlenmedi), Farsça ve Rusça ekranlar, bildirimin saatinde gelmesi.
+Test yaparken telefonun dili **Türkçe** olsun: altyazı hatası yalnızca o zaman görünüyordu.
+
 ## Pilotun "başarılı" sayılması
 Okuma kuralları `pilot-olcutleri.md` içinde. 5 öğrenciyle istatistik yapılmaz; ölçütler **karar verdirici sinyaldir**, kanıt değildir.

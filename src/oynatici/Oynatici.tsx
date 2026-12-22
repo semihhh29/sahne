@@ -15,7 +15,7 @@ const WebViewBilesen = WebView as unknown as React.ComponentType<React.Component
 // Not: video değişince bileşen key={videoId} ile yeniden kurulur (SahneEkrani).
 
 export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik, onBitti, onDurum, onHata }: OynaticiProps) {
-  const { a } = useYerel();
+  const { a, dil } = useYerel();
   const ref = useRef<Web>(null);
   const [hazir, setHazir] = useState(false);
   const [hata, setHata] = useState<number | null>(null);
@@ -25,8 +25,8 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
     guncel.current = { bas, son, hiz, onBitti, onDurum, onHata };
   });
 
-  // Sayfa yalnızca video değişince yeniden kurulur
-  const html = useMemo(() => oynaticiHtml(videoId, bas), [videoId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Sayfa yalnızca video (ya da öğrencinin dili) değişince yeniden kurulur
+  const html = useMemo(() => oynaticiHtml(videoId, bas, dil), [videoId, dil]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const gonder = (k: OynaticiKomut) => {
     console.log('[oynatici] komut', JSON.stringify(k));

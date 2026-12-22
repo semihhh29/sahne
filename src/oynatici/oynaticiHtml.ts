@@ -7,6 +7,12 @@ export const ORIGIN = 'https://app.sahne';
 /** YouTube kuralı: oynatıcı en az 200x200. Dar ekranda yükseklik 200'de kalır, video kırpılmaz. */
 export const oynaticiYuksekligi = (genislik: number) => Math.max(200, (genislik * 9) / 16);
 
+/**
+ * Oynatıcı dili (YouTube'un `hl` ayarı): öğrencinin dili. Verilmezse telefonun dili geçerli olur ve
+ * Türkçe telefonda YouTube Türkçe altyazıyı kendisi açıp cevabı gösterir (cihaz testi, 0.5).
+ */
+export const oynaticiDili = (dil: string) => (dil === 'ary' ? 'ar' : dil);
+
 export type OynaticiKomut =
   | { t: 'oynat'; bas: number; son: number; hiz: number }
   | { t: 'hiz'; d: number }
@@ -22,7 +28,7 @@ export type OynaticiOlay =
   | { t: 'hiz'; d: number }
   | { t: 'log'; d: string };
 
-export function oynaticiHtml(videoId: string, baslangic: number): string {
+export function oynaticiHtml(videoId: string, baslangic: number, dil: string): string {
   return `<!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;top:0;left:0;width:100%;height:100%}</style>
@@ -57,7 +63,7 @@ function kontrol(){
 }
 window.onYouTubeIframeAPIReady=function(){
   p=new YT.Player('p',{videoId:${JSON.stringify(videoId)},width:'100%',height:'100%',
-    playerVars:{start:${Math.max(0, Math.floor(baslangic))},playsinline:1,controls:0,iv_load_policy:3,rel:0,disablekb:1,fs:0,origin:${JSON.stringify(ORIGIN)}},
+    playerVars:{start:${Math.max(0, Math.floor(baslangic))},playsinline:1,controls:0,hl:${JSON.stringify(oynaticiDili(dil))},iv_load_policy:3,rel:0,disablekb:1,fs:0,origin:${JSON.stringify(ORIGIN)}},
     events:{
       onReady:function(){gonder({t:'hazir'});},
       onStateChange:function(e){if(e.data===1){if(son!==null)kontrol();else if(bitenSon!==null&&durdu)basla(bas,bitenSon);}else if(e.data===2||e.data===3){temizle();if(e.data===2)durdu=true;}gonder({t:'durum',d:e.data});},

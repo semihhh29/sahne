@@ -18,6 +18,7 @@ Konsey ölçütü: "Bu madde öğrencinin geri dönüp dönmediğini ve öğreni
 - **iOS izin metinleri 5 dilde** (tr, en, ar, fa, ru; DeepL). Darija için iOS'ta ayrı dil yok, telefon dili Arapçaysa Arapça görünür.
 - **Sahne sonu mini anket:** "kolay / tam bana göre / zor", dışa aktarımda.
 - **Pilot rehberi:** 10 gün, Gün 2 ve Gün 10 görüşme soruları, dışa aktarımı okuma notları.
+- **Cihaz testinde bulunup düzeltilenler:** Türkçe telefonda YouTube altyazıyı kendisi açıp cevabı gösteriyor, uygulama da cevabı "altyazısız" kaydediyordu (oynatıcı dili artık öğrencinin dili); Android'de sonuç ekranı kaymıyor, hatırlatma ve "Kapat" düğmesine ulaşılamıyordu; Android'de sekme başlıkları saatle üst üste biniyordu; soruda "What did The father's friend say?" yazımı. Sonuçlar `belgeler/pilot-runbook.md` içinde.
 
 ## [0.4.0] — 2026-12-22 · "Sağlam temel"
 

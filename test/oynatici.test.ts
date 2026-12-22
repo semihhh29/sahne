@@ -18,16 +18,16 @@ test('YouTube kuralı: sayfa adresi uygulamanın paket kimliğidir', () => {
 
 test('YouTube kuralı: oynatıcının üstüne katman, altyazı modülüne müdahale yok', () => {
   for (const yol of ['../src/oynatici/Oynatici.tsx', '../src/oynatici/Oynatici.web.tsx']) assert.doesNotMatch(oku(yol), /absolute|unloadModule/);
-  assert.doesNotMatch(oynaticiHtml('x', 0), /unloadModule|setOption|\.mute\(/);
+  assert.doesNotMatch(oynaticiHtml('x', 0, 'en'), /unloadModule|setOption|\.mute\(/);
 });
 
 test('oynatıcı sayfasının betiği geçerli JavaScript', () => {
-  const betik = oynaticiHtml('abc', 12.5).match(/<script>([\s\S]*?)<\/script>/)![1];
+  const betik = oynaticiHtml('abc', 12.5, 'en').match(/<script>([\s\S]*?)<\/script>/)![1];
   assert.doesNotThrow(() => new Function(betik));
 });
 
 test('parça bitince oynatıcıdan başlatılırsa aynı parça baştan oynar, "dur"dan sonra karışılmaz', () => {
-  const betik = oynaticiHtml('abc', 10).match(/<script>([\s\S]*?)<\/script>/)![1];
+  const betik = oynaticiHtml('abc', 10, 'en').match(/<script>([\s\S]*?)<\/script>/)![1];
   const cagri: string[] = [];
   let zaman = 0, olaylar: any;
   const p = {
@@ -58,4 +58,16 @@ test('parça bitince oynatıcıdan başlatılırsa aynı parça baştan oynar, "
 
 test("telefonda WebView'ın kutusu sabit yükseklik alır (yoksa video görünmez)", () => {
   assert.match(oku('../src/oynatici/Oynatici.tsx'), /<View style=\{\{ height: yukseklik[^>]*>\s*<WebViewBilesen/);
+});
+
+test('oynatıcı dili öğrencinin dilidir: Türkçe telefonda YouTube altyazıyı kendisi açmasın', () => {
+  assert.match(oynaticiHtml('abc', 0, 'ru'), /hl:"ru"/);
+  assert.match(oynaticiHtml('abc', 0, 'ary'), /hl:"ar"/);
+  assert.match(oku('../src/oynatici/Oynatici.web.tsx'), /hl: oynaticiDili\(dil\)/);
+});
+
+test('oturum sayfaları Android\'de de kayar (sayfalı listenin içindeki her ScrollView)', () => {
+  const acilis = oku('../src/app/oturum.tsx').match(/<ScrollView[^>]*>/g)!;
+  assert.ok(acilis.length >= 5);
+  for (const e of acilis) assert.match(e, /nestedScrollEnabled/);
 });
