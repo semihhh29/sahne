@@ -1,19 +1,22 @@
 // Replik denetçisi: kartları yayından önce denetler, sonucu src/denetimler.json dosyasına yazar.
 //   npm run denetle                 → durum tablosu (hiçbir yere bağlanmaz)
 //   npm run denetle -- --metin      → Codex cümleleri ipucusuz okur, yanlış duyulmuş olabilecekleri söyler
-//   npm run denetle -- --ses        → Gemini her repliği YouTube bağlantısından dinler, bağımsız döküm çıkarır (.env: GEMINI_API_KEY)
+//   npm run denetle -- --ses        → Gemini sahneyi YouTube bağlantısından dinler, bağımsız döküm çıkarır (.env: GEMINI_API_KEY)
 //   npm run denetle -- --sinav      → bilerek bozulmuş cümlelerle yakalama oranını ölçer (dosyaya yazmaz)
 // Yalnızca içeriği değişen ya da hiç denetlenmemiş kartlar gönderilir; hepsi için --hepsi.
 // Dışarıya yalnızca dizi cümleleri ve video bağlantısı gider; öğrenci verisi gitmez.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { denetimDurumu, GUVEN_ESIGI, hizala, kadro, kartOzeti, tanimsizAdlar } from '../src/denetim.ts';
+import { denetimDurumu, dokumSatirlari, GUVEN_ESIGI, kadro, kartOzeti, SES_OYU, sesFarklari, tanimsizAdlar, zamanla } from '../src/denetim.ts';
 import { aralik, KARAKTERLER, SAHNELER } from '../src/sahneler.ts';
 
 const DOSYA = new URL('../src/denetimler.json', import.meta.url);
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+// Sırayla sorulur; ikisi aynı sonuca varınca ya da üçü dinleyince durur. Kotası dolan model atlanır.
+const MODELLER = ['gemini-3.6-flash', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash'];
+const dolu = new Set();
+const ONBELLEK = new URL('../.denetim-onbellek/', import.meta.url);
 const arg = new Set(process.argv.slice(2));
 const bugun = new Date().toISOString().slice(0, 10);
 const kisi = (id) => KARAKTERLER.find((k) => k.id === id);
@@ -70,44 +73,53 @@ ${liste}`;
   } finally { rmSync(klasor, { recursive: true, force: true }); }
 }
 
-/** Gemini yalnızca öğrencinin duyacağı aralığı dinler (±0,5 sn); zaman yanlışsa bu da fark olarak çıkar. Eldeki metin ona gösterilmez; döküm bağımsız kalsın. */
-async function sesDokumu(s, k, anahtar) {
-  const { bas, son } = aralik(s, k);
+/**
+ * Gemini sahneyi dinler ve zaman damgalı döküm verir; eldeki metin ona gösterilmez ki döküm bağımsız kalsın.
+ * Ücretsiz katmanda model başına günde 20 istek var: sahne başına tek istek gider, döküm git dışındaki önbellekte kalır.
+ */
+async function sesDokumu(s, MODEL) {
   if (s.kaynak.tur !== 'youtube') throw new Error(`${s.id}: yalnızca YouTube kaynağı destekleniyor`);
+  const { videoId, bas, son } = s.kaynak;
+  const onbellek = new URL(`${videoId}-${bas}-${son}-${MODEL}.txt`, ONBELLEK);
+  if (existsSync(onbellek)) return zamanla(dokumSatirlari(readFileSync(onbellek, 'utf8')), bas, son);
+  const anahtar = envOku('GEMINI_API_KEY');
+  if (!anahtar) throw new Error('Gemini anahtarı yok. Eklemek için: bash scripts/gemini-anahtari.sh');
   const iste = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: 'POST',
     headers: { 'x-goog-api-key': anahtar, 'Content-Type': 'application/json' },
     signal: AbortSignal.timeout(180_000),
     body: JSON.stringify({
       contents: [{ parts: [
-        { fileData: { fileUri: `https://www.youtube.com/watch?v=${s.kaynak.videoId}` }, mediaProcessing: 'STATIC',
-          videoMetadata: { startOffset: `${Math.max(0, bas - 0.5).toFixed(1)}s`, endOffset: `${(son + 0.5).toFixed(1)}s` } },
-        { text: 'Bu kesitte söylenen Türkçe konuşmayı duyduğun gibi, kelimesi kelimesine yaz. Ekleri (-mış, -dı, -acak gibi) tam duyduğun biçimde bırak; cümleyi düzeltme, tamamlama, özetleme. Ekrandaki yazıları kullanma. Duyamadığın yere [?] yaz. Yalnızca konuşmayı yaz.' },
+        { fileData: { fileUri: `https://www.youtube.com/watch?v=${videoId}`, mimeType: 'video/mp4' }, mediaProcessing: 'STATIC',
+          videoMetadata: { startOffset: `${Math.max(0, bas - 1)}s`, endOffset: `${son + 1}s` } },
+        { text: 'Bu kesitte söylenen Türkçe konuşmayı duyduğun gibi, kelimesi kelimesine yaz. Her cümleyi ayrı satıra, başına videodaki zamanını [DD:SS] koyarak yaz. Ekleri tam duyduğun biçimde bırak; cümleyi düzeltme, tamamlama, özetleme. Ekrandaki yazıları kullanma. Duyamadığın yere [?] yaz.' },
       ] }],
     }),
   });
-  // Ücretsiz katmanda dakika sınırı var: dolunca bekleyip yeniden dener
+  if (dolu.has(MODEL)) throw new Error('günlük kota dolu');
   let r = await iste();
-  for (let i = 0; i < 4 && (r.status === 429 || r.status === 503); i++) { await new Promise((c) => setTimeout(c, 20_000 * (i + 1))); r = await iste(); }
-  if (!r.ok) throw new Error(`Gemini HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  if (r.status === 429) dolu.add(MODEL);
+  // Yoğunluk geçicidir, beklenir; kota (429) ve hatalı istek yeniden denenmez, günlük hakkı bitirir
+  for (let i = 0; i < 3 && r.status === 503; i++) { await new Promise((c) => setTimeout(c, 20_000)); r = await iste(); }
+  if (!r.ok) throw new Error(`Gemini HTTP ${r.status}: ${((await r.json().catch(() => null))?.error?.message ?? '').slice(0, 200)}`);
   const y = await r.json();
-  const metin = (y.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join(' ').trim();
-  if (!metin) throw new Error(`Gemini boş döküm verdi (${y.candidates?.[0]?.finishReason ?? y.promptFeedback?.blockReason ?? 'neden belirtilmedi'})`);
-  return metin;
+  const aday = y.candidates?.[0];
+  const metin = (aday?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('').trim();
+  if (aday?.finishReason !== 'STOP') throw new Error(`Gemini yanıtı yarım kaldı (${aday?.finishReason ?? y.promptFeedback?.blockReason ?? '?'})`);
+  const satirlar = zamanla(dokumSatirlari(metin), bas, son);
+  mkdirSync(ONBELLEK, { recursive: true });
+  const damga = (sn) => `[${String(Math.floor(sn / 60)).padStart(2, '0')}:${String(Math.floor(sn % 60)).padStart(2, '0')}]`;
+  writeFileSync(onbellek, satirlar.map((x) => `${damga(x.sn)} ${x.metin}`).join('\n') + '\n');
+  return satirlar;
 }
+const sesFarki = (s, k, metin, satirlar) => { const a = aralik(s, k); return sesFarklari(metin, satirlar, a.bas, a.son); };
 
 const denetimler = JSON.parse(readFileSync(DOSYA, 'utf8'));
-const guncel = (k) => (denetimler[k.id]?.ozet === kartOzeti(k) ? denetimler[k.id] : undefined);
-const yaz = (k, alan) => {
-  denetimler[k.id] = { ...(guncel(k) ?? { ozet: kartOzeti(k) }), ...alan, tarih: bugun };
+const guncel = (s, k) => (denetimler[k.id]?.ozet === kartOzeti(s, k) ? denetimler[k.id] : undefined);
+const yaz = (s, k, alan) => {
+  denetimler[k.id] = { ...(guncel(s, k) ?? { ozet: kartOzeti(s, k) }), ...alan, tarih: bugun };
   writeFileSync(DOSYA, JSON.stringify(denetimler, null, 2) + '\n');
 };
-
-function sesAnahtari() {
-  const a = envOku('GEMINI_API_KEY');
-  if (!a) { console.error('HATA: Gemini anahtarı yok. Eklemek için: bash scripts/gemini-anahtari.sh'); process.exit(1); }
-  return a;
-}
 
 if (arg.has('--sinav')) {
   const bozuk = KARTLAR.map(({ s, k }) => {
@@ -117,14 +129,19 @@ if (arg.has('--sinav')) {
   });
   const metin = metinDenetle(bozuk);
   const dokumler = new Map();
-  if (arg.has('--ses')) for (const { s, k } of KARTLAR) dokumler.set(k.id, await sesDokumu(s, k, sesAnahtari()));
+  if (arg.has('--ses')) for (const s of SAHNELER) {
+    const d = [];
+    for (const m of MODELLER) try { d.push(await sesDokumu(s, m)); } catch (e) { console.error(`${s.id} / ${m}: ${e.message}`); }
+    if (d.length >= SES_OYU) dokumler.set(s.id, d);
+  }
   const say = {};
   bozuk.forEach((o, i) => {
     const kural = tanimsizAdlar(o.metin, kadro(o.s.dizi, KARAKTERLER)).length > 0;
     const m = (metin[i]?.guven ?? 0) >= GUVEN_ESIGI;
-    const ses = dokumler.has(o.k.id) && hizala(o.metin, dokumler.get(o.k.id)).farklar.length > 0;
-    const g = (say[o.tur ?? 'sağlam'] ??= { toplam: 0, kural: 0, metin: 0, ses: 0, biri: 0 });
-    g.toplam++; g.kural += kural; g.metin += m; g.ses += ses; g.biri += kural || m || ses;
+    // Yayına giremeyen kart: en az iki model birebir aynı duymadı
+    const ses = dokumler.has(o.s.id) && dokumler.get(o.s.id).filter((d) => !sesFarki(o.s, o.k, o.metin, d).length).length < SES_OYU;
+    const g = (say[o.tur ?? 'sağlam'] ??= { toplam: 0, dinlenen: 0, kural: 0, metin: 0, ses: 0, biri: 0 });
+    g.toplam++; g.dinlenen += dokumler.has(o.s.id); g.kural += kural; g.metin += m; g.ses += ses; g.biri += kural || m || ses;
   });
   console.log('Sınav: kaç cümle işaretlendi? ("sağlam" satırında az olması iyidir)' + (arg.has('--ses') ? '' : ' Ses denetimi kapalı.'));
   console.table(say);
@@ -133,21 +150,27 @@ if (arg.has('--sinav')) {
 
 let hata = false;
 if (arg.has('--metin')) {
-  const secili = KARTLAR.filter(({ k }) => arg.has('--hepsi') || guncel(k)?.metin === undefined).map((o) => ({ ...o, metin: o.k.metin }));
-  if (secili.length) metinDenetle(secili).forEach((m, i) => yaz(secili[i].k, { metin: m }));
+  const secili = KARTLAR.filter(({ s, k }) => arg.has('--hepsi') || guncel(s, k)?.metin === undefined).map((o) => ({ ...o, metin: o.k.metin }));
+  if (secili.length) metinDenetle(secili).forEach((m, i) => yaz(secili[i].s, secili[i].k, { metin: m }));
 }
 if (arg.has('--ses')) {
-  const anahtar = sesAnahtari();
-  for (const { s, k } of KARTLAR) {
-    if (!arg.has('--hepsi') && guncel(k)?.ses) continue;
-    try { yaz(k, { ses: { model: MODEL, ...hizala(k.metin, await sesDokumu(s, k, anahtar)) } }); }
-    catch (e) { hata = true; console.error(`${k.id}: ${e.message}`); }
+  for (const s of SAHNELER) {
+    for (const m of MODELLER) {
+      // Oylama sonuçlanmamış kart kaldıysa sıradaki modele sor
+      const acik = s.kartlar.filter((k) => { const o = Object.values(guncel(s, k)?.ses ?? {}); const uyan = o.filter((f) => !f.length).length; return uyan < SES_OYU && o.length - uyan < SES_OYU; });
+      if (!acik.length) break;
+      try {
+        const satirlar = await sesDokumu(s, m);
+        for (const k of acik) yaz(s, k, { ses: { ...guncel(s, k)?.ses, [m]: sesFarki(s, k, k.metin, satirlar) } });
+      } catch (e) { console.error(`${s.id} / ${m}: ${e.message}`); }
+    }
+    if (s.kartlar.some((k) => Object.keys(guncel(s, k)?.ses ?? {}).length < SES_OYU)) hata = true;
   }
 }
 
 const say = { gecti: 0, supheli: 0, eksik: 0 };
 for (const { s, k } of KARTLAR) {
-  const { durum, nedenler } = denetimDurumu(k, s.dizi, KARAKTERLER, denetimler[k.id]);
+  const { durum, nedenler } = denetimDurumu(s, k, KARAKTERLER, denetimler[k.id]);
   say[durum]++;
   if (durum === 'supheli') console.log(`ŞÜPHELİ ${k.id}: ${k.metin}\n   ${nedenler.join('\n   ')}`);
 }

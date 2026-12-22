@@ -42,3 +42,6 @@ yarn-error.*
 
 # DeepL anahtarı
 .env
+
+# Denetçinin sahne dökümleri (telifli metin; depoya girmez)
+.denetim-onbellek/
