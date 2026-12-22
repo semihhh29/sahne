@@ -4,6 +4,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [S
 
 ## 0.5.1 (2026-12-22): cümle kurma
 - **Cümleyi kur:** her sahnenin sonunda (sınav sorusundan önce) öğrenci anlamı kendi dilinde görür, Türkçesini parçalardan kurar; bir parça fazladır, bir yeniden deneme vardır, sonra asıl replik çalar. A1'de sorulmaz. Tekrar programına, Elo'ya ve "anlaşılan cümle" sayısına girmez; `kur_cevap` olayıyla ayrı tutulur. Altı Türkçe cümleyi ve fazla parçaları kurucu öğretmen onayladı (2026-12-22); kartların çevirileri ve ses zamanları ayrıca onay bekliyor, "taslak" etiketi bu yüzden duruyor. Arayüz metinleri DeepL (ar, ru; yanlış olanlar elle düzeltildi) ve elle (fa, ary); anadili konuşan biri görmedi.
+- **Android'de Farsça ve Arapça ek açıklamaları:** Türkçe ekle başlayan açıklama (42'de 23) soldan sağa diziliyordu; artık sağdan sola, ekler de tiresi doğru tarafta okunuyor.
 - **A2'de "Ek dinle" ölçümü düzeltildi:** bu seviyede soru, cümlenin yazısı görüldükten sonra geliyor; cevap artık dinleme kanıtı sayılmıyor (Elo ve ek sayıları dışında).
 
 ## 0.5.0 (2026-12-22): ölçüm ve pilot hazırlığı

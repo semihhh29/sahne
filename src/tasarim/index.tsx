@@ -7,6 +7,7 @@ import {
   ActivityIndicator, Platform, Pressable, StyleProp, StyleSheet, Text, TextStyle, useColorScheme, View, ViewStyle,
 } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+import { sagdanSolaMetin } from '../yon';
 import { ACIK, KOYU, Renkler, YAZI } from './renkler';
 
 export { ACIK, KOYU, YAZI };
@@ -90,6 +91,14 @@ const YAZI_STIL: Record<YaziTur, TextStyle> = {
   etiket: { fontSize: 13, lineHeight: 17, fontWeight: '600' },
 };
 
+/** Yalnızca düz metin çocuklara uygulanır; iç içe öğeler olduğu gibi kalır */
+const yonlu = (c: ReactNode): ReactNode => {
+  const parcalar = Array.isArray(c) ? c : [c];
+  if (!parcalar.every((x) => x === null || x === undefined || typeof x === 'boolean' || typeof x === 'string' || typeof x === 'number')) return c;
+  const m = parcalar.filter((x) => typeof x === 'string' || typeof x === 'number').join('');
+  return m && sagdanSolaMetin(m);
+};
+
 export function Yazi({
   tur = 'govde', renk, style, children, satir, rtl, tr, ...p
 }: {
@@ -107,7 +116,7 @@ export function Yazi({
       style={[YAZI_STIL[tur], { color: renk ?? r.metin }, rtl && { writingDirection: 'rtl', textAlign: 'right' }, style]}
       {...p}
     >
-      {children}
+      {rtl ? yonlu(children) : children}
     </Text>
   );
 }

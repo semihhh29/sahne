@@ -98,8 +98,9 @@ Test yaparken telefonun dili **Türkçe** olsun: altyazı hatası yalnızca o za
 Android 16 emülatörü, imzalı pilot APK, Farsça arayüz, B1, Yargı sahnesi.
 - Geçti: 0.5.0'ın üstüne kurulum, ilk kurulum ekranları, kartlar, yanlış ve ikinci denemede doğru cümle kurma, asıl repliğin çalması, sınav sorusu, sonuç ekranı.
 - iPhone 18 Pro simülatörü (Arapça, A2): cümle ilk denemede doğru kuruldu, geçti. 0.5.1 iPhone sürümü derlenmedi, yeni kod 0.5.0 uygulamasına yerleştirilerek denendi.
-- Bulunan, düzeltilmedi: Android'de Türkçe ekle başlayan Farsça/Arapça ek açıklaması soldan sağa diziliyor, okuması zorlaşıyor.
-- Bu turda denenmedi: 5, 6 ve 8. adımlar, güncellemede eski verinin korunması (emülatörde veri yoktu), gerçek telefon.
+- Bulunan ve düzeltilen: Android'de Türkçe ekle başlayan Farsça/Arapça ek açıklaması soldan sağa diziliyordu. APK yeniden derlendi; emülatörde Farsça ve Arapça birer açıklama doğru yönde göründü. iPhone'da yeniden bakılmadı.
+- Yeniden kurulumda (0.5.1 üstüne 0.5.1) profil ve tekrar kartları korundu.
+- Bu turda denenmedi: 5, 6 ve 8. adımlar, 0.5.0'dan geçişte eski verinin korunması (emülatörde veri yoktu), gerçek telefon.
 
 ## Pilotun "başarılı" sayılması
 Okuma kuralları `pilot-olcutleri.md` içinde. 5 öğrenciyle istatistik yapılmaz; ölçütler **karar verdirici sinyaldir**, kanıt değildir.
