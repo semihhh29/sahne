@@ -9,20 +9,20 @@ Bu bir **pilot kullanılabilirlik testidir**, araştırma değildir. Etik kurul 
 | Katılımcı | 5 öğrenci, A2–B1 Türkçe, mümkünse farklı ana diller (en, ar, ary, fa, ru) |
 | Süre | 30 dakika (5 dk giriş, 20 dk görevler, 5 dk anket ve kapanış) |
 | Yöntem | Sesli düşünme: katılımcı ne düşündüğünü yüksek sesle söyler |
-| Cihaz | Moderatörün test telefonu, Expo Go ile |
+| Cihaz | Öğrencinin Android telefonu (pilot APK) ya da moderatörün test cihazı (geliştirme sürümü) |
 | Kayıt | **Ses ve video kaydı yok.** Yalnızca kâğıt gözlem formu, adsız katılımcı kodu (K1–K5) |
 | Moderatör | Kurucu |
 
 ## Testten önce (moderatör)
 
-- [ ] Telefon şarjlı, internete bağlı, Expo Go açık, geliştirme sunucusu çalışıyor.
-- [ ] Uygulama verisi sıfır: **Ben → Verimi sil** ya da Expo Go'da uygulamayı silip yeniden aç. Kurulum ekranı ilk açılışta görünmeli.
+- [ ] Telefon şarjlı, internete bağlı, pilot APK ya da geliştirme sürümü kurulu.
+- [ ] Uygulama verisi sıfır: **Ben → Verimi sil** ya da uygulamayı silip yeniden kur. Kurulum ekranı ilk açılışta görünmeli.
 - [ ] YouTube sahneleri açılıyor mu? Bir sahneyi önceden dene.
 - [ ] Bildirim ve sessiz mod kapalı. Ses açık.
 - [ ] Katılımcı bilgilendirme metni (`katilimci-bilgilendirme.md`) katılımcının dilinde basılı ya da ekranda hazır.
 - [ ] 1 boş gözlem formu ve 1 anket kâğıdı, kalem, saat.
 
-Not: Expo Go geliştirme modunda çalıştığı için doğrulanmamış kartlar da gösterilir ve altında "taslak · kontrol edilmedi" yazar. Katılımcıya bunu önceden söyle; içerik hataları ayrı not edilir, katılımcının hatası sayılmaz.
+Not: Pilot sürümünde öğretmenin onaylamadığı kartlar da gösterilir ve altında "taslak · kontrol edilmedi" yazar. Katılımcıya bunu önceden söyle; içerik hataları ayrı not edilir, katılımcının hatası sayılmaz.
 
 ## Moderatör senaryosu
 
