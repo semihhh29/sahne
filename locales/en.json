@@ -1,4 +1,6 @@
 {
-  "NSMicrophoneUsageDescription": "Sahne uses the microphone so you can repeat a line in your own voice (shadowing). The recording stays on your device.",
-  "NSSpeechRecognitionUsageDescription": "Sahne turns your recording into text on this device only, to check whether your pronunciation is understood. Your voice is not sent anywhere."
+  "ios": {
+    "NSMicrophoneUsageDescription": "Sahne uses the microphone so you can repeat a line in your own voice (shadowing). The recording stays on your device.",
+    "NSSpeechRecognitionUsageDescription": "Sahne turns your recording into text on this device only, to check whether your pronunciation is understood. Your voice is not sent anywhere."
+  }
 }

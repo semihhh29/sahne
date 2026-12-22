@@ -2,6 +2,19 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [SemVer](https://semver.org/lang/tr/).
 
+## 0.5.0 (2026-12-22): ölçüm ve pilot hazırlığı
+Konsey ölçütü: "Bu madde öğrencinin geri dönüp dönmediğini ve öğrenip öğrenmediğini anlamamıza yardım ediyor mu?"
+
+- **Tek "anlaşılan cümle" tanımı** (`src/olcum.ts`): sonuç ekranı, Ben sekmesi ve haftalık özet aynı sayıyı verir. Sınav tipi soru ve "Ek dinle" ayrı sayılır. (0.4'te sonuç ekranı "8'de 1", Ben sekmesi "0" diyebiliyordu.)
+- **Bırakma noktası:** oturum sonuçtan önce kapanırsa `oturum_birakti` olayı hangi kartta kalındığını kaydeder.
+- **Önerici önce seviyeye bakar:** A1/A2 öğrencisine, sevdiği tür B1 olsa bile önce A2 sahnesi gelir; tür seviye içinde sıralar.
+- **Video denetimi `npm run kontrol` içinde:** kaldırılmış ya da gömmesi kapalı video kontrolü düşürür; internet yoksa uyarır.
+- **Pilot imza anahtarı:** APK artık herkesin bildiği şablon anahtarla değil, git dışında tutulan pilot anahtarıyla imzalanır (`npm run apk`). Parmak izi `belgeler/pilot-anahtar-parmakizi.txt`.
+- **Sağdan sola diller:** kurulum başlığı, geri oku, ilerleme çubuğu, onay kutuları, afiş ızgarası ve Ben satırları aynalanır.
+- **iOS izin metinleri 5 dilde** (tr, en, ar, fa, ru; DeepL). Darija için iOS'ta ayrı dil yok, telefon dili Arapçaysa Arapça görünür.
+- **Sahne sonu mini anket:** "kolay / tam bana göre / zor", dışa aktarımda.
+- **Pilot rehberi:** 10 gün, Gün 2 ve Gün 10 görüşme soruları, dışa aktarımı okuma notları.
+
 ## [0.4.0] — 2026-12-22 · "Sağlam temel"
 
 ### Eklendi

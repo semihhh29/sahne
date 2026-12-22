@@ -1,4 +1,6 @@
 {
-  "NSMicrophoneUsageDescription": "Sahne, repliği kendi sesinle tekrar etmen (gölgeleme) için mikrofonu kullanır. Kayıt yalnızca cihazında kalır.",
-  "NSSpeechRecognitionUsageDescription": "Sahne, kaydını yalnızca bu cihazda yazıya çevirip telaffuzunun anlaşılıp anlaşılmadığını gösterir. Ses hiçbir yere gönderilmez."
+  "ios": {
+    "NSMicrophoneUsageDescription": "Sahne, repliği kendi sesinle tekrar etmen (gölgeleme) için mikrofonu kullanır. Kayıt yalnızca cihazında kalır.",
+    "NSSpeechRecognitionUsageDescription": "Sahne, kaydını yalnızca bu cihazda yazıya çevirip telaffuzunun anlaşılıp anlaşılmadığını gösterir. Ses hiçbir yere gönderilmez."
+  }
 }
