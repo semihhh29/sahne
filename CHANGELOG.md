@@ -12,6 +12,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [S
 - Belgeler: `sahne-ekleme.md` (şablon ve kontrol listesi), `gizlilik-politikasi.md` (mağaza formu cevaplarıyla), `dagitim-rehberi.md`, `pilot-runbook.md` (duman testi dahil).
 - Kişiselleştirme: seviye ön ayarları A1–B2, izlenen diziler ve sevilen türler, şeffaf öneri sıralayıcısı ve gerekçe etiketleri, seviye önerisi (hiçbir zaman sessizce uygulanmaz), öğrencinin kendi seçtiği hatırlatma saati.
 
+### Doğrulandı
+- iOS simülatörü (0.4.0, build 2): kurulum, kişisel öneri, aydınlatma metni, zorla üretilen hata → hata ekranı ve cihazdaki kayıt.
+- Android 16 emülatörü, release APK (arm64, 0.4.0, versionCode 2): kurulum, öneri gerekçeleri, YouTube oynatma, 8 soruluk akış, sonuç ekranı, "Verimi dışa aktar" paylaşımı, Arapça kurulum.
+- Yedek paketten temiz klon: `npm ci` + `npm run kontrol` geçti.
+
 ### Değişti
 - Aydınlatma metni 6 dilde güncellendi: diziler, türler, hatırlatma saati, hata günlüğü ve öğretmen raporundaki yeni sütunlar.
 - Test yükleyicisi JSON içe aktarmayı destekliyor.
@@ -20,7 +25,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [S
 ### Bilinen sınırlar
 - Native (Swift/Kotlin) çökmeleri hata günlüğüne düşmez.
 - `PILOT_TASLAK` hâlâ açık: onaylanmamış kartlar da "taslak" etiketiyle sorulur.
-- Android derlemesi ve duman testi, Android SDK lisansının kabulünü bekliyor.
+- Pilot APK hata ayıklama anahtarıyla imzalı: yan yükleme için yeterli, mağazaya yüklenemez.
+- Arapça/Farsça/Darija'da metin sağa hizalı ve düzen bozulmuyor, ama ilerleme çubuğu, geri oku, onay kutusu ve afiş ızgarası aynalanmıyor (0.5, erişilebilirlik geçişiyle).
+- Bildirim izni ve hatırlatma saati kaydı Android emülatöründe denenmedi (sistem izin penceresi).
 - Telaffuz kontrolü yalnızca gerçek iPhone'da denenebilir (simülatörde cihaz içi konuşma tanıma yok).
 
 ## [0.3.0] — 2026-12-22 · "Pilot prototip"
