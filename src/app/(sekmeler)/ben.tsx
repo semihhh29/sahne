@@ -18,6 +18,7 @@ import type { MetinAnahtari } from '@/arayuz';
 import { DIZILER, TURLER, turIcerikVar } from '@/icerik';
 import { seviyeAyari } from '@/seviye';
 import { hatalariOku } from '@/hata-gunlugu';
+import { toplamAnlasilan } from '@/olcum';
 import { useYerel } from '@/yerel';
 
 export default function Ben() {
@@ -31,7 +32,7 @@ export default function Ben() {
   const kendi = kelimeSayilari(ilerleme.hafiza);
   const kendiToplam = kendi.yeni + kendi.ogreniliyor + kendi.oturdu;
   const kutuToplam = yt.yeni + yt.ogreniliyor + yt.oturdu;
-  const anlasilan = Object.values(ilerleme.karakterler).reduce((t, l) => t + l.length, 0);
+  const anlasilan = toplamAnlasilan(ilerleme.karakterler);
   const yapabildiklerim = SAHNELER.filter((s) => ilerleme.biten.includes(s.id));
   const karakterler = KARAKTERLER.filter((k) => ilerleme.karakterler[k.id]);
 

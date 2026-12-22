@@ -1,6 +1,7 @@
 // Cihazda tutulan profil, ilerleme ve yalnızca eklenen olay kaydı.
 // Sunucuya hiçbir şey gönderilmez (etik kurul onayına kadar).
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { anlasilanKartlar } from './olcum';
 import type { Dil } from './diller';
 import type { Tur } from './icerik';
 import type { Kutu } from './tekrar';
@@ -71,7 +72,7 @@ export type OlayTipi =
   | 'kayit' | 'sahne_ac' | 'sahne_izle' | 'sahne_izle_bitti' | 'sahne_bitti'
   | 'bolum_izlendi' | 'favori' | 'dizi_iste' | 'kelime_ekle' | 'takip' | 'kelime_tekrar'
   | 'tekrar' | 'yavas' | 'altyazi' | 'cevap' | 'emin_degilim' | 'kelime' | 'turkce_goster' | 'hata_bildir'
-  | 'ek_cevap' | 'erken_cikis'
+  | 'ek_cevap' | 'erken_cikis' | 'oturum_birakti'
   | 'bildirim_izin'
   | 'kelime_ekle'
   | 'golgeleme'
@@ -293,11 +294,10 @@ export function haftaOzeti(olaylar: Olay[]): HaftaOzeti {
     if (o.zaman < bas) continue;
     if (o.tip === 'sahne_bitti') oz.sahne++;
     if (o.tip === 'cevap' || o.tip === 'emin_degilim') oz.cevap++;
-    if (o.tip === 'cevap' && o.dogru) {
-      oz.anlasilan++;
-      if (o.ek) oz.ekler[o.ek] = (oz.ekler[o.ek] ?? 0) + 1;
-    }
+    if (o.tip === 'cevap' && o.dogru && o.ek) oz.ekler[o.ek] = (oz.ekler[o.ek] ?? 0) + 1;
   }
+  // "Anlaşılan cümle" tanımı tek yerde (src/olcum.ts): bu hafta doğru anlaşılan farklı cümle
+  oz.anlasilan = anlasilanKartlar(olaylar.filter((o) => o.zaman >= bas)).size;
   return oz;
 }
 

@@ -21,6 +21,7 @@ import {
 import Golgeleme from '@/bilesenler/Golgeleme';
 import { sahneKartlari } from '@/oturum-kur';
 import SaatSecici from '@/bilesenler/SaatSecici';
+import { oturumSonucu } from '@/olcum';
 import { seviyeAyari } from '@/seviye';
 import type { MetinAnahtari } from '@/arayuz';
 import { bolumEtiketi, useYerel } from '@/yerel';
@@ -130,6 +131,20 @@ export default function Oturum() {
   const liste = useRef<FlatList<Sayfa>>(null);
   const acilis = useRef(0);
   const bitenSahneler = useRef(new Set<string>());
+  // Bırakma noktası: oturum sonuç ekranına gelmeden kapanırsa (düğme ya da geri hareketi) hangi sayfada bırakıldığı kaydedilir
+  const konum = useRef<{ no: number; toplam: number; sayfa?: Sayfa; olay?: typeof d.olay }>({ no: 0, toplam: 0 });
+  useEffect(() => {
+    konum.current = { no, toplam: sayfalar.length, sayfa: sayfalar[no], olay: d.olay };
+  });
+  useEffect(() => () => {
+    const { no: n, toplam, sayfa, olay } = konum.current;
+    if (!sayfa || sayfa.tur === 'sonuc' || !olay) return;
+    olay('oturum_birakti', {
+      sahneId: sayfa.sahne.id,
+      kartId: sayfa.tur === 'kart' ? sayfa.oge.kart.id : sayfa.tur === 'tys' ? sayfa.soru.id : undefined,
+      deger: `${sayfa.tur}:${n + 1}/${toplam}`,
+    });
+  }, []);
 
   useEffect(() => {
     acilis.current = simdi();
@@ -252,8 +267,8 @@ export default function Oturum() {
 
   // --- Ölçüler ---
   const videoGenislik = yatay ? Math.min(width * 0.56, (height - ic.top - ic.bottom - 96) * (16 / 9)) : width;
-  const dogruSayisi = Object.values(cevaplar).filter((c) => c.dogru).length;
-  const kartSayisi = sayfalar.filter((p) => p.tur === 'kart' || p.tur === 'tys').length;
+  // Ölçüm tanımı src/olcum.ts: sonuç ekranı ile Ben sekmesi aynı "anlaşılan cümle"yi sayar
+  const sonuc = oturumSonucu(sayfalar, cevaplar);
   // Bölümde her sahne bir parça, tekrarda her kart bir parça; parça içi ilerleme kısmi dolar
   const parcalar = useMemo(() => {
     const anahtar = (p: Sayfa) => (p.tur === 'sonuc' ? '' : tur === 'tekrar' && p.tur === 'kart' ? p.oge.kart.id : p.sahne.id);
@@ -352,10 +367,10 @@ export default function Oturum() {
     if (p.tur === 'sonuc') {
       return (
         <SonucSayfasi
-          dogru={dogruSayisi}
-          toplam={kartSayisi}
+          dogru={sonuc.dogru}
+          toplam={sonuc.toplam}
           tekrar={tur === 'tekrar'}
-          kacan={Object.values(cevaplar).filter((c) => !c.dogru).length}
+          kacan={sonuc.kacan}
           yeniKarakterler={yeniKarakterler}
           bolumId={bolumId}
           onKapat={() => router.back()}
