@@ -4,7 +4,7 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fs
 import type { Card, Grade } from 'ts-fsrs';
 import type { Not } from './not';
 
-export const ALGO_SURUMU = 'fsrs6-varsayilan-r0.9-adim10dk-altyaziAgain';
+export const ALGO_SURUMU = 'fsrs6-varsayilan-r0.9-adim10dk-altyaziAgain-metinGorulduEloYok';
 
 export type Hafiza = {
   due: number;

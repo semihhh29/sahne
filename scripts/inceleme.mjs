@@ -5,10 +5,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { SAHNELER, KARAKTERLER } from '../src/sahneler.ts';
 import { icerikHatalari } from '../src/icerik-dogrula.ts';
+import { birlestir } from '../src/cumle-kur.ts';
 import { kartOzeti } from '../src/denetim.ts';
 
 const ONAY_DOSYASI = new URL('../src/onaylar.json', import.meta.url);
-const SUTUNLAR = ['kimlik', 'tur', 'dizi', 'sahne', 'seviye', 'izle', 'konusan', 'turkce_metin', 'dogru_anlam', 'yanlis_sik_1', 'yanlis_sik_2', 'ek_dinle', 'karar', 'onaylayan', 'tarih', 'not', 'surum'];
+const SUTUNLAR = ['kimlik', 'tur', 'dizi', 'sahne', 'seviye', 'izle', 'konusan', 'turkce_metin', 'dogru_anlam', 'yanlis_sik_1', 'yanlis_sik_2', 'ek_dinle', 'cumle_kur', 'karar', 'onaylayan', 'tarih', 'not', 'surum'];
 
 const hucre = (v) => { const m = String(v ?? ''); return /[",;\n]/.test(m) ? `"${m.replace(/"/g, '""')}"` : m; };
 
@@ -41,11 +42,12 @@ function disa() {
       // Metni değişmiş kartın eski onayı tabloya taşınmaz
       const o = onaylar[k.id]?.ozet === kartOzeti(s, k) ? onaylar[k.id] : undefined;
       satirlar.push([k.id, 'kart', s.dizi, s.baslik, s.seviye, link(s.kaynak.bas + k.basMs / 1000), ad(k.konusan), k.metin, k.secenekler[0], k.secenekler[1], k.secenekler[2],
-        k.ekDinle ? `${k.ekDinle.kelime} (şıklar: ${k.ekDinle.secenekler.join(' / ')})` : '', o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? '', kartOzeti(s, k)].map(hucre).join(','));
+        k.ekDinle ? `${k.ekDinle.kelime} (şıklar: ${k.ekDinle.secenekler.join(' / ')})` : '',
+        k.kur ? `${[k.kur.parcalar, ...(k.kur.kabul ?? [])].map(birlestir).join(' = ')} (fazla parça: ${k.kur.celdirici})` : '', o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? '', kartOzeti(s, k)].map(hucre).join(','));
     }
     for (const q of s.tys ?? []) {
       const o = onaylar[q.id];
-      satirlar.push([q.id, 'sinav_sorusu', s.dizi, s.baslik, s.seviye, link(s.kaynak.bas), '', q.soru, q.secenekler[0], q.secenekler[1], q.secenekler[2] + ' / ' + q.secenekler[3], '',
+      satirlar.push([q.id, 'sinav_sorusu', s.dizi, s.baslik, s.seviye, link(s.kaynak.bas), '', q.soru, q.secenekler[0], q.secenekler[1], q.secenekler[2] + ' / ' + q.secenekler[3], '', '',
         o ? 'ONAY' : '', o?.onaylayan ?? '', o?.tarih ?? '', o?.not ?? '', ''].map(hucre).join(','));
     }
   }

@@ -21,6 +21,8 @@ export type CevapSinyali = {
   sureMs: number; altyazi: boolean; yavas: number; tekrar: number; secilen?: number;
   /** Aynı replik bu oturumda az önce "Ek dinle" olarak soruldu (açıklama gösterildi): ek kanıtı sayılmaz */
   ekSonrasi?: boolean;
+  /** "Ek dinle"den önce aynı cümlenin yazısı görüldü: cevap FSRS'e girer, Elo'ya girmez */
+  metinGoruldu?: boolean;
 };
 
 export type Oge = { sahne: Sahne; kart: Kart };
@@ -55,6 +57,8 @@ type Durum = {
   /** "Ek dinle" kartının cevabı: ayrı zamanlama anahtarı ("ek:{kartId}"), ek becerisine kanıt */
   ekCevapKaydet: (o: Oge, dogru: boolean | null, sinyal: CevapSinyali) => void;
   tysCevapKaydet: (s: Sahne, q: TysSoru, dogru: boolean | null, sinyal: { sureMs: number; secilen?: number; altyazi: boolean }) => void;
+  /** dogru: ilk denemede kurdu mu; ilk: ilk kurduğu cümle; deneme: 0 (bakmadan geçti), 1 ya da 2 */
+  kurCevapKaydet: (o: Oge, s: { dogru: boolean | null; ilk: string; deneme: number }, sureMs: number) => void;
   sahneBitti: (s: Sahne) => void;
   bolumIzlendi: (b: Bolum) => void;
   takipDegistir: (diziId: string) => void;
@@ -129,7 +133,7 @@ export function DurumSaglayici({ children }: { children: ReactNode }) {
     const zaman = simdi();
     const i0 = ilerlemeRef.current;
     const not = notVer({ dogru, altyazi: sg.altyazi, yavas: sg.yavas > 0, tekrar: sg.tekrar });
-    const ekKaniti = kanit !== 'anlam' && !!o.kart.ek && dogru !== null;
+    const ekKaniti = kanit !== 'anlam' && !!o.kart.ek && dogru !== null && !sg.metinGoruldu;
     const elo = ekKaniti
       ? eloGuncelle(i0.elo, {
           ek: o.kart.ek!.ad, madde: anahtar, dogru: dogru === true,
@@ -138,7 +142,7 @@ export function DurumSaglayici({ children }: { children: ReactNode }) {
       : undefined;
     olay(kanit === 'ek_dinle' ? 'ek_cevap' : dogru === null ? 'emin_degilim' : 'cevap', {
       sahneId: o.sahne.id, kartId: o.kart.id, dogru: dogru ?? undefined, sureMs: sg.sureMs, altyaziAcikti: sg.altyazi,
-      ek: o.kart.ek?.ad, secilen: sg.secilen, kanit, ekSonrasi: sg.ekSonrasi || undefined,
+      ek: o.kart.ek?.ad, secilen: sg.secilen, kanit, ekSonrasi: sg.ekSonrasi || undefined, metinGoruldu: sg.metinGoruldu || undefined,
       kcIds: [...(o.kart.ek ? [`ek:${o.kart.ek.ad}`] : []), ...Object.keys(o.kart.kelimeler ?? {}).map((k) => `kelime:${k}`)],
       icerikSurumu: ICERIK_SURUMU, algoSurumu: ALGO_SURUMU, oturumNo: oturumNo(),
       tekrarSayisi: sg.tekrar, yavasSayisi: sg.yavas, fsrsTahmin: hatirlama(i0.hafiza[anahtar], zaman),
@@ -257,6 +261,11 @@ export function DurumSaglayici({ children }: { children: ReactNode }) {
       olay('tys_cevap', { sahneId: s.id, kartId: q.id, dogru: dogru ?? undefined, sureMs: sg.sureMs, secilen: sg.secilen, altyaziAcikti: sg.altyazi });
       guncelle((i) => ({ ...i, tysCevaplari: { ...i.tysCevaplari, [q.id]: dogru === true } }));
     },
+    // Üretim görevi: yalnızca olay kaydı. FSRS, Elo ve "anlaşılan cümle" değişmez (yeni görevin zorluğu ölçülmedi)
+    kurCevapKaydet: (o, s, sureMs) => olay('kur_cevap', {
+      sahneId: o.sahne.id, kartId: o.kart.id, dogru: s.dogru ?? undefined, sureMs, deger: `${s.deneme}|${s.ilk}`,
+      icerikSurumu: ICERIK_SURUMU, oturumNo: oturumNo(),
+    }),
     sahneBitti: (s) => {
       olay('sahne_bitti', { sahneId: s.id });
       // Bildirim izni artık açılışta ya da sahne sonunda kendiliğinden sorulmaz:

@@ -29,6 +29,12 @@ Hedef: bir sahneyi şablondan eklemek ve doğrulamak 30 dakikadan kısa sürsün
 },
 ```
 
+Her sahnede bir karta `kur` ekle ("Cümleyi kur": öğrenci anlamdan Türkçeyi parçalarla kurar). Kısa, sahnenin hedefine uyan ve şüpheli olmayan bir replik seç:
+```ts
+kur: { parcalar: ['Benim', 'çalışmam', 'lazım'], celdirici: 'çalışmak', kabul: [['çalışmam', 'lazım', 'Benim']] },
+```
+Kelime içi bölünme `-` ile yazılır (`anla-`, `-malı-`, `-ydım`). Çeldirici cümleye konunca başka bir doğru cümle vermemeli. Türkçede doğru olan başka sıraları `kabul`e yaz.
+
 Yeni karakter varsa `KARAKTERLER` listesine ekle. Şık çevirileri: `npm run cevir`.
 
 ## 3. Doğrula

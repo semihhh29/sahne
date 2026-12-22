@@ -78,6 +78,7 @@ export type OlayTipi =
   | 'kelime_ekle'
   | 'golgeleme'
   | 'tys_cevap'
+  | 'kur_cevap'
   | 'ogretmen_rapor'
   | 'profil_degisti'
   | 'seviye_oneri'
@@ -104,6 +105,8 @@ export type Olay = {
   kanit?: 'anlam' | 'ek' | 'ek_dinle';
   /** Aynı replik az önce "Ek dinle" olarak soruldu: bu anlam cevabı ek kanıtı sayılmadı */
   ekSonrasi?: boolean;
+  /** "Ek dinle"den önce cümlenin yazısı görüldü (A2): dinleme kanıtı sayılmadı, Elo'ya girmedi */
+  metinGoruldu?: boolean;
   icerikSurumu?: string;
   algoSurumu?: string;
   /** Kaçıncı oturum (sahne_ac sayısı) */
@@ -330,7 +333,7 @@ export type EkSayisi = { ek: string; deneme: number; dogru: number };
 export function ekSayilari(olaylar: Olay[]): EkSayisi[] {
   const m = new Map<string, EkSayisi>();
   for (const o of olaylar) {
-    if (!o.ek || (o.tip !== 'cevap' && o.tip !== 'ek_cevap') || (o.kanit !== 'ek' && o.kanit !== 'ek_dinle')) continue;
+    if (!o.ek || (o.tip !== 'cevap' && o.tip !== 'ek_cevap') || (o.kanit !== 'ek' && o.kanit !== 'ek_dinle') || o.metinGoruldu) continue;
     const s = m.get(o.ek) ?? { ek: o.ek, deneme: 0, dogru: 0 };
     s.deneme++;
     if (o.dogru) s.dogru++;

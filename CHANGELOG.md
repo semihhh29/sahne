@@ -2,6 +2,10 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [SemVer](https://semver.org/lang/tr/).
 
+## Yayımlanmadı
+- **Cümleyi kur:** her sahnenin sonunda (sınav sorusundan önce) öğrenci anlamı kendi dilinde görür, Türkçesini parçalardan kurar; bir parça fazladır, bir yeniden deneme vardır, sonra asıl replik çalar. A1'de sorulmaz. Tekrar programına, Elo'ya ve "anlaşılan cümle" sayısına girmez; `kur_cevap` olayıyla ayrı tutulur. Altı cümle ve ar/fa/ru/ary arayüz metinleri taslak: öğretmen onayı bekliyor.
+- **A2'de "Ek dinle" ölçümü düzeltildi:** bu seviyede soru, cümlenin yazısı görüldükten sonra geliyor; cevap artık dinleme kanıtı sayılmıyor (Elo ve ek sayıları dışında).
+
 ## 0.5.0 (2026-12-22): ölçüm ve pilot hazırlığı
 Konsey ölçütü: "Bu madde öğrencinin geri dönüp dönmediğini ve öğrenip öğrenmediğini anlamamıza yardım ediyor mu?"
 

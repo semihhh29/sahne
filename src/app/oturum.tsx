@@ -18,6 +18,8 @@ import { aralik, karakter, karakterAdi, Kart, Sahne, SAHNELER, TysSoru, videoKim
 import {
   BOSLUK, Cip, Dugme, KOSE, ParcaliCubuk, satirYonu, Simge, titret, useRenk, YuvarlakDugme, Yazi,
 } from '@/tasarim';
+import CumleKur, { type KurDurumu, type KurSonucu } from '@/bilesenler/CumleKur';
+import { kurKarti } from '@/cumle-kur';
 import Golgeleme from '@/bilesenler/Golgeleme';
 import { sahneKartlari } from '@/oturum-kur';
 import SaatSecici from '@/bilesenler/SaatSecici';
@@ -30,6 +32,7 @@ type Sayfa =
   | { tur: 'izle'; sahne: Sahne; sahneNo: number; sahneSayisi: number }
   | { tur: 'kart'; sahne: Sahne; oge: Oge; kartNo: number; kartSayisi: number; ekDinle: boolean }
   | { tur: 'tys'; sahne: Sahne; soru: TysSoru; kartNo: number; kartSayisi: number }
+  | { tur: 'kur'; sahne: Sahne; oge: Oge; kartNo: number; kartSayisi: number }
   | { tur: 'sonuc' };
 
 type Cevap = { secilen: number | null; dogru: boolean | null };
@@ -77,13 +80,16 @@ function sayfalariKur(tur: string, id: string | undefined, ilerleme: ReturnType<
       const ekSonra = ayar.ekDinle === 'sonra';
       // B1 sınav tipi soru(lar) sahnenin sonunda; yarım bölümde daha önce cevaplananlar atlanır
       const tysler = (ayar.enCokKart !== null ? [] : sahne.tys ?? []).filter((q) => sorulabilir(q) && !(kalan.length > 0 && ilerleme.tysCevaplari?.[q.id]));
-      const n = kartlar.length + (ekKart ? 1 : 0) + tysler.length;
+      // Cümleyi kur: sahnenin kartları bitince, sınav sorusundan önce. A1'de yok (cümle kurmak için erken)
+      const kurK = ayar.enCokKart === null ? kurKarti(tumKartlar) : undefined;
+      const n = kartlar.length + (ekKart ? 1 : 0) + (kurK ? 1 : 0) + tysler.length;
       const kay = ekKart ? 1 : 0;
       sayfalar.push({ tur: 'izle', sahne, sahneNo: hepsi.indexOf(sahne) + 1, sahneSayisi: hepsi.length });
       if (ekKart && !ekSonra) sayfalar.push({ tur: 'kart', sahne, oge: { sahne, kart: ekKart }, kartNo: 1, kartSayisi: n, ekDinle: true });
       kartlar.forEach((kart, i) => sayfalar.push({ tur: 'kart', sahne, oge: { sahne, kart }, kartNo: i + 1 + (ekSonra ? 0 : kay), kartSayisi: n, ekDinle: false }));
       if (ekKart && ekSonra) sayfalar.push({ tur: 'kart', sahne, oge: { sahne, kart: ekKart }, kartNo: kartlar.length + 1, kartSayisi: n, ekDinle: true });
-      tysler.forEach((soru, i) => sayfalar.push({ tur: 'tys', sahne, soru, kartNo: kartlar.length + kay + i + 1, kartSayisi: n }));
+      if (kurK) sayfalar.push({ tur: 'kur', sahne, oge: { sahne, kart: kurK }, kartNo: kartlar.length + kay + 1, kartSayisi: n });
+      tysler.forEach((soru, i) => sayfalar.push({ tur: 'tys', sahne, soru, kartNo: kartlar.length + kay + (kurK ? 1 : 0) + i + 1, kartSayisi: n }));
     });
   }
   sayfalar.push({ tur: 'sonuc' });
@@ -110,6 +116,7 @@ export default function Oturum() {
   );
   const [no, setNo] = useState(0);
   const [cevaplar, setCevaplar] = useState<Record<number, Cevap>>({});
+  const [kurlar, setKurlar] = useState<Record<number, KurDurumu>>({});
   const [izlenen, setIzlenen] = useState<Record<number, boolean>>({});
   const [oynat, setOynat] = useState(1);
   // Kart repliği her bitişte artar (gölgelemede otomatik karşılaştırma için)
@@ -160,7 +167,7 @@ export default function Oturum() {
     }
     olay(yeni === 'arkada' ? 'oturum_arkada' : 'oturum_birakti', {
       oturumId, sahneId: p.sahne.id,
-      kartId: p.tur === 'kart' ? p.oge.kart.id : p.tur === 'tys' ? p.soru.id : undefined,
+      kartId: p.tur === 'kart' || p.tur === 'kur' ? p.oge.kart.id : p.tur === 'tys' ? p.soru.id : undefined,
       deger: `${p.tur}:${n + 1}/${sayfalar.length}`,
     });
   };
@@ -195,7 +202,7 @@ export default function Oturum() {
     }
     return undefined;
   }, [no, sayfalar]);
-  const parca = sonSahne ? aralik(sonSahne, sayfa.tur === 'kart' ? sayfa.oge.kart : undefined) : undefined;
+  const parca = sonSahne ? aralik(sonSahne, sayfa.tur === 'kart' || sayfa.tur === 'kur' ? sayfa.oge.kart : undefined) : undefined;
   const videoId = sonSahne ? videoKimligi(sonSahne) : null;
   const acik = (i: number) => {
     const p = sayfalar[i];
@@ -204,6 +211,8 @@ export default function Oturum() {
     return p.tur === 'izle' ? true : !!cevaplar[i];
   };
   const ileriAcik = acik(no);
+  // Cümleyi kur: cevaptan önce ses cevabı verir; oynatıcı durur, oynatma düğmeleri görünmez (yerleri durur: panel yüksekliği değişirse liste yeniden kurulur)
+  const kurBekliyor = sayfa.tur === 'kur' && !cevaplar[no];
 
   const sahneyiBitir = (s: Sahne) => {
     if (tur !== 'bolum' || bitenSahneler.current.has(s.id)) return;
@@ -218,8 +227,8 @@ export default function Oturum() {
       for (let i = no; i < yeni; i++) {
         const p = sayfalar[i];
         const sonraki = sayfalar[i + 1];
-        const soru = sonraki.tur === 'kart' || sonraki.tur === 'tys';
-        if ((p.tur === 'kart' || p.tur === 'tys') && (!soru || sonraki.sahne.id !== p.sahne.id)) sahneyiBitir(p.sahne);
+        const soru = sonraki.tur === 'kart' || sonraki.tur === 'kur' || sonraki.tur === 'tys';
+        if ((p.tur === 'kart' || p.tur === 'kur' || p.tur === 'tys') && (!soru || sonraki.sahne.id !== p.sahne.id)) sahneyiBitir(p.sahne);
         if (p.tur === 'izle' && !soru) sahneyiBitir(p.sahne);
       }
     }
@@ -268,6 +277,13 @@ export default function Oturum() {
     return a('kelimeEklendi', { k: tr });
   };
 
+  // Cümleyi kur: sonuç gelince asıl replik çalar (oynatıcı 0'dan sayaca döner)
+  const kurSonucu = (s: KurSonucu, i: number) => {
+    if (i !== no || sayfa.tur !== 'kur' || cevaplar[no]) return;
+    setCevaplar((c) => ({ ...c, [no]: { secilen: null, dogru: s.dogru } }));
+    d.kurCevapKaydet(sayfa.oge, s, simdi() - acilis.current);
+  };
+
   const sec = (secilen: number | null, i: number = no) => {
     if (i !== no || sayfa.tur !== 'kart' || cevaplar[no]) return;
     const dogru = secilen === null ? null : secilen === 0;
@@ -277,7 +293,8 @@ export default function Oturum() {
     AccessibilityInfo.announceForAccessibility(y(dogru ? 'cevapDogru' : secilen === null ? 'cevapBos' : 'cevapYanlis'));
     const kartId = sayfa.oge.kart.id;
     const ekSonrasi = !sayfa.ekDinle && sayfalar.some((p, j) => j < no && p.tur === 'kart' && p.ekDinle && p.oge.kart.id === kartId);
-    const sinyal = { sureMs: simdi() - acilis.current, altyazi: altyaziAcildi, yavas: yavasSayisi + (hiz < 1 ? 1 : 0), tekrar: tekrarSayisi, secilen: secilen ?? undefined, ekSonrasi };
+    const metinGoruldu = sayfa.ekDinle && sayfalar.some((p, j) => j < no && p.tur === 'kart' && !p.ekDinle && p.oge.kart.id === kartId);
+    const sinyal = { sureMs: simdi() - acilis.current, altyazi: altyaziAcildi, yavas: yavasSayisi + (hiz < 1 ? 1 : 0), tekrar: tekrarSayisi, secilen: secilen ?? undefined, ekSonrasi, metinGoruldu };
     if (sayfa.ekDinle) d.ekCevapKaydet(sayfa.oge, dogru, sinyal);
     else d.cevapKaydet(sayfa.oge, dogru, sinyal);
   };
@@ -315,7 +332,7 @@ export default function Oturum() {
   const parcaSayisi = parcalar.length;
   const gecenParca = sayfa.tur === 'sonuc'
     ? parcaSayisi
-    : parcalar.reduce((t, idx) => t + idx.filter((i) => i < no || (i === no && ileriAcik && sayfalar[i].tur === 'kart')).length / idx.length, 0);
+    : parcalar.reduce((t, idx) => t + idx.filter((i) => i < no || (i === no && ileriAcik && sayfalar[i].tur !== 'izle')).length / idx.length, 0);
   const favori = sayfa.tur === 'kart' && d.ilerleme.favoriler.includes(sayfa.oge.kart.id);
   // Seviye: A1 hep açık; A2 sahne izlenince; B1/B2 yalnızca cevaptan sonra
   const altyaziAcilabilir = tur === 'tekrar' || ayar.altyazi === 'acik'
@@ -342,7 +359,7 @@ export default function Oturum() {
         videoId={videoId}
         bas={parca.bas}
         son={parca.son}
-        oynatSayaci={sayfa.tur === 'sonuc' ? 0 : oynat}
+        oynatSayaci={sayfa.tur === 'sonuc' || kurBekliyor ? 0 : oynat}
         hiz={hiz}
         genislik={videoGenislik}
         onBitti={() => {
@@ -371,7 +388,7 @@ export default function Oturum() {
   ) : null;
 
   const kontroller = sayfa.tur !== 'sonuc' && (
-    <View style={s.kontroller}>
+    <View style={[s.kontroller, kurBekliyor && { opacity: 0, pointerEvents: 'none' }]} accessibilityElementsHidden={kurBekliyor} importantForAccessibility={kurBekliyor ? 'no-hide-descendants' : 'auto'}>
       <YuvarlakDugme simge="yinele" etiket={a('tekrarOynat')} onPress={() => { setOynat((n) => n + 1); setTekrarSayisi((n) => n + 1); d.olay('tekrar', { kartId: sayfa.tur === 'kart' ? sayfa.oge.kart.id : undefined, sahneId: sonSahne?.id }); }} />
       <YuvarlakDugme metin="0.75" etiket={a('yavas')} secili={hiz < 1} onPress={() => { if (hiz >= 1) setYavasSayisi((n) => n + 1); setHiz(hiz < 1 ? 1 : 0.75); d.olay('yavas', { deger: hiz < 1 ? '1' : '0.75' }); }} />
       {sayfa.tur === 'kart' && (
@@ -400,6 +417,9 @@ export default function Oturum() {
     }
     if (p.tur === 'tys') {
       return <TysSayfasi sayfa={p} cevap={cevaplar[i]} onSec={(k) => tysSec(k, i)} onBildir={() => hataBildir(p.soru.id)} />;
+    }
+    if (p.tur === 'kur') {
+      return <CumleKur kart={p.oge.kart} ust={`${p.kartNo}/${p.kartSayisi} · ${p.sahne.baslik}`} durum={kurlar[i]} onDurum={(k) => { if (i === no) setKurlar((x) => ({ ...x, [i]: k })); }} onSonuc={(s) => kurSonucu(s, i)} onIleri={ileri} onBildir={() => hataBildir(p.oge.kart.id)} />;
     }
     if (p.tur === 'sonuc') {
       return (
@@ -542,7 +562,7 @@ export default function Oturum() {
               {sayfaCiz(item, index)}
             </View>
           )}
-          extraData={[no, cevaplar, izlenen, altyazi, turkce, kelime, dil, favori]}
+          extraData={[no, cevaplar, kurlar, izlenen, altyazi, turkce, kelime, dil, favori]}
           getItemLayout={(_, index) => ({ length: panelH, offset: panelH * index, index })}
           pagingEnabled
           scrollEnabled={ileriAcik || no > 0}

@@ -58,12 +58,23 @@ export type Kart = {
     /** Ekranda gösterilecek boşluklu cümle (_____ = hedef). Yoksa metindeki kelime boşaltılır. */
     goster?: string;
   };
+  /** "Cümleyi kur": anlamdan Türkçeye (src/cumle-kur.ts). Sahnede en çok bir kartta */
+  kur?: Kur;
   /** Replikte iki kişi konuşuyor: soru "Ne konuşuldu?" olur */
   ikiKonusan?: boolean;
 };
 
+export type Kur = {
+  /** Dizideki sırayla parçalar; kelime içi bölünme "-" ile yazılır (anla- · -malı- · -ydım) */
+  parcalar: string[];
+  /** Fazladan, yanlış anlam ya da biçim veren tek parça */
+  celdirici: string;
+  /** Doğru sayılan başka sıralar (Türkçede söz dizimi esnek) */
+  kabul?: string[][];
+};
+
 /** İçerik sürümü: kartlar ya da şıklar değişince artırılır (olay kaydına yazılır) */
-export const ICERIK_SURUMU = '2026-12-22e';
+export const ICERIK_SURUMU = '2026-12-22f';
 
 export type Sahne = {
   id: string;
@@ -198,6 +209,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'kemal-baba',
         dogrulandi: false,
         metin: 'Bu gidişle bitirecek okulu.',
+        kur: { parcalar: ['Bu gidişle', 'bitirecek', 'okulu'], celdirici: 'bitirdi', kabul: [['Bu gidişle', 'okulu', 'bitirecek'], ['okulu', 'Bu gidişle', 'bitirecek'], ['okulu', 'bitirecek', 'Bu gidişle'], ['bitirecek', 'okulu', 'Bu gidişle']] },
         secenekler: ["At this rate he will finish school.", "At this rate he finished school.", "At this rate he must finish school."],
         kanit: 'ek',
         ekDinle: { kelime: "bitirecek", secenekler: ["bitirecek", "bitirdi", "bitirmiş"] },
@@ -272,6 +284,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'kemal',
         dogrulandi: false,
         metin: 'Şurası boşaldı galiba, isterseniz oraya.',
+        kur: { parcalar: ['Şurası', 'boşaldı galiba', 'isterseniz', 'oraya'], celdirici: 'orada', kabul: [['Şurası', 'boşaldı galiba', 'oraya', 'isterseniz']] },
         secenekler: ['I think that seat is free now; you can sit there if you like.', 'I think this seat is mine; please go somewhere else.', "I think the bus is empty now; we can get off here."],
         ekDinle: { kelime: "oraya", secenekler: ["oraya", "orada", "oradan"] },
         ek: ek(HAL, ['oraya']),
@@ -322,6 +335,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'nihan',
         dogrulandi: false,
         metin: 'Ben bir duş alıp uzanacağım.',
+        kur: { parcalar: ['Ben', 'bir duş', 'alıp', 'uzanacağım'], celdirici: 'alırken', kabul: [['bir duş', 'alıp', 'uzanacağım', 'Ben'], ['bir duş', 'alıp', 'Ben', 'uzanacağım']] },
         secenekler: ['I\'ll take a shower and then lie down.', 'I lay down after I took a shower.', "I took a shower and now I'm going out."],
         ekDinle: { kelime: "alıp", secenekler: ["alıp", "alınca", "alırken"] },
         ek: ek(IP, ['alıp', 'uzanacağım']),
@@ -374,6 +388,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'kemal',
         dogrulandi: false,
         metin: 'Benim çalışmam lazım.',
+        kur: { parcalar: ['Benim', 'çalışmam', 'lazım'], celdirici: 'çalışmak', kabul: [['çalışmam', 'lazım', 'Benim']] },
         secenekler: ["I need to work.", "I am working.", "I worked."],
         kanit: 'ek',
         ek: { parcalar: ['çalışmam', 'lazım.'], ad: '-mAsI lazım (gereklilik)', aciklama: 'çalışma = "working", + -m = "my working": çalışmam lazım = "my working is necessary" = "I need to work". (Alone, çalışmam can also mean "I don\'t work"; lazım shows the meaning here.)' },
@@ -488,6 +503,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'ilgaz',
         dogrulandi: false,
         metin: 'Gerçi ben anlamalıydım.',
+        kur: { parcalar: ['Gerçi', 'ben', 'anla-', '-malı-', '-ydım'], celdirici: '-dım', kabul: [['ben', 'Gerçi', 'anla-', '-malı-', '-ydım'], ['Gerçi', 'anla-', '-malı-', '-ydım', 'ben']] },
         secenekler: ["Then again, I should have understood.", "Then again, I understood.", "Then again, I will understand."],
         kanit: 'ek',
         ekDinle: { kelime: "anlamalıydım", secenekler: ["anlamalıydım", "anladım", "anlayacaktım"] },
@@ -567,6 +583,7 @@ const HAM_SAHNELER: Sahne[] = [
         konusan: 'tbd-kadin',
         dogrulandi: false,
         metin: 'Babam derdi ki insanı iki şey iyileştirir.',
+        kur: { parcalar: ['Babam', 'der-', '-di', 'ki', 'insanı', 'iki şey', 'iyileştirir'], celdirici: 'de-', kabul: [['Babam', 'der-', '-di', 'ki', 'iki şey', 'insanı', 'iyileştirir']] },
         secenekler: ["My father used to say that two things heal a person.", "My father says that two things heal a person.", "My father will say that two things heal a person."],
         kanit: 'ek',
         ekDinle: { kelime: "derdi", secenekler: ["derdi", "dedi", "der"] },

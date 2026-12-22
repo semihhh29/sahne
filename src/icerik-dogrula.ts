@@ -1,5 +1,6 @@
 // İçerik doğrulayıcı (saf): yeni sahne eklenince `npm run kontrol` bozuk kartı yakalar.
 // Sahne şablonu ve kurallar: belgeler/sahne-ekleme.md
+import { birlestir, sadeCumle } from './cumle-kur';
 import type { Karakter, Onay, Sahne } from './sahneler';
 
 const TARIH = /^\d{4}-\d{2}-\d{2}$/;
@@ -40,8 +41,16 @@ export function icerikHatalari(sahneler: Sahne[], karakterler: Karakter[], onayl
         if (e[0] !== k.ekDinle.kelime.trim()) h.push(`${ky}: Ek dinle ilk şıkkı hedef kelime olmalı`);
         if (!k.ekDinle.goster && !k.metin.includes(k.ekDinle.kelime)) h.push(`${ky}: Ek dinle kelimesi metinde yok`);
       }
+      if (k.kur) {
+        const { parcalar, celdirici } = k.kur;
+        const kume = (d: string[]) => [...d].sort().join('|');
+        if (new Set([...parcalar, celdirici]).size !== parcalar.length + 1) h.push(`${ky}: Cümleyi kur parçaları ve çeldirici birbirinden farklı olmalı`);
+        if (sadeCumle(birlestir(parcalar)) !== sadeCumle(k.metin)) h.push(`${ky}: Cümleyi kur parçaları metni vermiyor (${birlestir(parcalar)})`);
+        if ((k.kur.kabul ?? []).some((x) => kume(x) !== kume(parcalar))) h.push(`${ky}: Cümleyi kur "kabul" sırası aynı parçalardan oluşmalı`);
+      }
       if (k.dogrulandi && (!k.onaylayan?.trim() || !k.onayTarihi || !TARIH.test(k.onayTarihi))) h.push(`${ky}: onaylı kartta onaylayan ve YYYY-AA-GG tarih olmalı`);
     }
+    if (s.kartlar.filter((k) => k.kur).length > 1) h.push(`${y}: Cümleyi kur en çok bir kartta olmalı`);
     for (const q of s.tys ?? []) {
       const qy = `${y} / soru ${q.id}`;
       tekil(q.id, qy);
