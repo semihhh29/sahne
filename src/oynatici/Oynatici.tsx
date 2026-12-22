@@ -49,6 +49,8 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
   const yukseklik = oynaticiYuksekligi(genislik);
   return (
     <View style={{ width: genislik }}>
+      {/* Yükseklik bu kutuda: WebView'ın kendi kabı esnek, sabit yükseklik olmazsa sıfıra çöker */}
+      <View style={{ height: yukseklik, backgroundColor: '#000' }}>
       <WebViewBilesen
         ref={ref}
         source={{ html, baseUrl: ORIGIN }}
@@ -80,6 +82,7 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
         }}
         onError={(e) => console.log('[oynatici] webview hata', e.nativeEvent.description)}
       />
+      </View>
       {hata !== null && !onHata && (
         <View style={{ padding: 8, backgroundColor: '#000' }}>
           <Text style={{ color: '#fff', fontSize: 13 }}>{a('hataKodu', { k: hata })}</Text>

@@ -55,3 +55,7 @@ test('parça bitince oynatıcıdan başlatılırsa aynı parça baştan oynar, "
   durum(1);
   assert.equal(cagri.at(-1), 'dur');
 });
+
+test("telefonda WebView'ın kutusu sabit yükseklik alır (yoksa video görünmez)", () => {
+  assert.match(oku('../src/oynatici/Oynatici.tsx'), /<View style=\{\{ height: yukseklik[^>]*>\s*<WebViewBilesen/);
+});
