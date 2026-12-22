@@ -56,16 +56,29 @@ test('öneri: boş profilde içerik sırası korunur, hepsine puan verilir', () 
   for (const o of s) assert.ok(Number.isFinite(o.puan));
 });
 
-test('öneri: izlenen dizi öne çıkar ve gerekçesi yazılır', () => {
-  const s = siradakiler(profil({ izledigiDiziler: ['yargi'] }), bos(), SIMDI);
+test('öneri: izlenen dizi öne çıkar ve gerekçesi yazılır (seviyesine uygunsa)', () => {
+  const s = siradakiler(profil({ seviye: 'B1', izledigiDiziler: ['yargi'] }), bos(), SIMDI);
   assert.equal(s[0].bolum.diziId, 'yargi');
   assert.ok(s[0].gerekce.includes('izledigin'));
 });
 
-test('öneri: sevilen tür öne çıkar', () => {
-  const s = siradakiler(profil({ sevdigiTurler: ['polis_hukuk'] }), bos(), SIMDI);
+test('öneri: sevilen tür öne çıkar (seviyesine uygunsa)', () => {
+  const s = siradakiler(profil({ seviye: 'B1', sevdigiTurler: ['polis_hukuk'] }), bos(), SIMDI);
   assert.equal(s[0].bolum.diziId, 'yargi');
   assert.ok(s[0].gerekce.includes('sevdiginTur'));
+});
+
+test('öneri (0.5): önce seviye, sonra tür; A1/A2 öğrencisine sevdiği B1 dizisinden önce A2 sahnesi gelir', () => {
+  for (const seviye of ['A1', 'A2'] as const) {
+    const s = siradakiler(profil({ seviye, sevdigiTurler: ['polis_hukuk'], izledigiDiziler: ['yargi'] }), bos(), SIMDI);
+    assert.notEqual(s[0].bolum.diziId, 'yargi', seviye);
+    // Yargı listeden düşmez, seviyesine uygun bölümlerden hemen sonra gelir
+    const yargi = s.findIndex((o) => o.bolum.diziId === 'yargi');
+    assert.ok(s.slice(yargi + 1).every((o) => o.bolum.diziId !== 'yargi' || o.puan <= s[yargi].puan));
+  }
+  // Seviye içinde tür yine sıralar: A2 + aşk → aşk içeren A2 dizisi ilk
+  const a = siradakiler(profil({ seviye: 'A2', sevdigiTurler: ['ask'] }), bos(), SIMDI);
+  assert.ok(a[0].gerekce.includes('sevdiginTur'));
 });
 
 test('öneri: yarım bölüm her şeyden önce gelir; biten bölüm sona düşer', () => {
@@ -112,7 +125,8 @@ test('öneri: seviye sıralamayı değiştirir (A2 → A2 sahne, B1/B2 → B1 sa
 });
 
 test('dizi sırası ve tür içeriği', () => {
-  assert.equal(diziSirasi(profil({ sevdigiTurler: ['polis_hukuk'] }), bos(), SIMDI)[0].id, 'yargi');
+  assert.equal(diziSirasi(profil({ seviye: 'B1', sevdigiTurler: ['polis_hukuk'] }), bos(), SIMDI)[0].id, 'yargi');
+  assert.notEqual(diziSirasi(profil({ seviye: 'A2', sevdigiTurler: ['polis_hukuk'] }), bos(), SIMDI)[0].id, 'yargi');
   assert.equal(turIcerikVar('komedi'), false);
   assert.equal(turIcerikVar('ask'), true);
 });

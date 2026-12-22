@@ -1,13 +1,15 @@
 // Sıradaki bölüm önerisi (saf: node testinde çalışır). Kurala dayalı ve şeffaf: her önerinin gerekçesi öğrenciye gösterilir.
 // Konsey kararı: dış API, gömme ya da işbirlikçi filtreleme yok; 6 sahneyle bunlar sıralamaya bir şey katmaz.
-// puan = 3·devam + 2·vade + 1·seviyeUyumu (bir seviye fark, güçlü bir tercihi ezmesin) + 1·tür + 0,5·izledi + 0,5·takip − 5·bitti
+// 0.5 (konsey): önce seviye, sonra tür. Sıra katmanlıdır:
+//   yarım bölüm (8) > seviyesine en uygun katman (6) > vade, seviye uyumu, tür, izledi, takip; biten bölüm en sona (−20).
+// Böylece A1/A2 öğrencisine, sevdiği tür B1 olsa bile önce A2 sahnesi gelir (i+1).
 import { bolumSahneleri, DIZILER, TUM_BOLUMLER, type Bolum, type Dizi, type Tur } from './icerik';
 import type { Ilerleme, Profil } from './kayit';
 import { baslangicTeta, baslangicZorluk } from './ogrenme/elo';
 
 export type Gerekce = 'devam' | 'tekrarVakti' | 'izledigin' | 'sevdiginTur' | 'seviyene' | 'takip';
 
-export type Oneri = { bolum: Bolum; puan: number; gerekce: Gerekce[] };
+export type Oneri = { bolum: Bolum; puan: number; gerekce: Gerekce[]; seviyeUyumu: number; bitti: boolean };
 
 type ProfilParca = Pick<Profil, 'seviye' | 'izledigiDiziler' | 'sevdigiTurler'>;
 type IlerlemeParca = Pick<Ilerleme, 'biten' | 'hafiza' | 'elo' | 'takip' | 'turDuzeltme'>;
@@ -73,7 +75,8 @@ export function bolumPuani(b: Bolum, p: ProfilParca, i: IlerlemeParca, simdi: nu
   const izledi = (p.izledigiDiziler ?? []).includes(d.id) ? 1 : 0;
   const takip = i.takip.includes(d.id) ? 1 : 0;
 
-  const puan = 3 * devam + 2 * vade + 1 * seviyeUyumu + tur + 0.5 * izledi + 0.5 * takip - 5 * (bitti ? 1 : 0);
+  // Seviye katmanı (+6) siradakiler içinde, bütün bölümlere göre eklenir
+  const puan = 8 * devam + 2 * vade + 1 * seviyeUyumu + tur + 0.5 * izledi + 0.5 * takip - 20 * (bitti ? 1 : 0);
 
   const gerekce: Gerekce[] = [];
   if (devam) gerekce.push('devam');
@@ -82,12 +85,20 @@ export function bolumPuani(b: Bolum, p: ProfilParca, i: IlerlemeParca, simdi: nu
   else if (takip) gerekce.push('takip');
   if (tur > 0) gerekce.push('sevdiginTur');
   if (seviyeUyumu >= 0.8) gerekce.push('seviyene');
-  return { bolum: b, puan, gerekce };
+  return { bolum: b, puan, gerekce, seviyeUyumu, bitti };
 }
 
 /** Bütün bölümler, puana göre sıralı (eşitlikte içerikteki sıra korunur) */
+export const SEVIYE_KATMANI = 6;
+const KATMAN_PAYI = 0.1;
+
 export function siradakiler(p: ProfilParca, i: IlerlemeParca, simdi: number): Oneri[] {
-  return TUM_BOLUMLER.map((b, n) => ({ o: bolumPuani(b, p, i, simdi), n }))
+  const ham = TUM_BOLUMLER.map((b, n) => ({ o: bolumPuani(b, p, i, simdi), n }));
+  // Bitmemiş bölümler içinde seviyeye en uygun olanlar (en iyi uyumdan en çok 0,1 aşağıda) üst katmana çıkar
+  const acik = ham.filter((x) => !x.o.bitti);
+  const enIyi = Math.max(0, ...acik.map((x) => x.o.seviyeUyumu));
+  for (const x of acik) if (x.o.seviyeUyumu >= enIyi - KATMAN_PAYI) x.o = { ...x.o, puan: x.o.puan + SEVIYE_KATMANI };
+  return ham
     .sort((a, b) => b.o.puan - a.o.puan || a.n - b.n)
     .map((x) => x.o);
 }
