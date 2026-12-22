@@ -96,7 +96,7 @@ export default function Ben() {
     <ScrollView style={{ backgroundColor: r.zemin }} contentInsetAdjustmentBehavior="automatic" contentContainerStyle={s.icerik}>
       <EkranBasligi baslik={a('ben')} yerel={g('ben')} rtl={rtl} ar={ar} />
 
-      <View style={s.sayilar}>
+      <View style={[s.sayilar, satirYonu(rtl)]}>
         <Sayi deger={anlasilan} etiket={a('anlasilan')} alt={g('anlasilan')} rtl={ar} />
         <Sayi deger={yt.altyazisiz} etiket={a('altyazisizAnlasilan')} alt={g('altyazisizAnlasilan')} rtl={ar} />
         <Sayi deger={ilerleme.biten.length} etiket={a('bitenSahne')} alt={g('bitenSahne')} rtl={ar} />
@@ -186,25 +186,25 @@ export default function Ben() {
       <Bolumcuk baslik={a('ayarlar')} alt={g('ayarlar')} rtl={ar} />
       <Kart style={{ gap: BOSLUK.m }}>
         <Yazi tur="etiket" rtl={ar}>{a('anaDil')}{g('anaDil') ? ` · ${g('anaDil')}` : ''}</Yazi>
-        <View style={s.cipler}>
+        <View style={[s.cipler, satirYonu(rtl)]}>
           {DILLER.map((dl) => (
             <Cip key={dl.kod} metin={dl.ad} secili={profil?.dil === dl.kod} onPress={() => profil && d.profilAyarla({ ...profil, dil: dl.kod })} />
           ))}
         </View>
         <Yazi tur="etiket" rtl={ar} style={{ marginTop: BOSLUK.s }}>{a('arayuzDili')}{g('arayuzDili') ? ` · ${g('arayuzDili')}` : ''}</Yazi>
-        <View style={s.cipler}>
+        <View style={[s.cipler, satirYonu(rtl)]}>
           <Cip metin={y('arayuzBenimDilim')} secili={!turkce} onPress={() => profil && d.profilAyarla({ ...profil, arayuzDili: 'yerel' })} />
           <Cip metin="Türkçe" alt={y('arayuzTurkce') === 'Türkçe' ? undefined : y('arayuzTurkce')} rtl={rtl} secili={turkce} onPress={() => profil && d.profilAyarla({ ...profil, arayuzDili: 'turkce' })} />
         </View>
         <Yazi tur="kucuk" renk={r.ikincil} rtl={rtl}>{y('arayuzNot')}</Yazi>
         <Yazi tur="etiket" rtl={ar} style={{ marginTop: BOSLUK.s }}>{a('haftalikHedef')}{g('haftalikHedef') ? ` · ${g('haftalikHedef')}` : ''}</Yazi>
-        <View style={s.cipler}>
+        <View style={[s.cipler, satirYonu(rtl)]}>
           {[1, 2, 3, 5].map((n) => (
             <Cip key={n} metin={a('sahneSayisi', { n })} secili={ilerleme.haftalikHedef === n} onPress={() => d.hedefAyarla(n)} />
           ))}
         </View>
         <Yazi tur="etiket" rtl={ar} style={{ marginTop: BOSLUK.s }}>{a('seviye')}{g('seviye') ? ` · ${g('seviye')}` : ''}</Yazi>
-        <View style={s.cipler}>
+        <View style={[s.cipler, satirYonu(rtl)]}>
           {(['A1', 'A2', 'B1', 'B2'] as const).map((sv) => (
             <Cip key={sv} metin={sv} secili={profil?.seviye === sv} onPress={() => d.seviyeDegistir(sv, 'ben')} />
           ))}
@@ -220,7 +220,7 @@ export default function Ben() {
           <Yazi tur="altBaslik" rtl={ar}>{a('secimlerin')}</Yazi>
           <Yazi tur="kucuk" renk={r.ikincil} rtl={ar}>{a('secimlerinAlt')}</Yazi>
           <Yazi tur="etiket" rtl={ar} style={{ marginTop: BOSLUK.s }}>{a('izlediginBaslik')}</Yazi>
-          <View style={s.cipler}>
+          <View style={[s.cipler, satirYonu(rtl)]}>
             {DIZILER.map((dz) => {
               const izl = profil.izledigiDiziler ?? [];
               const secili = izl.includes(dz.id);
@@ -233,7 +233,7 @@ export default function Ben() {
             })}
           </View>
           <Yazi tur="etiket" rtl={ar} style={{ marginTop: BOSLUK.s }}>{a('turBaslik')}</Yazi>
-          <View style={s.cipler}>
+          <View style={[s.cipler, satirYonu(rtl)]}>
             {TURLER.map((t) => {
               const tl = profil.sevdigiTurler ?? [];
               const secili = tl.includes(t);
@@ -326,7 +326,7 @@ function Sayi({ deger, etiket, alt, rtl }: { deger: number; etiket: string; alt?
   const r = useRenk();
   return (
     <View style={[s.sayi, { backgroundColor: r.yuzey, borderColor: r.cizgi }]}>
-      <Yazi tur="baslik">{deger}</Yazi>
+      <Yazi tur="baslik" style={rtl && { textAlign: 'right' }}>{deger}</Yazi>
       <Yazi tur="kucuk" renk={r.ikincil} rtl={rtl}>{etiket}</Yazi>
       {alt ? <Yazi tur="kucuk" renk={r.ikincil} style={{ fontSize: 12 }}>{alt}</Yazi> : null}
     </View>
