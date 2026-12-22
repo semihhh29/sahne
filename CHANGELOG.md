@@ -5,6 +5,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [S
 ## 0.5.0 (2026-12-22): ölçüm ve pilot hazırlığı
 Konsey ölçütü: "Bu madde öğrencinin geri dönüp dönmediğini ve öğrenip öğrenmediğini anlamamıza yardım ediyor mu?"
 
+- **Replik denetçisi** (`npm run denetle`, `belgeler/denetci.md`): otomatik altyazının yanlış duyduğu cümleler özel ad kuralı, metin denetimi ve sesten ikinci dökümle aranır. Şüpheli kart insan onayı olmadan sorulmaz (`tbd-1` bu yüzden gizli). Öğretmen onayı artık metne bağlı: metin değişince düşer.
+- **Yargı kartı düzeltildi:** "Mehmet Kerim'i" → "müvekkilimi" (beş dilde).
 - **Tek "anlaşılan cümle" tanımı** (`src/olcum.ts`): sonuç ekranı, Ben sekmesi ve haftalık özet aynı sayıyı verir. Sınav tipi soru ve "Ek dinle" ayrı sayılır. (0.4'te sonuç ekranı "8'de 1", Ben sekmesi "0" diyebiliyordu.)
 - **Bırakma noktası:** her oturumun kimliği var; arka plana alma, çıkış ve bitiş ayrı olaylarla, çıkış başına tek kayıtla tutulur (`belgeler/pilot-runbook.md`).
 - **YouTube kurallarına uyum:** oynatıcının üstündeki örtü, zorla altyazı kapatma ve cümle sonunda ses kısma kaldırıldı; en az 200 piksel yükseklik; sayfa adresi paket kimliğinden (`https://app.sahne`); aydınlatma ekranında YouTube Şartları ve Google Gizlilik bağlantıları. Video dururken YouTube'un başlığı ve önerileri görünebilir.

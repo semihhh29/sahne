@@ -31,11 +31,13 @@ export type Oge = { sahne: Sahne; kart: Kart };
  * Yayından önce false yapılmalı; o zaman yalnızca dogrulandi: true kartlar sorulur.
  */
 export const PILOT_TASLAK = true;
-export const sorulabilir = (k: { dogrulandi: boolean }) => k.dogrulandi || PILOT_TASLAK || __DEV__;
+/** Denetçinin şüpheli bulduğu kart pilotta da sorulmaz; insan onayı denetçiden üstündür */
+export const sorulabilir = (k: { dogrulandi: boolean; denetim?: string }) => k.dogrulandi || (k.denetim !== 'supheli' && (PILOT_TASLAK || __DEV__));
 
+/** Yalnızca sorulabilir kartı bulur: tekrar, favori ve tekil oturum aynı kapıdan geçer */
 export function kartBul(id: string): Oge | undefined {
   for (const sahne of SAHNELER) {
-    const kart = sahne.kartlar.find((k) => k.id === id);
+    const kart = sahne.kartlar.find((k) => k.id === id && sorulabilir(k));
     if (kart) return { sahne, kart };
   }
 }

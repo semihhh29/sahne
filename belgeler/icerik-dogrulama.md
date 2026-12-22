@@ -87,7 +87,7 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 
 | # | Kart | Konuşan | Cümle | Doğru şık (EN) | Metin doğru | Konuşan doğru | Seviye uygun | Çeviri doğru (en / ar / ary / fa / ru) | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| 17 | `yargi-1` | Ceylin | Ortalığı karıştırdığımız için şu an bir Mehmet Kerim'i kaybettim. | Because we stirred things up, I have now lost Mehmet Kerim. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 17 | `yargi-1` | Ceylin | Ortalığı karıştırdığımız için şu an bir müvekkilimi kaybettim. | Because we stirred things up, I have now lost a client. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 18 | `yargi-2` | Ceylin | Hâlâ bir savcı gibi gerçeğin peşine düşüyorsun. | You still chase the truth like a prosecutor. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 19 | `yargi-3` | Ilgaz | Ayrıca ben burada yemek yerken sen gizlice arkamdan iş çeviriyormuşsun. | Also, while I was eating here, you were secretly scheming behind my back (I found out). | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 20 | `yargi-4` | Ilgaz | Gerçi ben anlamalıydım. | Then again, I should have understood. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |

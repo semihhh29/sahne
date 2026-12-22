@@ -9,7 +9,7 @@ import Animated, { FadeIn, FadeInDown, FadeInUp, FadeOut, useReducedMotion, Zoom
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MetinAnahtari } from '@/arayuz';
 import { Dil, DILLER, siklar } from '@/diller';
-import { useDurum } from '@/durum';
+import { sorulabilir, useDurum } from '@/durum';
 import { Profil, rastgeleId, simdi } from '@/kayit';
 import { karakter, SAHNELER } from '@/sahneler';
 import { aynala, BOSLUK, Dugme, KOSE, ParcaliCubuk, satirYonu, Simge, SimgeAdi, titret, useRenk, Yazi } from '@/tasarim';
@@ -333,7 +333,8 @@ function Deneme({ dil, cevap, setCevap }: { dil: Dil; cevap: number | null; setC
   const r = useRenk();
   const { a, rtl } = useYerel(dil);
   // İlk bölümün ilk kartı değil: o kart sonra oturumda "zaten görülmüş" gelirdi (sentetik pilot)
-  const kart = SAHNELER.flatMap((x) => x.kartlar).find((k) => k.id === 'tbd-3') ?? SAHNELER[0].kartlar[0];
+  const adaylar = SAHNELER.flatMap((x) => x.kartlar).filter(sorulabilir);
+  const kart = adaylar.find((k) => k.id === 'tbd-3') ?? adaylar[1] ?? SAHNELER[0].kartlar[0];
   const sik = siklar(kart, dil);
   const sira = useMemo(() => [1, 0, 2], []);
   const sikRtl = rtl && sik.dil !== 'en';

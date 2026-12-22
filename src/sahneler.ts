@@ -2,6 +2,8 @@
 // Zamanlar YouTube'un otomatik Türkçe altyazısından ölçüldü (2026-12-21); ±0,5 sn kayabilir.
 // Metinler otomatik altyazıdan düzeltildi; "?" işaretli olanları bir insan dinleyip kontrol etmeli.
 
+import { denetimiUygula, kartOzeti, type Denetim, type Durum } from './denetim';
+import DENETIMLER from './denetimler.json';
 import ONAYLAR from './onaylar.json';
 
 export type Ek = {
@@ -32,6 +34,8 @@ export type Kart = {
   konusan: string;
   /** Bir insan dinleyip metni, zamanı ve konuşanı kontrol ettiyse true. Yayında yalnızca bunlar sorulur. */
   dogrulandi: boolean;
+  /** Replik denetçisinin kararı (src/denetim.ts); 'supheli' kart insan onayı olmadan sorulmaz */
+  denetim?: Durum;
   /** Gölgelemede fark etme ipucu: dinlerken neye dikkat edilecek (Türkçe, kısa; taslak) */
   golgeIpucu?: string;
   /** Kartı onaylayan öğretmen (ad ya da kurum kısaltması); onaydan sonra doldurulur */
@@ -59,7 +63,7 @@ export type Kart = {
 };
 
 /** İçerik sürümü: kartlar ya da şıklar değişince artırılır (olay kaydına yazılır) */
-export const ICERIK_SURUMU = '2026-12-22d';
+export const ICERIK_SURUMU = '2026-12-22e';
 
 export type Sahne = {
   id: string;
@@ -447,12 +451,12 @@ const HAM_SAHNELER: Sahne[] = [
         sonMs: 7400,
         konusan: 'ceylin',
         dogrulandi: false,
-        metin: 'Ortalığı karıştırdığımız için şu an bir Mehmet Kerim\'i kaybettim.',
-        secenekler: ["Because we stirred things up, I have now lost Mehmet Kerim.", "If we stir things up, I will lose Mehmet Kerim.", "Although we stirred things up, I haven't lost Mehmet Kerim."],
+        metin: 'Ortalığı karıştırdığımız için şu an bir müvekkilimi kaybettim.',
+        secenekler: ["Because we stirred things up, I have now lost a client.", "If we stir things up, I will lose a client.", "Although we stirred things up, I haven't lost a client."],
         kanit: 'ek',
         ekDinle: { kelime: "karıştırdığımız", secenekler: ["karıştırdığımız", "karıştıracağımız", "karıştırmadığımız"] },
         ek: { parcalar: ['karıştırdığımız'], ad: '-DIğI için (sebep)', aciklama: '-DIğI için = "because (we) did…". karıştırdığımız için = "because we stirred up".' },
-        kelimeler: { ortalık: 'everything around', karıştırmak: 'to mix, to stir up', kaybettim: 'I lost' },
+        kelimeler: { ortalık: 'everything around', karıştırmak: 'to mix, to stir up', müvekkil: "a lawyer's client", kaybettim: 'I lost' },
       },
       {
         id: 'yargi-2',
@@ -601,17 +605,17 @@ const HAM_SAHNELER: Sahne[] = [
  * Öğretmen onayları içerikten ayrı tutulur (src/onaylar.json): gönüllü öğretmen inceleme CSV'sini doldurur,
  * `npm run inceleme:ice` onayları bu dosyaya yazar. Onaylı kart ve soruda dogrulandi true olur ("taslak" etiketi kalkar).
  */
-export type Onay = { onaylayan: string; tarih: string; not?: string };
+export type Onay = { onaylayan: string; tarih: string; not?: string; /** Kart onayında zorunlu içerik özeti: özet yoksa ya da metin değiştiyse onay sayılmaz */ ozet?: string };
 export function onaylariUygula(sahneler: Sahne[], onaylar: Record<string, Onay>): Sahne[] {
   return sahneler.map((s) => ({
     ...s,
     kartlar: s.kartlar.map((k) => {
       const o = onaylar[k.id];
-      return o ? { ...k, dogrulandi: true, onaylayan: o.onaylayan, onayTarihi: o.tarih } : k;
+      return o && o.ozet === kartOzeti(k) ? { ...k, dogrulandi: true, onaylayan: o.onaylayan, onayTarihi: o.tarih } : k;
     }),
     tys: s.tys?.map((q) => (onaylar[q.id] ? { ...q, dogrulandi: true } : q)),
   }));
 }
 
-export const SAHNELER: Sahne[] = onaylariUygula(HAM_SAHNELER, ONAYLAR as Record<string, Onay>);
+export const SAHNELER: Sahne[] = denetimiUygula(onaylariUygula(HAM_SAHNELER, ONAYLAR as Record<string, Onay>), KARAKTERLER, DENETIMLER as Record<string, Denetim>);
 

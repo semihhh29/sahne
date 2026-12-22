@@ -1,0 +1,136 @@
+{
+  "ks-mis-1": {
+    "ozet": "ffe32ca0",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-mis-2": {
+    "ozet": "f76497f3",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-mis-3": {
+    "ozet": "bb0363be",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-mis-4": {
+    "ozet": "3117b972",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-akbil-1": {
+    "ozet": "ae72f8be",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-akbil-2": {
+    "ozet": "fe7754fe",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-akbil-3": {
+    "ozet": "b5088de7",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-nihan-1": {
+    "ozet": "d919c57e",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-nihan-2": {
+    "ozet": "1dc57428",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-nihan-3": {
+    "ozet": "10288656",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-nihan-4": {
+    "ozet": "6440a6b3",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-sofra-1": {
+    "ozet": "cfa1c841",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-sofra-2": {
+    "ozet": "7d304da8",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-sofra-3": {
+    "ozet": "ca7e3274",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-sofra-4": {
+    "ozet": "feec2cf8",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "ks-sofra-5": {
+    "ozet": "d52bca96",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-1": {
+    "ozet": "5a87087f",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-2": {
+    "ozet": "aea382c3",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-3": {
+    "ozet": "47e182c9",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-4": {
+    "ozet": "360fdc66",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-5": {
+    "ozet": "fbc49782",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "yargi-6": {
+    "ozet": "d273beef",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "tbd-1": {
+    "ozet": "763d2948",
+    "metin": {
+      "guven": 92,
+      "soz": "bir ses çalayım mı",
+      "oneri": "bir şey çalayım mı"
+    },
+    "tarih": "2026-12-22"
+  },
+  "tbd-2": {
+    "ozet": "424818de",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "tbd-3": {
+    "ozet": "c23666a4",
+    "metin": null,
+    "tarih": "2026-12-22"
+  },
+  "tbd-4": {
+    "ozet": "71158702",
+    "metin": null,
+    "tarih": "2026-12-22"
+  }
+}
