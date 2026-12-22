@@ -55,7 +55,7 @@
       "arastirma": "أرغب في المشاركة في الدراسة التجريبية (اختياري).",
       "metniOku": "اقرأ إشعار الخصوصية",
       "hazir": "الحلقة الأولى جاهزة",
-      "kaynak": "من القناة الرسمية على يوتيوب · يجري حالياً الحصول على الترخيص",
+      "kaynak": "من القناة الرسمية على يوتيوب",
       "youtubedaAc": "فتح على يوتيوب",
       "karakterler": "الشخصيات",
       "turkceHayatim": "حياتي بالتركية",
@@ -289,7 +289,9 @@
       "anketKolay": "سهل",
       "anketUygun": "مناسب تمامًا",
       "anketZor": "صعب",
-      "anketTesekkur": "شكرًا، سجّلنا ذلك."
+      "anketTesekkur": "شكرًا، سجّلنا ذلك.",
+      "youtubeSartlari": "شروط خدمة YouTube",
+      "googleGizlilik": "سياسة خصوصية Google"
     },
     "fa": {
       "bugun": "امروز",
@@ -345,7 +347,7 @@
       "arastirma": "می‌خواهم در مطالعه مقدماتی شرکت کنم (اختیاری).",
       "metniOku": "اعلامیه حریم خصوصی را بخوانید",
       "hazir": "اولین قسمتت آماده است",
-      "kaynak": "از کانال رسمی یوتیوب · در حال دریافت مجوز",
+      "kaynak": "از کانال رسمی یوتیوب",
       "youtubedaAc": "در یوتیوب باز کن",
       "karakterler": "شخصیت‌ها",
       "turkceHayatim": "زندگی من به ترکی",
@@ -579,7 +581,9 @@
       "anketKolay": "آسان",
       "anketUygun": "دقیقاً مناسب من",
       "anketZor": "سخت",
-      "anketTesekkur": "ممنون، ثبت شد."
+      "anketTesekkur": "ممنون، ثبت شد.",
+      "youtubeSartlari": "شرایط خدمات YouTube",
+      "googleGizlilik": "سیاست حفظ حریم خصوصی Google"
     },
     "ru": {
       "bugun": "Сегодня",
@@ -635,7 +639,7 @@
       "arastirma": "Я хочу принять участие в пилотном исследовании (по желанию).",
       "metniOku": "Ознакомьтесь с политикой конфиденциальности",
       "hazir": "Ваш первый эпизод готов",
-      "kaynak": "С официального канала на YouTube · ведётся работа по получению лицензии",
+      "kaynak": "С официального канала на YouTube",
       "youtubedaAc": "Открыть на YouTube",
       "karakterler": "Персонажи",
       "turkceHayatim": "Моя жизнь на турецком",
@@ -869,7 +873,9 @@
       "anketKolay": "Легко",
       "anketUygun": "В самый раз",
       "anketZor": "Сложно",
-      "anketTesekkur": "Спасибо, учли."
+      "anketTesekkur": "Спасибо, учли.",
+      "youtubeSartlari": "Условия использования YouTube",
+      "googleGizlilik": "Политика конфиденциальности Google"
     },
     "ary": {
       "bugun": "اليوم",
@@ -924,7 +930,7 @@
       "arastirma": "بغيت نشارك فالدراسة التجريبية (إلا بغيتي).",
       "metniOku": "قرا إشعار الخصوصية",
       "hazir": "الحلقة اللولى ديالك واجدة",
-      "kaynak": "من القناة الرسمية فيوتيوب · الترخيص باقي كيتناقش",
+      "kaynak": "من القناة الرسمية فيوتيوب",
       "youtubedaAc": "حلّ فيوتيوب",
       "karakterler": "الشخصيات",
       "turkceHayatim": "حياتي بالتركية",
@@ -1159,7 +1165,9 @@
       "anketKolay": "ساهل",
       "anketUygun": "مناسب ليا بالضبط",
       "anketZor": "صعيب",
-      "anketTesekkur": "شكرا، سجلناها."
+      "anketTesekkur": "شكرا، سجلناها.",
+      "youtubeSartlari": "شروط استعمال YouTube",
+      "googleGizlilik": "سياسة الخصوصية ديال Google"
     }
   },
   "kelimeler": {

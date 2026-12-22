@@ -71,7 +71,6 @@ export default function Zamanlama() {
             if (!sonraki) { setOlcum(false); return; }
             setTimeout(() => { setSahneNo(sonraki[0]); setKartNo(sonraki[1]); setOynat((n) => n + 1); }, 700);
           }}
-          onDokun={() => setOynat((n) => n + 1)}
         />
       ) : (
         <Yazi tur="kucuk" style={{ padding: BOSLUK.m }}>Bu sahnenin YouTube kaynağı yok.</Yazi>

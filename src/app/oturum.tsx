@@ -354,7 +354,6 @@ export default function Oturum() {
           }
         }}
         onHata={(k) => setHata(k)}
-        onDokun={sayfa.tur === 'sonuc' ? undefined : () => setOynat((n) => n + 1)}
       />
       {hata !== null && (
         <View style={[s.hata, { backgroundColor: r.salonYuzey }]}>

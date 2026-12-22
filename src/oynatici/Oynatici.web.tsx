@@ -1,6 +1,7 @@
 // Web: YouTube IFrame Player API, telefondaki oynatıcıyla aynı davranış.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useYerel } from '@/yerel';
+import { oynaticiYuksekligi } from './oynaticiHtml';
 import { OynaticiProps } from './tip';
 
 declare global {
@@ -33,7 +34,7 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
   useLayoutEffect(() => {
     guncel.current = { bas, son, hiz, onBitti, onDurum, onHata };
   });
-  const yukseklik = (genislik * 9) / 16;
+  const yukseklik = oynaticiYuksekligi(genislik);
   const [sessiz, setSessiz] = useState(false);
   const [hata, setHata] = useState<number | null>(null);
 
@@ -52,7 +53,7 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
             width: '100%',
             height: '100%',
             playerVars: {
-              start: Math.floor(guncel.current.bas), controls: 0, cc_load_policy: 0, modestbranding: 1,
+              start: Math.floor(guncel.current.bas), controls: 0,
               rel: 0, iv_load_policy: 3, playsinline: 1, disablekb: 1, fs: 0,
             },
             events: {
@@ -62,11 +63,6 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
                 guncel.current.onHata?.(e.data);
               },
               onStateChange: (e: any) => {
-                // YouTube'un kendi altyazısını kapat; bizim altyazımız var
-                if (e.data === 1) {
-                  e.target.unloadModule?.('captions');
-                  e.target.unloadModule?.('cc');
-                }
                 guncel.current.onDurum?.(e.data);
               },
             },
@@ -83,7 +79,10 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
 
   // Yalnızca oynatSayaci artınca parçayı baştan oynat
   useEffect(() => {
-    if (oynatSayaci === 0) return;
+    if (oynatSayaci === 0) {
+      hazir.current?.then(() => oyuncu.current?.pauseVideo?.());
+      return;
+    }
     let id: ReturnType<typeof setInterval> | undefined;
     let iptal = false;
     hazir.current?.then(() => {
@@ -96,19 +95,31 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
       // Tarayıcı sesli otomatik oynatmayı engellediyse sessiz başlat, "Sesi aç" düğmesi göster
       setTimeout(() => {
         const st = p.getPlayerState?.();
-        if (!iptal && st !== 1 && st !== 3) {
+        if (!iptal && st !== 1 && st !== 2 && st !== 3) {
           p.mute();
           p.playVideo();
           setSessiz(true);
         }
       }, 1200);
       let basladi = false; // eski konumdan gelen yanlış "bitti"yi önle
+      let bitti = false;
+      let durdu = false;
       id = setInterval(() => {
         const t = p.getCurrentTime();
+        // Bittikten sonra öğrenci oynatıcıdan başlatırsa aynı parça baştan oynar
+        if (bitti) {
+          const st = p.getPlayerState();
+          if (st === 2) durdu = true;
+          if (st === 1 && durdu) {
+            bitti = durdu = basladi = false;
+            p.seekTo(b, true);
+          }
+          return;
+        }
         if (t >= b - 0.5 && t < s) basladi = true;
         if (basladi && t >= s) {
           p.pauseVideo();
-          clearInterval(id);
+          bitti = true;
           guncel.current.onBitti?.();
         }
       }, 100);
@@ -124,10 +135,10 @@ export default function Oynatici({ videoId, bas, son, oynatSayaci, hiz, genislik
   }, [hiz]);
 
   return (
-    <div style={{ width: genislik, position: 'relative' }}>
+    <div style={{ width: genislik }}>
       <div ref={kutu} style={{ width: genislik, height: yukseklik, background: '#000' }} />
       {hata !== null && !onHata && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: yukseklik - 32, padding: 8, background: 'rgba(0,0,0,.75)', color: '#fff', fontSize: 13 }}>
+        <div style={{ padding: 8, background: '#000', color: '#fff', fontSize: 13 }}>
           {a('hataKodu', { k: hata })}
         </div>
       )}

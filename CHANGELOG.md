@@ -6,7 +6,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [S
 Konsey ölçütü: "Bu madde öğrencinin geri dönüp dönmediğini ve öğrenip öğrenmediğini anlamamıza yardım ediyor mu?"
 
 - **Tek "anlaşılan cümle" tanımı** (`src/olcum.ts`): sonuç ekranı, Ben sekmesi ve haftalık özet aynı sayıyı verir. Sınav tipi soru ve "Ek dinle" ayrı sayılır. (0.4'te sonuç ekranı "8'de 1", Ben sekmesi "0" diyebiliyordu.)
-- **Bırakma noktası:** oturum sonuçtan önce kapanırsa `oturum_birakti` olayı hangi kartta kalındığını kaydeder.
+- **Bırakma noktası:** her oturumun kimliği var; arka plana alma, çıkış ve bitiş ayrı olaylarla, çıkış başına tek kayıtla tutulur (`belgeler/pilot-runbook.md`).
+- **YouTube kurallarına uyum:** oynatıcının üstündeki örtü, zorla altyazı kapatma ve cümle sonunda ses kısma kaldırıldı; en az 200 piksel yükseklik; sayfa adresi paket kimliğinden (`https://app.sahne`); aydınlatma ekranında YouTube Şartları ve Google Gizlilik bağlantıları. Video dururken YouTube'un başlığı ve önerileri görünebilir.
+- **"Lisans görüşmesi sürüyor" yazısı kaldırıldı:** yürüyen bir görüşme yok.
 - **Önerici önce seviyeye bakar:** A1/A2 öğrencisine, sevdiği tür B1 olsa bile önce A2 sahnesi gelir; tür seviye içinde sıralar.
 - **Video denetimi `npm run kontrol` içinde:** kaldırılmış ya da gömmesi kapalı video kontrolü düşürür; internet yoksa uyarır.
 - **Pilot imza anahtarı:** APK artık herkesin bildiği şablon anahtarla değil, git dışında tutulan pilot anahtarıyla imzalanır (`npm run apk`). Parmak izi `belgeler/pilot-anahtar-parmakizi.txt`.

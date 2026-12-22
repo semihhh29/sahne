@@ -14,6 +14,4 @@ export type OynaticiProps = {
   onDurum?: (d: number) => void;
   /** YouTube hata kodu (2, 5, 100, 101, 150, 152, 153) */
   onHata?: (kod: number) => void;
-  /** Video durmuşken örtüye dokunulunca (ör. parçayı yeniden oynat) */
-  onDokun?: () => void;
 };

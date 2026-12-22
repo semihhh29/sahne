@@ -1,10 +1,16 @@
 // Aydınlatma metni: hukuken geçerli Türkçe metin ve öğrencinin dilinde (taslak) çevirisi.
 import { useLocalSearchParams } from 'expo-router';
-import { ScrollView } from 'react-native';
+import { Linking, Pressable, ScrollView } from 'react-native';
 import { Dil } from '@/diller';
 import { AYDINLATMA } from '@/metinler';
 import { BOSLUK, useRenk, Yazi } from '@/tasarim';
 import { aydinlatmaMetni, useYerel } from '@/yerel';
+
+// YouTube, videoları gösteren her uygulamadan bu iki bağlantıyı ister
+const BAGLANTILAR = [
+  ['youtubeSartlari', 'https://www.youtube.com/t/terms'],
+  ['googleGizlilik', 'https://policies.google.com/privacy'],
+] as const;
 
 export default function Aydinlatma() {
   const r = useRenk();
@@ -20,6 +26,11 @@ export default function Aydinlatma() {
           <Yazi tur="govde" rtl={rtl} renk={r.ikincil}>{ceviri}</Yazi>
         </>
       ) : null}
+      {BAGLANTILAR.map(([anahtar, adres]) => (
+        <Pressable key={anahtar} onPress={() => Linking.openURL(adres)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+          <Yazi tur="etiket" rtl={rtl} style={{ textDecorationLine: 'underline' }}>{a(anahtar)}</Yazi>
+        </Pressable>
+      ))}
     </ScrollView>
   );
 }
