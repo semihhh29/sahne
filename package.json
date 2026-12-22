@@ -49,7 +49,10 @@
     "cevir": "node --no-warnings scripts/cevir.mjs",
     "lint": "expo lint",
     "cevir:arayuz": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/cevir-arayuz.mjs",
-    "test": "node --no-warnings --experimental-test-module-mocks --import ./scripts/ts-cozumle.mjs --test test/*.test.ts"
+    "test": "node --no-warnings --experimental-test-module-mocks --import ./scripts/ts-cozumle.mjs --test test/*.test.ts",
+    "kontrol": "tsc --noEmit && expo lint --max-warnings 0 && npm test --silent",
+    "inceleme:disa": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs disa",
+    "inceleme:ice": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs ice"
   },
   "private": true
 }

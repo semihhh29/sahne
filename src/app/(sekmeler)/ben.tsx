@@ -17,6 +17,7 @@ import SaatSecici, { saatMetni } from '@/bilesenler/SaatSecici';
 import type { MetinAnahtari } from '@/arayuz';
 import { DIZILER, TURLER, turIcerikVar } from '@/icerik';
 import { seviyeAyari } from '@/seviye';
+import { hatalariOku } from '@/hata-gunlugu';
 import { useYerel } from '@/yerel';
 
 export default function Ben() {
@@ -36,7 +37,9 @@ export default function Ben() {
 
   // Veri dosya olarak paylaşılır: büyük günlük metin mesajına sığmayabilir (Android Binder sınırı, konsey)
   const disaAktar = async () => {
-    const veri = JSON.stringify({ surum: SURUM, profil, ilerleme, olaylar });
+    // Hata günlüğü de dosyaya girer (pilotta hatanın kaynağını görmenin tek yolu; yalnızca JS hataları)
+    const hatalar = await hatalariOku();
+    const veri = JSON.stringify({ surum: SURUM, uygulamaSurumu: Constants.expoConfig?.version, profil, ilerleme, olaylar, hatalar });
     try {
       if (!(await Sharing.isAvailableAsync())) throw new Error('paylasim yok');
       const tarih = new Date().toISOString().slice(0, 10);
@@ -53,6 +56,9 @@ export default function Ben() {
 
   const [kod, setKod] = useState(profil?.sinifKodu ?? '');
   const [saatAcik, setSaatAcik] = useState(false);
+  // Geliştirici: ekran hatası tetikler (ErrorBoundary ve hata günlüğü doğrulaması için)
+  const [hataDene, setHataDene] = useState(false);
+  if (hataDene) throw new Error('Deneme hatası (geliştirici)');
   const kodKaydet = () => {
     const temiz = kod.trim().slice(0, 24);
     if (profil && temiz !== (profil.sinifKodu ?? '')) d.profilAyarla({ ...profil, sinifKodu: temiz || undefined });
@@ -294,6 +300,11 @@ export default function Ben() {
       {__DEV__ && (
         <Pressable onPress={() => router.push('/zamanlama')} accessibilityRole="link" style={{ alignSelf: 'center', padding: BOSLUK.s }}>
           <Yazi tur="kucuk" renk={r.visne}>Zamanlama aracı (geliştirici)</Yazi>
+        </Pressable>
+      )}
+      {__DEV__ && (
+        <Pressable onPress={() => setHataDene(true)} accessibilityRole="button" style={{ alignSelf: 'center', padding: BOSLUK.s }}>
+          <Yazi tur="kucuk" renk={r.visne}>Hata günlüğünü dene (geliştirici)</Yazi>
         </Pressable>
       )}
     </ScrollView>

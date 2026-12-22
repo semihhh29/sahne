@@ -241,7 +241,7 @@ export async function hepsiniSil() {
   sonParca = [];
   await sirala(async () => {
     const hepsi = await AsyncStorage.getAllKeys();
-    await AsyncStorage.multiRemove([PROFIL, ILERLEME, OLAYLAR, OLAY_META, SURUM_ANAHTARI, ...hepsi.filter((k) => k.startsWith(OLAY_PARCA))]);
+    await AsyncStorage.multiRemove([PROFIL, ILERLEME, OLAYLAR, OLAY_META, SURUM_ANAHTARI, 'sahne.hatalar', ...hepsi.filter((k) => k.startsWith(OLAY_PARCA))]);
   });
 }
 

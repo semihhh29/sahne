@@ -2,6 +2,8 @@
 // Zamanlar YouTube'un otomatik Türkçe altyazısından ölçüldü (2026-12-21); ±0,5 sn kayabilir.
 // Metinler otomatik altyazıdan düzeltildi; "?" işaretli olanları bir insan dinleyip kontrol etmeli.
 
+import ONAYLAR from './onaylar.json';
+
 export type Ek = {
   /** Cümlede vurgulanacak kelimeler */
   parcalar: string[];
@@ -158,7 +160,7 @@ export const karakter = (id: string) => KARAKTERLER.find((k) => k.id === id);
 export const karakterAdi = (k: Karakter | undefined, dil: string): string =>
   (k?.adlar as Record<string, string> | undefined)?.[dil] ?? k?.ad ?? 'Karakter';
 
-export const SAHNELER: Sahne[] = [
+const HAM_SAHNELER: Sahne[] = [
   {
     id: 'ks-mis',
     dizi: 'Kara Sevda',
@@ -594,3 +596,22 @@ export const SAHNELER: Sahne[] = [
     ],
   },
 ];
+
+/**
+ * Öğretmen onayları içerikten ayrı tutulur (src/onaylar.json): gönüllü öğretmen inceleme CSV'sini doldurur,
+ * `npm run inceleme:ice` onayları bu dosyaya yazar. Onaylı kart ve soruda dogrulandi true olur ("taslak" etiketi kalkar).
+ */
+export type Onay = { onaylayan: string; tarih: string; not?: string };
+export function onaylariUygula(sahneler: Sahne[], onaylar: Record<string, Onay>): Sahne[] {
+  return sahneler.map((s) => ({
+    ...s,
+    kartlar: s.kartlar.map((k) => {
+      const o = onaylar[k.id];
+      return o ? { ...k, dogrulandi: true, onaylayan: o.onaylayan, onayTarihi: o.tarih } : k;
+    }),
+    tys: s.tys?.map((q) => (onaylar[q.id] ? { ...q, dogrulandi: true } : q)),
+  }));
+}
+
+export const SAHNELER: Sahne[] = onaylariUygula(HAM_SAHNELER, ONAYLAR as Record<string, Onay>);
+

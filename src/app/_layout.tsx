@@ -4,9 +4,15 @@ import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { ActivityIndicator, useColorScheme, View } from 'react-native';
+import Constants from 'expo-constants';
+import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
+import { tr as trMetin, yerel } from '@/arayuz';
 import { DurumSaglayici, useDurum } from '@/durum';
+import { genelHataYakalayiciKur, hataKaydet } from '@/hata-gunlugu';
 import { ACIK, KOYU } from '@/tasarim';
+
+// Yakalanmamış JS hataları cihazdaki günlüğe yazılır (üçüncü taraf yok)
+genelHataYakalayiciKur(Constants.expoConfig?.version);
 
 // Kayıt ve yazı tipleri yüklenene kadar açılış ekranı kalsın
 SplashScreen.preventAutoHideAsync();
@@ -61,5 +67,25 @@ export default function Kok() {
     <DurumSaglayici>
       <Gezinme />
     </DurumSaglayici>
+  );
+}
+
+/** Ekran hatası: günlüğe yazılır, öğrenciye sade bir mesaj ve "Tekrar dene" gösterilir (Türkçe + İngilizce; profil yüklenmemiş olabilir) */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  const koyu = useColorScheme() === 'dark';
+  const r = koyu ? KOYU : ACIK;
+  useEffect(() => {
+    hataKaydet(error, 'ekran', Constants.expoConfig?.version);
+  }, [error]);
+  return (
+    <View style={{ flex: 1, backgroundColor: r.zemin, justifyContent: 'center', padding: 24, gap: 12 }} accessibilityRole="alert">
+      <Text style={{ color: r.metin, fontSize: 24, fontWeight: '700' }}>{trMetin('hataBaslik')}</Text>
+      <Text style={{ color: r.ikincil, fontSize: 16 }}>{yerel('hataBaslik', 'en')}</Text>
+      <Text style={{ color: r.metin, fontSize: 16, lineHeight: 22 }}>{trMetin('hataAlt')}</Text>
+      <Text style={{ color: r.ikincil, fontSize: 14, lineHeight: 20 }}>{yerel('hataAlt', 'en')}</Text>
+      <Pressable onPress={retry} accessibilityRole="button" style={{ marginTop: 12, backgroundColor: r.visne, borderRadius: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: '#fff', fontSize: 17, fontWeight: '700' }}>{trMetin('tekrarDene')} · {yerel('tekrarDene', 'en')}</Text>
+      </Pressable>
+    </View>
   );
 }
