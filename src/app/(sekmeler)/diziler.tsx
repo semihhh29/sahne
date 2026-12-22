@@ -13,6 +13,7 @@ import { bolumEtiketi, useYerel } from '@/yerel';
 
 export default function Diziler() {
   const r = useRenk();
+  const router = useRouter();
   const { ilerleme, profil, diziIste } = useDurum();
   const { a, g, ar, rtl } = useYerel();
   const [istek, setIstek] = useState('');
@@ -48,6 +49,9 @@ export default function Diziler() {
           ))}
         </View>
       )}
+
+      {/* Kapalı deneme: yayın sürümünde görünmez */}
+      {__DEV__ && <Dugme tur="cizgi" simge="youtube" etiket={'Kendi dizini ekle (deneme)'} style={{ marginTop: BOSLUK.l }} onPress={() => router.push('/kendi-dizi')} />}
 
       <Bolumcuk baslik={a('diziIste')} alt={g('diziIste')} rtl={ar} />
       <Kart style={{ gap: BOSLUK.m }}>

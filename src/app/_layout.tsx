@@ -52,6 +52,7 @@ function Gezinme() {
           />
           <Stack.Screen name="oturum" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: r.salon } }} />
           <Stack.Screen name="zamanlama" options={{ headerShown: true, title: 'Zamanlama (geliştirici)' }} />
+          <Stack.Screen name="kendi-dizi" options={{ headerShown: true, title: 'Kendi dizini ekle (deneme)' }} />
         </Stack.Protected>
         <Stack.Protected guard={!profil}>
           <Stack.Screen name="kurulum" options={{ gestureEnabled: false }} />

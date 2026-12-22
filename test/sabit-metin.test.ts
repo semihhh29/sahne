@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = fileURLToPath(new URL('../src/', import.meta.url));
-const MUAF = ['app/zamanlama.tsx', 'arayuz-metin.ts', 'metinler.ts', 'sahneler.ts', 'icerik.ts'];
+const MUAF = ['app/zamanlama.tsx', 'app/kendi-dizi.tsx', 'arayuz-metin.ts', 'metinler.ts', 'sahneler.ts', 'icerik.ts'];
 // Bilerek Türkçe bırakılanlar: marka adı, karşılamadaki çok dilli slogan ve "Türkçe" seçeneğinin kendi adı
 const IZINLI = ['Sahne', 'Türk dizileriyle Türkçe.', 'Başla · Start', 'Türkçe', '— Kim ne dedi?', 'çay', 'misafir', 'kapı', 'abla', 'bir sahne izleyeceğim.', 'Zamanlama aracı (geliştirici)'];
 

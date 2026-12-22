@@ -54,6 +54,7 @@
     "inceleme:disa": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs disa",
     "inceleme:ice": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/inceleme.mjs ice",
     "denetle": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/denetle.mjs",
+    "kendi-dizi": "node --no-warnings --import ./scripts/ts-cozumle.mjs scripts/kendi-dizi.mjs",
     "video": "node --no-warnings scripts/baglanti-kontrol.mjs",
     "apk": "bash scripts/pilot-apk.sh"
   },
