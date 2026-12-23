@@ -12,6 +12,8 @@ export type Denetim = {
   metin?: MetinSuphesi | null;
   /** Model başına, sesten bağımsız dökümle farklar ("kart→duyulan"). Dökümün kendisi saklanmaz. */
   ses?: Record<string, string[]>;
+  /** Bir insanın cümleyi dinleyip doğruladığı tarih. Çeviri ve şık onayı değildir (o, onaylar.json) */
+  kulak?: string;
 };
 export type Durum = 'gecti' | 'supheli' | 'eksik';
 
@@ -126,8 +128,10 @@ export function sesFarklari(metin: string, satirlar: Satir[], bas: number, son: 
 
 /** Kartın denetim durumu ve nedenleri. Eski içeriğe ait denetim sayılmaz. */
 export function denetimDurumu(sahne: Pick<Sahne, 'dizi' | 'kaynak'>, kart: Kart, karakterler: Karakter[], d?: Denetim): { durum: Durum; nedenler: string[] } {
-  const nedenler = tanimsizAdlar(kart.metin, kadro(sahne.dizi, karakterler)).map((ad) => `kadroda olmayan ad: ${ad}`);
   const guncel = d && d.ozet === kartOzeti(sahne, kart) ? d : undefined;
+  // Makineler anlaşamadığında son söz dinleyen insanındır
+  if (guncel?.kulak) return { durum: 'gecti', nedenler: [] };
+  const nedenler = tanimsizAdlar(kart.metin, kadro(sahne.dizi, karakterler)).map((ad) => `kadroda olmayan ad: ${ad}`);
   if (guncel?.metin && guncel.metin.guven >= GUVEN_ESIGI) nedenler.push(`metin: ${guncel.metin.soz} → ${guncel.metin.oneri}?`);
   const oylar = Object.entries(guncel?.ses ?? {});
   const itiraz = oylar.filter(([, f]) => f.length);

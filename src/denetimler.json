@@ -1,19 +1,18 @@
 {
   "ks-mis-1": {
-    "ozet": "eed18681",
+    "ozet": "ff20c052",
     "metin": null,
-    "tarih": "2026-12-22",
+    "tarih": "2026-12-23",
     "ses": {
       "gemini-3.6-flash": [
         "aslan→hasan",
-        "sınav→sınavı",
         "vermiş→varmış"
       ],
-      "gemini-helium": [],
-      "gemini-3-flash-preview": [
-        "sınav→sınavı"
+      "gemini-helium": [
+        "sınavı→sınav"
       ]
-    }
+    },
+    "kulak": "2026-12-23"
   },
   "ks-mis-2": {
     "ozet": "286e4f04",
@@ -55,16 +54,12 @@
     }
   },
   "ks-akbil-2": {
-    "ozet": "2017f12e",
+    "ozet": "6b80b811",
     "metin": null,
-    "tarih": "2026-12-22",
+    "tarih": "2026-12-23",
     "ses": {
-      "gemini-3.6-flash": [
-        "∅→ama"
-      ],
-      "gemini-helium": [
-        "∅→ama"
-      ]
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
     }
   },
   "ks-akbil-3": {
@@ -167,16 +162,12 @@
     }
   },
   "yargi-1": {
-    "ozet": "032e6324",
+    "ozet": "4278d6e2",
     "metin": null,
-    "tarih": "2026-12-22",
+    "tarih": "2026-12-23",
     "ses": {
-      "gemini-3.6-flash": [
-        "karıştırdığımız→karıştırdığın"
-      ],
-      "gemini-helium": [
-        "karıştırdığımız→karıştırdığın"
-      ]
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
     }
   },
   "yargi-2": {
@@ -225,22 +216,12 @@
     }
   },
   "tbd-1": {
-    "ozet": "b499b670",
-    "metin": {
-      "guven": 96,
-      "soz": "bir ses çalayım mı",
-      "oneri": "bir şey çalayım mı"
-    },
-    "tarih": "2026-12-22",
+    "ozet": "a8d9120d",
+    "metin": null,
+    "tarih": "2026-12-23",
     "ses": {
-      "gemini-3.6-flash": [
-        "kemençesiyle→mızıkasıyla",
-        "ses→şey"
-      ],
-      "gemini-helium": [
-        "kemençesiyle→mızıkasıyla",
-        "ses→şey"
-      ]
+      "gemini-3.6-flash": [],
+      "gemini-helium": []
     }
   },
   "tbd-2": {
@@ -253,35 +234,34 @@
     }
   },
   "tbd-3": {
-    "ozet": "bcce6cbc",
-    "metin": null,
-    "tarih": "2026-12-22",
+    "ozet": "25d7bff7",
+    "metin": {
+      "guven": 75,
+      "soz": "iki müzik",
+      "oneri": "iki mızıka"
+    },
+    "tarih": "2026-12-23",
     "ses": {
       "gemini-3.6-flash": [
-        "dua→∅",
-        "bir→doğa",
-        "de→iki"
+        "dua→doğa"
       ],
-      "gemini-helium": [
-        "bir→∅",
-        "de→iki"
-      ]
+      "gemini-helium": [],
+      "gemini-3-flash-preview": []
     }
   },
   "tbd-4": {
-    "ozet": "b4fd121a",
+    "ozet": "6cdfadb7",
     "metin": null,
-    "tarih": "2026-12-22",
+    "tarih": "2026-12-23",
     "ses": {
       "gemini-3.6-flash": [
-        "bunu→mızıka",
+        "bu→∅",
+        "şarkıyı→mızıka",
         "çalarmış→çalsa",
         "ağlamayı→ağlamam",
         "kesermişim→kesilirdi"
       ],
       "gemini-helium": [
-        "∅→bu",
-        "bunu→şarkıyı",
         "biliyor→biliyo"
       ]
     }

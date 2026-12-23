@@ -2,6 +2,10 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler: [SemVer](https://semver.org/lang/tr/).
 
+## Yayınlanmadı
+- **Yanlış duyulan altı kart düzeltildi** (kurucu dinledi; metin, şık, sözlük ve beş dil): "sınavı", "ama olmaz öyle şey", "karıştırdığın", "mızıkasıyla bir şey", "iki müzik", "bu şarkıyı". İlk dördü yeniden soruluyor; `tbd-3` ve `tbd-4` modeller anlaşamadığı için hâlâ gizli. Yeni çevirileri anadili konuşan biri görmedi.
+- **Denetçi:** insanın dinleyip doğruladığı cümle `--dinlendi` ile kaydedilir ve makinenin itirazından üstün tutulur.
+
 ## 0.5.1 (2026-12-22): cümle kurma
 - **Cümleyi kur:** her sahnenin sonunda (sınav sorusundan önce) öğrenci anlamı kendi dilinde görür, Türkçesini parçalardan kurar; bir parça fazladır, bir yeniden deneme vardır, sonra asıl replik çalar. A1'de sorulmaz. Tekrar programına, Elo'ya ve "anlaşılan cümle" sayısına girmez; `kur_cevap` olayıyla ayrı tutulur. Altı Türkçe cümleyi ve fazla parçaları kurucu öğretmen onayladı (2026-12-22); kartların çevirileri ve ses zamanları ayrıca onay bekliyor, "taslak" etiketi bu yüzden duruyor. Arayüz metinleri DeepL (ar, ru; yanlış olanlar elle düzeltildi) ve elle (fa, ary); anadili konuşan biri görmedi.
 - **Android'de Farsça ve Arapça ek açıklamaları:** Türkçe ekle başlayan açıklama (42'de 23) soldan sağa diziliyordu; artık sağdan sola, ekler de tiresi doğru tarafta okunuyor.

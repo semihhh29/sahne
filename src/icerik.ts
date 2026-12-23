@@ -108,10 +108,10 @@ export const DIZILER: Dizi[] = [
         no: 1,
         ad: 'İnsanı iki şey iyileştirir',
         baglam:
-          'Ormanda yaralı bir adam var. Genç bir kadın ona yardım ediyor ve babasının kemençesini çalmak istiyor. Bu sahnede "-ardı" ve "-armış" (geçmişteki alışkanlık) duyacaksın.',
+          'Ormanda yaralı bir adam var. Genç bir kadın ona yardım ediyor ve babasının mızıkasını çalmak istiyor. Bu sahnede "-ardı" ve "-armış" (geçmişteki alışkanlık) duyacaksın.',
         kelimeler: [
           { tr: 'baba', en: 'father' },
-          { tr: 'kemençe', en: 'kemençe (Black Sea fiddle)' },
+          { tr: 'mızıka', en: 'harmonica' },
           { tr: 'çalmak', en: 'to play (music)' },
           { tr: 'iyileştirmek', en: 'to heal' },
           { tr: 'insan', en: 'person' },

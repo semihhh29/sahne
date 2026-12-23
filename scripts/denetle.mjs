@@ -27,7 +27,7 @@ const SINAV = {
   'yargi-1': ['müvekkilimi', "Mehmet Kerim'i", 'anlam'],
   'ks-sofra-3': ['faturayı', 'fırtınayı', 'anlam'], 'ks-mis-4': ['sofra', 'sonra', 'anlam'], 'ks-nihan-2': ['sergi', 'sevgi', 'anlam'],
   'yargi-2': ['peşine', 'eşine', 'anlam'], 'tbd-3': ['dua', 'Tuğba', 'anlam'],
-  'ks-mis-1': ['almış, bir sınav daha vermiş', 'aldı, bir sınav daha verdi', 'ek'], 'ks-sofra-5': ['yaptıracak', 'yaptırmış', 'ek'],
+  'ks-mis-1': ['almış, bir sınavı daha vermiş', 'aldı, bir sınavı daha verdi', 'ek'], 'ks-sofra-5': ['yaptıracak', 'yaptırmış', 'ek'],
   'ks-akbil-3': ['isterseniz', 'istersen', 'ek'], 'yargi-4': ['anlamalıydım', 'anlamıştım', 'ek'], 'ks-nihan-3': ['uzanacağım', 'uzanayım', 'ek'],
 };
 
@@ -149,6 +149,12 @@ if (arg.has('--sinav')) {
 }
 
 let hata = false;
+// Bir insan bu cümleleri dinleyip bugünkü metni doğruladı: --dinlendi id1,id2
+if (arg.has('--dinlendi')) {
+  const idler = (process.argv[process.argv.indexOf('--dinlendi') + 1] ?? '').split(',');
+  const secili = idler.map((id) => KARTLAR.find((o) => o.k.id === id) ?? (() => { throw new Error(`Bilinmeyen kart: "${id}"`); })());
+  for (const { s, k } of secili) yaz(s, k, { kulak: bugun });
+}
 if (arg.has('--metin')) {
   const secili = KARTLAR.filter(({ s, k }) => arg.has('--hepsi') || guncel(s, k)?.metin === undefined).map((o) => ({ ...o, metin: o.k.metin }));
   if (secili.length) metinDenetle(secili).forEach((m, i) => yaz(secili[i].s, secili[i].k, { metin: m }));

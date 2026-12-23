@@ -42,7 +42,7 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 
 - `ks-sofra-3`: "harçlık" kelimesinin açıklamasında "(?)" var; anlam kontrol edilmeli.
 - `ks-akbil-1`, `ks-akbil-2`: iki kişinin konuştuğu kartlar; ikinci konuşan Kemal mi, başka biri mi?
-- `tbd-iyilestirir` sahnesi (Taşacak Bu Deniz): otomatik altyazı zayıftı. "kemençesiyle" (altyazıda "buzakesiyle"), "bir de müzik" (altyazıda "iki müzik") ve "bunu çalarmış" (altyazıda "müsait çalmış") mutlaka dinlenerek düzeltilmeli. Konuşan kadının dizideki adı yazılmadı ("Genç kadın").
+- `tbd-iyilestirir` sahnesi (Taşacak Bu Deniz): otomatik altyazı zayıftı. "mızıkasıyla bir şey" ve "iki müzik" düzeltildi. "dua" mı "doğa" mı, "bu şarkıyı çalarmış" mı "mızıka çalarmış" mı, dinlenerek kesinleşmeli. Konuşan kadının dizideki adı yazılmadı ("Genç kadın").
 - Darija (ary) şıkları elle yazıldı; bu dil ayrıca dikkatli okunmalı.
 
 ## Kartlar (25)
@@ -51,7 +51,7 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 
 | # | Kart | Konuşan | Cümle | Doğru şık (EN) | Metin doğru | Konuşan doğru | Seviye uygun | Çeviri doğru (en / ar / ary / fa / ru) | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `ks-mis-1` | Kemal'in babası | Aslan oğlum doksan puan almış, bir sınav daha vermiş. | My brave boy got 90 points; he passed another exam (I heard). | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 1 | `ks-mis-1` | Kemal'in babası | Aslan oğlum doksan puan almış, bir sınavı daha vermiş. | My brave boy got 90 points; he passed another exam (I heard). | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 2 | `ks-mis-2` | Kemal'in babası | Bu gidişle bitirecek okulu. | At this rate he will finish school. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 3 | `ks-mis-3` | Babanın arkadaşı | Mühendis babası oluyorsun. | You are becoming the father of an engineer. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 4 | `ks-mis-4` | Kemal'in babası | Bana bak, annene telefon et, akşama şöyle güzel bir sofra hazırlasın. | Listen, call your mother and have her make a nice dinner tonight. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
@@ -61,7 +61,7 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 | # | Kart | Konuşan | Cümle | Doğru şık (EN) | Metin doğru | Konuşan doğru | Seviye uygun | Çeviri doğru (en / ar / ary / fa / ru) | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | 5 | `ks-akbil-1` | Nihan | Buyurun, bir tane fazla akbili olan var mı? — Pardon ama, parayla değil mi? | "Excuse me, does anyone have a spare transit card?" — "Sorry, can't I pay with cash?" | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
-| 6 | `ks-akbil-2` | Nihan | Buyurun lütfen. — Yok canım, olmaz öyle şey. Sonuçta siz ödediniz, lütfen alın. | "Here, please." — "Oh no, I can't. After all, you paid. Please take it." | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 6 | `ks-akbil-2` | Nihan | Buyurun lütfen. — Yok canım, ama olmaz öyle şey. Sonuçta siz ödediniz, lütfen alın. | "Here, please." — "Oh no, I can't. After all, you paid. Please take it." | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 7 | `ks-akbil-3` | Kemal | Şurası boşaldı galiba, isterseniz oraya. | I think that seat is free now; you can sit there if you like. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 
 ### Nihan otobüsle eve geliyor — `ks-nihan` (Kara Sevda, Bölüm 1, A2, hedef: -(y)Ip)
@@ -87,7 +87,7 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 
 | # | Kart | Konuşan | Cümle | Doğru şık (EN) | Metin doğru | Konuşan doğru | Seviye uygun | Çeviri doğru (en / ar / ary / fa / ru) | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| 17 | `yargi-1` | Ceylin | Ortalığı karıştırdığımız için şu an bir müvekkilimi kaybettim. | Because we stirred things up, I have now lost a client. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 17 | `yargi-1` | Ceylin | Ortalığı karıştırdığın için şu an bir müvekkilimi kaybettim. | Because you stirred things up, I have now lost a client. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 18 | `yargi-2` | Ceylin | Hâlâ bir savcı gibi gerçeğin peşine düşüyorsun. | You still chase the truth like a prosecutor. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 19 | `yargi-3` | Ilgaz | Ayrıca ben burada yemek yerken sen gizlice arkamdan iş çeviriyormuşsun. | Also, while I was eating here, you were secretly scheming behind my back (I found out). | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 20 | `yargi-4` | Ilgaz | Gerçi ben anlamalıydım. | Then again, I should have understood. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
@@ -98,10 +98,10 @@ Kontrol eden kişinin adı yalnızca kurucunun kendi kaydında tutulur; bu belge
 
 | # | Kart | Konuşan | Metin | Doğru şık (en) | Metin | Zaman | Konuşan | Çeviri | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| 23 | `tbd-1` | Genç kadın | Sana babamın kemençesiyle bir ses çalayım mı? | Shall I play you a tune on my father's kemençe? | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 23 | `tbd-1` | Genç kadın | Sana babamın mızıkasıyla bir şey çalayım mı? | Shall I play you something on my father's harmonica? | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 | 24 | `tbd-2` | Genç kadın | Babam derdi ki insanı iki şey iyileştirir. | My father used to say that two things heal a person. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
-| 25 | `tbd-3` | Genç kadın | Bir dua, bir de müzik. | A prayer, and music. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
-| 26 | `tbd-4` | Genç kadın | Ben küçükken babam bunu çalarmış bana. Ağlıyorsam ağlamayı kesermişim, biliyor musun? | When I was little, my father used to play this for me. If I was crying, I would stop, you know? | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 25 | `tbd-3` | Genç kadın | Bir dua, iki müzik. | First, prayer; second, music. | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
+| 26 | `tbd-4` | Genç kadın | Ben küçükken babam bu şarkıyı çalarmış bana. Ağlıyorsam ağlamayı kesermişim, biliyor musun? | When I was little, my father used to play this song for me. If I was crying, I would stop, you know? | ☐ | ☐ | ☐ | ☐ en ☐ ar ☐ ary ☐ fa ☐ ru | |
 
 ## Yeni sahne ekleme iş akışı
 

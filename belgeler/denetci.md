@@ -16,13 +16,18 @@ Otomatik altyazı "müvekkilimi" sözünü "Mehmet Kerim'i" diye yazmıştı. De
 
 ## Bugünkü durum
 
-22 Aralık 2026: 26 kartın 20'si geçti, 6'sı şüpheli ve gizli (`ks-mis-1`, `ks-akbil-2`, `yargi-1`, `tbd-1`, `tbd-3`, `tbd-4`).
+23 Aralık 2026: 26 kartın 24'ü geçti, 2'si şüpheli ve gizli. 22 Aralık'ta gizlenen altı kartı kurucu dinledi; metinler, şıklar ve çeviriler modellerin duyduğuna göre düzeltildi.
+
+- `tbd-3`: üç modelin ikisi "dua", biri "doğa" duyuyor; metin denetimi de "iki müzik" sözüne itiraz ediyor.
+- `tbd-4`: üç model üç ayrı cümle duyuyor ("bu şarkıyı çalarmış", "mızıka çalsa", "hep mızıka çalardı"). Kartın öğrettiği ek (-(A)rmIş) buna bağlı.
 
 ## Ses oylaması
 
 Tek model aynı sahneyi iki dinleyişte farklı duyabiliyor. Bu yüzden karar en az iki farklı modelin ortak sonucuyla verilir (`SES_OYU`): ikisi kartla aynı duyarsa ses denetimi geçer, ikisi farklı duyarsa kart şüpheli olur, biri öyle biri böyleyse üçüncü modele sorulur. Karar çıkmadıysa kart "eksik" kalır.
 
 "Eksik" kart pilotta hâlâ sorulur (taslak etiketiyle); yalnızca "şüpheli" kart gizlenir. Yayında ise insan onayı gerekir (`PILOT_TASLAK = false`).
+
+Modeller anlaşamazsa bir insan dinler. Kartın bugünkü metni sesle aynıysa `npm run denetle -- --dinlendi kart-id` yazılır; kart artık "geçti" sayılır. Bu yalnızca Türkçe cümleyi doğrular, çeviri ve şık onayı değildir (`dogrulandi` değişmez). Metin değişirse kayıt düşer.
 
 ## Ölçüm, 22 Aralık 2026 (Gemini 3.6 Flash + Gemini Helium, Codex)
 

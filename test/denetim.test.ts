@@ -45,6 +45,10 @@ test('karar: tek itiraz yeter, iki denetim de yapılmadan "geçti" denmez, metin
   assert.equal(durum({ ...t, metin: null, ses: { a: [], b: fark } }), 'eksik');
   assert.equal(durum({ ...t, metin: null, ses: { a: [], b: fark, c: [] } }), 'gecti');
   assert.equal(durum({ ...t, ozet: 'eski', metin: null, ses }), 'eksik');
+  // İnsan dinlediyse makinenin itirazı düşer; metin değişirse dinleme de geçersizleşir
+  const itirazli = { ...t, metin: { guven: 90, soz: 'a', oneri: 'b' }, ses: { a: fark, b: fark }, kulak: '2026-12-23' };
+  assert.equal(durum(itirazli), 'gecti');
+  assert.equal(durum({ ...itirazli, ozet: 'eski' }), 'eksik');
   const uygulanan = denetimiUygula([yargi], KARAKTERLER, { [kart.id]: { ...t, metin: { guven: 90, soz: 'a', oneri: 'b' } } });
   assert.equal(uygulanan[0].kartlar[0].denetim, 'supheli');
 });
